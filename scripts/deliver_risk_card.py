@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Short Compliance & Risk Brief Markdown card generator for enterprise-risk-skill."""
+from __future__ import annotations
+
+from typing import Any, List, Mapping
+
+from risk_audit_model import build_risk_audit_model
+from risk_forensics import build_risk_forensics
+
+
+def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
+    core = payload.get("core_analysis") or {}
+    model = core.get("risk_audit") or build_risk_audit_model(
+        payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+    )
+    forensics = core.get("risk_forensics") or build_risk_forensics(
+        payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+    )
+    lines: List[str] = [
+        f"# 企业风控速查简报 · {model.get('subject_name', '-')}",
+        "",
+        f"> **口径警示**：{model.get('score_warning', '-')}",
+        "",
+        "## 一、上游风险模型原值",
+        "",
+        f"- **上游模型评分**：{model.get('upstream_score', '-')}｜**上游模型等级**：{model.get('upstream_level', '-')}",
+        f"- **上游评级说明**：{model.get('upstream_note', '-')}",
+        "",
+        "## 二、七类司法维度独立统计（禁止跨类合并为总数）",
+        "",
+    ]
+    for c in model.get("litigation_cats") or []:
+        lines.append(f"- **{c['category']}**：{c['count_display']}（{c['note']}）")
+    lines.extend(["", "## 三、重点合规与资产权利受限计数", ""])
+    for s in model.get("summary_counts") or []:
+        lines.append(f"- **{s['dimension']}**：{s['count']} 条")
+    timeline = model.get("timeline") or []
+    lines.extend(["", "## 四、近期风险事件摘要 Top 10", ""])
+    if timeline:
+        for ev in timeline[:10]:
+            lines.append(
+                f"- `{ev['date']}` **[{ev['category']}]** {ev['title']}（案号/文号：`{ev['case_no']}`｜机关：{ev['authority']}）"
+            )
+    else:
+        lines.append("- 当前未返回带日期的明细事件。")
+
+    fkpis = forensics.get("summary_kpis") or {}
+    ds_enabled = (payload.get("data_source") or {}).get("enabled_modules") or {}
+    deep_on = bool(
+        forensics.get("deep_probe_enabled")
+        if "deep_probe_enabled" in forensics
+        else ds_enabled.get("deep_probe_enabled", True)
+    )
+    role = forensics.get("role_decomposition") or {}
+    fin = forensics.get("financing_stress") or {}
+    anom = forensics.get("anomaly_split") or {}
+    nsum = forensics.get("news_summary") or {}
+    causes_txt = "、".join(
+        f"{c.get('cause')}({c.get('count')}次/{c.get('share_pct')})"
+        for c in (forensics.get("case_causes") or [])[:5]
+    ) or "样本未披露具体案由"
+    lines.extend([
+        "",
+        "## 五、深度风险穿透：案由拆解、融资承压与关联传导" if deep_on else "## 五、深度风险拆解：案由、诉讼地位与融资承压（L3）",
+        "",
+        f"- **显式诉讼地位拆解**（样本 {role.get('total_examined', 0)} 条）：原告/申请方 {role.get('plaintiff_or_applicant', 0)} 条｜被告/被执行方 {role.get('defendant_or_respondent', 0)} 条｜未披露诉讼地位 {role.get('undisclosed', 0)} 条",
+        f"- **高频案由聚类**：{causes_txt}",
+        f"- **融资与资产受限承压**：等级 **{fin.get('stress_tier', '-')}**（动产抵押 {fin.get('chattel_mortgage_count', 0)} 笔、知产出质 {fin.get('ip_pledge_count', 0)} 笔、欠税 {fin.get('tax_arrears_count', 0)} 笔、破产重整 {fin.get('bankruptcy_count', 0)} 条；抵/质权人：{fin.get('top_pledgees', '-')}）",
+        f"- **经营异常实时状态**：当前在列 **{anom.get('active_count', 0)}** 条（未移出），历史已移出 {anom.get('removed_count', 0)} 条",
+    ])
+    if deep_on:
+        lines.append(
+            f"- **关联主体传导（L4 跨风险探测 {fkpis.get('probed_affiliates', 0)} 家）**：触发风险传导关注 **{fkpis.get('contagion_alerts', 0)}** 家"
+        )
+        for aff in [a for a in (forensics.get("affiliate_contagion") or []) if a.get("has_contagion")][:5]:
+            lines.append(
+                f"  - [{aff.get('severity')}] **{aff.get('name')}**（{aff.get('relation')}，比例 {aff.get('ratio')}）：评分 {aff.get('risk_score')}｜{aff.get('risk_flags')}"
+            )
+        lines.append(f"- **负面舆情联动**：全网声量 {nsum.get('total', '-')} 条，负面情感 {nsum.get('negative', '-')} 条")
+        for ni in (nsum.get("negative_items") or [])[:3]:
+            lines.append(f"  - `{ni.get('date')}` {ni.get('title')}（{ni.get('source')}）")
+
+    lines.extend([
+        "",
+        "---",
+        f"注：{model.get('methodology_note', '')} {forensics.get('methodology', '')} 完整台账与可筛选时间线请查阅同目录 `.xlsx` 与 `.html`。",
+    ])
+    return "\n".join(lines).rstrip() + "\n"

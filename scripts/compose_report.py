@@ -22,12 +22,21 @@ import copy
 import datetime as dt
 import json
 import pathlib
+import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, paid_call_scope, json_dumps, load_json_file, print_json
 import mcp_client
 from semantic_review import prepare_draft
 from render_report import render_html, render_markdown, html_to_pdf
+from risk_audit_model import build_risk_audit_model
+from risk_cross_probe import probe_affiliates_and_news
+from risk_forensics import build_risk_forensics
+from risk_conclusions import synthesize_risk_conclusions
+from risk_hygiene import clean_risk_payload, summarize_hygiene
+from deliver_risk_workbook import build_risk_workbook
+from deliver_risk_timeline import render_risk_timeline_html
+from deliver_risk_card import render_risk_card_markdown
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -43,6 +52,47 @@ T_IP_PLEDGE = "risk_insight_intellectual_property_pledge"
 T_PENALTIES = "risk_insight_penalties"
 T_ANOMALIES = "risk_insight_business_anomalies"
 T_RESTRICTIONS = "risk_insight_consumption_restrictions"
+T_TAX_ARREARS = "risk_insight_tax_arrears"
+T_BANKRUPTCY = "risk_insight_bankruptcy"
+
+
+def _available_tool_names() -> set[str]:
+    try:
+        if not mcp_client.get_connection_config():
+            return set()
+        return set(mcp_client.tool_names())
+    except Exception:
+        return set()
+
+
+def _safe_filename(name: str) -> str:
+    cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", str(name or "").strip()).strip("_")
+    return (cleaned or "目标企业")[:40]
+
+
+def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
+    """Produce 5-Sheet Risk Audit Excel, Timeline HTML & Short Risk Brief MD."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subject = payload.get("subject") or {}
+    core = payload.setdefault("core_analysis", {})
+    if "risk_audit" not in core:
+        core["risk_audit"] = build_risk_audit_model(
+            payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+        )
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
+    xlsx_path = out_dir / f"企业涉诉与失信风险台账_{safe_name}.xlsx"
+    html_path = out_dir / f"企业风险事件时间线看板_{safe_name}.html"
+    md_path = out_dir / f"企业风控简要备忘录_{safe_name}.md"
+    build_risk_workbook(payload, xlsx_path)
+    html_path.write_text(render_risk_timeline_html(payload), encoding="utf-8")
+    md_path.write_text(render_risk_card_markdown(payload), encoding="utf-8")
+    deliverables = [
+        {"kind": "xlsx", "title": "企业涉诉与失信风险台账（5-Sheet Excel）", "path": str(xlsx_path)},
+        {"kind": "timeline_html", "title": "企业风险事件时间线交互看板（HTML）", "path": str(html_path)},
+        {"kind": "card_md", "title": "企业风控简要备忘录（Markdown）", "path": str(md_path)},
+    ]
+    payload["deliverables"] = deliverables
+    return deliverables
 
 _WRAPPER_LIST_COUNT_KEYS = (
     ("illegalInfoList", "illegalCount"),
@@ -420,9 +470,11 @@ def build_subject(raw: str, resolved: Mapping[str, Any], keyword_type: str) -> D
 
 
 def build_caliber(subject: Mapping[str, Any]) -> Dict[str, Any]:
+    kw_labels = {"name": "企业名称", "socialCreditCode": "统一社会信用代码", "regNumber": "注册号", "nameId": "企业ID"}
+    kw_cn = kw_labels.get(str(subject.get("keywordType") or "name"), str(subject.get("keywordType") or "企业名称"))
     return {
         "match_target": subject.get("enterprise") or subject.get("match_raw"),
-        "match_type": f"风险维度按企业主体匹配（keywordType={subject.get('keywordType', 'name')}）；支持企业名称/注册号/统一社会信用代码/企业 id",
+        "match_type": f"风险维度按企业主体匹配（匹配依据：{kw_cn}）；支持企业名称/注册号/统一社会信用代码/企业 id",
         "data_scope": "风险评分、严重违法、动产抵押、开庭公告、诉讼风险画像、法院公告、知识产权出质、行政处罚、经营异常、限制高消费",
         "products": ["企业风险评分", "严重违法", "动产抵押", "开庭公告", "诉讼风险画像", "法院公告", "知识产权出质", "行政处罚", "经营异常", "限制高消费"],
         "limit": "数据来自公开风险数据库；部分维度可能存在更新延迟或公示滞后期。司法阶段计数未提供当事人角色、裁判结果或履行状态，不能据此推断责任、败诉、未履行或失信。",
@@ -872,7 +924,9 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
     subject = {**subject, "match_raw": raw, "keywordType": keyword_type}
     core = sample.get("core_analysis") or {}
     metrics = sample.get("metrics") or []
-    return _assemble(subject, core, metrics, dry_run=True)
+    report = _assemble(subject, core, metrics, dry_run=True)
+    report.setdefault("core_analysis", {})["risk_forensics"] = build_risk_forensics(report, dry_run=True)
+    return synthesize_risk_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -895,8 +949,9 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
             if isinstance(key, str) and _has_evidence(ca.get(key)):
                 populated += 1
     else:
-        total_secs = max(1, len([k for k in ca if k != "sections"]))
-        populated = sum(1 for k in ca if k != "sections" and _has_evidence(ca.get(k)))
+        _skip_keys = {"sections", "risk_forensics"}
+        total_secs = max(1, len([k for k in ca if k not in _skip_keys]))
+        populated = sum(1 for k in ca if k not in _skip_keys and _has_evidence(ca.get(k)))
     quality_report = {
         "total_sections": total_secs,
         "populated_sections": populated,
@@ -943,7 +998,16 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
 
 
 @paid_call_scope
-def build_payload(raw: str, keyword_type: str, page_size: int, max_pages: Optional[int] = 1) -> Dict[str, Any]:
+def build_payload(
+    raw: str,
+    keyword_type: str,
+    page_size: int,
+    max_pages: Optional[int] = 1,
+    *,
+    include_extended: bool = False,
+    deep_probe: bool = False,
+    probe_top: int = 10,
+) -> Dict[str, Any]:
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
     resolved = resolve_enterprise_name(raw)
@@ -964,8 +1028,31 @@ def build_payload(raw: str, keyword_type: str, page_size: int, max_pages: Option
     anomalies = _safe_call(T_ANOMALIES, mk_args)
     restrictions = _collect_detail_pages(T_RESTRICTIONS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages)
 
+    tax_arrears: Any = None
+    bankruptcy: Any = None
+    avail_tools: set[str] = set()
+    if include_extended:
+        avail_tools = _available_tool_names()
+        if T_TAX_ARREARS in avail_tools:
+            tax_arrears = _collect_detail_pages(T_TAX_ARREARS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages)
+        if T_BANKRUPTCY in avail_tools:
+            bankruptcy = _safe_call(T_BANKRUPTCY, mk_args)
+
+    hearings, h_aud = clean_risk_payload(hearings, dataset="开庭公告", key_fields=("caseNo", "caseCode", "hearingDate", "caseReason"), date_fields=("hearingDate", "courtDate"))
+    announce, a_aud = clean_risk_payload(announce, dataset="法院公告", key_fields=("caseNo", "caseCode", "publishDate", "anncType"), date_fields=("publishDate",))
+    penalties, p_aud = clean_risk_payload(penalties, dataset="行政处罚", key_fields=("punishNumber", "decisionDocNo", "punishDate", "illegalFact"), date_fields=("punishDate", "decisionDate"))
+    anomalies, an_aud = clean_risk_payload(anomalies, dataset="经营异常", key_fields=("putDate", "putReason", "putDepartment"), date_fields=("putDate", "removeDate"))
+    restrictions, r_aud = clean_risk_payload(restrictions, dataset="限制高消费", key_fields=("caseCode", "caseNo", "publishDate"), date_fields=("publishDate", "caseCreateTime"))
+    data_hygiene = summarize_hygiene([h_aud, a_aud, p_aud, an_aud, r_aud])
+
     subject = build_subject(raw, resolved, keyword_type)
     core = build_core_analysis(score, serious, mortgage, hearings, litigation, announce, ip_pledge, penalties, anomalies, restrictions)
+    if tax_arrears is not None and not _is_api_error(tax_arrears):
+        tax_rows = [r for r in _first_list(tax_arrears) if isinstance(r, dict) and not _is_empty_response(r)]
+        core["tax_arrears"] = tax_rows
+    if bankruptcy is not None and not _is_api_error(bankruptcy):
+        bank_rows = [r for r in _first_list(bankruptcy) if isinstance(r, dict) and not _is_empty_response(r)]
+        core["bankruptcy"] = bank_rows
     metrics = build_metrics(
         score, serious, hearings, announce, penalties, anomalies, restrictions, litigation,
         mortgage=mortgage, ip_pledge=ip_pledge,
@@ -974,8 +1061,34 @@ def build_payload(raw: str, keyword_type: str, page_size: int, max_pages: Option
     # --- Enterprise profile enrichment (from fuzzy_search) ---
     _enrich_metrics_with_profile(metrics, resolved.get("record") if isinstance(resolved, dict) else None)
     report = _assemble(subject, core, metrics, dry_run=False)
-    report = attach_pagination(report, {"开庭公告": hearings, "法院公告": announce, "限制高消费": restrictions})
-    return _attach_call_status(report, {"风险评分": score, "严重违法": serious, "动产抵押": mortgage, "开庭公告": hearings, "诉讼画像": litigation, "法院公告": announce, "知识产权出质": ip_pledge, "行政处罚": penalties, "经营异常": anomalies, "限制高消费": restrictions})
+    paginated_map = {"开庭公告": hearings, "法院公告": announce, "限制高消费": restrictions}
+    if tax_arrears is not None:
+        paginated_map["欠税公告"] = tax_arrears
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "欠税公告", "product_id": "66a2480300a6ab89702c993a"})
+    if bankruptcy is not None:
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "破产重整", "product_id": "66a0e1672a48e767de32be6a"})
+    report = attach_pagination(report, paginated_map)
+    call_map = {"风险评分": score, "严重违法": serious, "动产抵押": mortgage, "开庭公告": hearings, "诉讼画像": litigation, "法院公告": announce, "知识产权出质": ip_pledge, "行政处罚": penalties, "经营异常": anomalies, "限制高消费": restrictions}
+    if tax_arrears is not None:
+        call_map["欠税公告"] = tax_arrears
+    if bankruptcy is not None:
+        call_map["破产重整"] = bankruptcy
+    report = _attach_call_status(report, call_map)
+    probe_res: Optional[Dict[str, Any]] = None
+    if deep_probe and probe_top > 0:
+        probe_res = probe_affiliates_and_news(enterprise, max_entities=probe_top)
+    forensics = build_risk_forensics(
+        report,
+        raw_hearings=hearings,
+        raw_announcements=announce,
+        probe_result=probe_res,
+        dry_run=False,
+    )
+    forensics["deep_probe_enabled"] = bool(deep_probe)
+    report.setdefault("core_analysis", {})["risk_forensics"] = forensics
+    report.setdefault("data_source", {})["enabled_modules"] = {"deep_probe_enabled": bool(deep_probe)}
+    report["data_source"]["data_hygiene"] = data_hygiene
+    return synthesize_risk_conclusions(report)
 
 
 def _refresh_quality_report(report: Dict[str, Any]) -> Dict[str, Any]:
@@ -990,7 +1103,8 @@ def _refresh_quality_report(report: Dict[str, Any]) -> Dict[str, Any]:
         total = len(sections)
         populated = sum(1 for s in sections if isinstance(s, dict) and _has_evidence(core.get(s.get("key"))))
     else:
-        keys = [k for k in core if k != "sections"]
+        _skip_keys = {"sections", "risk_forensics"}
+        keys = [k for k in core if k not in _skip_keys]
         total = max(1, len(keys))
         populated = sum(1 for k in keys if _has_evidence(core.get(k)))
     source = report.setdefault("data_source", {})
@@ -1002,7 +1116,7 @@ def _refresh_quality_report(report: Dict[str, Any]) -> Dict[str, Any]:
         "metric": "section_fill_rate",
         "note": "章节填充率，仅表示有返回内容的 section 占比，不是内容准确率",
     }
-    return report
+    return synthesize_risk_conclusions(report)
 
 
 def _merge_review_records(previous: Any, current: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
@@ -1104,6 +1218,10 @@ def main() -> None:
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础 11 个风险工具，不探测欠税公告/破产重整扩展接口")
+    parser.add_argument("--probe-top", type=int, default=10, help="L4跨企业/舆情MCP深挖前N家母子公司与法人股东风险传导（默认10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="禁用L4关联方传导与负面舆情探测（仅运行L3本域案由/角色/融资分析）")
+    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成涉诉风险台账 Excel、时间线看板 HTML 与风控简报 MD")
     args = parser.parse_args()
 
     if not 1 <= args.page_size <= 50:
@@ -1112,16 +1230,41 @@ def main() -> None:
         parser.error("--max-pages 必须为正整数")
     if args.dry_run:
         payload = build_dry_run_payload(args.enterprise, args.keyword_type)
+        deep_on = not args.no_deep_probe
+        payload.setdefault("data_source", {})["enabled_modules"] = {"deep_probe_enabled": deep_on}
+        if isinstance(payload.get("core_analysis", {}).get("risk_forensics"), dict):
+            payload["core_analysis"]["risk_forensics"]["deep_probe_enabled"] = deep_on
+            if not deep_on:
+                payload["core_analysis"]["risk_forensics"]["affiliate_contagion"] = []
+                payload["core_analysis"]["risk_forensics"]["news_summary"] = {}
     else:
-        payload = build_payload(args.enterprise, args.keyword_type, args.page_size, args.max_pages)
+        payload = build_payload(
+            args.enterprise,
+            args.keyword_type,
+            args.page_size,
+            args.max_pages,
+            include_extended=not args.basic_only,
+            deep_probe=not args.no_deep_probe,
+            probe_top=max(0, args.probe_top),
+        )
 
+    payload = synthesize_risk_conclusions(payload)
     payload = prepare_draft(payload)
+
+    if not args.no_deliverables:
+        deliv_dir = None
+        if args.report_output:
+            deliv_dir = pathlib.Path(args.report_output).expanduser().parent
+        elif args.output:
+            deliv_dir = pathlib.Path(args.output).expanduser().parent
+        if deliv_dir is not None:
+            generate_deliverables(payload, deliv_dir)
 
     if args.output:
         out = pathlib.Path(args.output).expanduser()
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json_dumps(payload, pretty=True), encoding="utf-8")
-        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run})
+        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run, "deliverables": payload.get("deliverables", [])})
     else:
         print_json(payload)
 

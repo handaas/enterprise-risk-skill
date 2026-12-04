@@ -126,3 +126,16 @@ python scripts/render_report.py --input output/risk.json --output output/risk.md
 离线修订入口：`compose_report.py::apply_content_review(report)`。正常生成（`build_payload` / CLI 非 `--dry-run`）已在组装阶段自动执行同一确定性规则整理（不是 AI 语义审校）；离线入口只读报告已有字段，不查 MCP；修正项写入 `data_source.content_review.corrections`，重复处理保留既有修正记录。司法阶段分布保持“未去重、不等于独立案件数、未提供当事人角色/裁判结果/履行状态”的样本边界说明。
 
 审校复核：完整保留有来源的摘要句子及采集层“数据缺口／主体解析受阻”提示；重审不得引用 `/core_analysis/ai_normalization` 等既有 AI 视图作为原始证据。HTML 与 Markdown 应使用一致的样本数量、趋势顺序及数据列，单元格中的竖线和换行不得破坏表格结构。
+
+<!-- DOMAIN_DELIVERABLES_REFOUT_DOC -->
+## 领域原生交付物契约
+
+除统一骨架报告外，`compose_*.py` 在 `prepare_draft()` 后与 `review_report.py` 在 `apply_review()` 后均会在同目录触发领域交付物渲染，并将元数据写入顶层 `deliverables` 列表（每项含 `kind` / `path` / `title`）：
+
+- **`企业涉诉与失信风险台账_<主体>.xlsx`**（`deliverables[].kind = "`xlsx`"`）：6-Sheet 风险台账（风险评分与7类司法分列 / 司法涉诉与限高明细 / 行政处罚经营异常与欠税 / 动产抵押与知产出质 / 全量风控事件时间轴 / 案由原被告拆解与关联传导）。
+- **`企业风险事件时间线看板_<主体>.html`**（`deliverables[].kind = "`timeline_html`"`）：纯离线交互风控时间线看板（7 类司法分布 + 高频案由柱图 + 欠税/破产扩展探测 + 融资承压与 L4 关联方风险传导/负面舆情面板 + 分类筛选 + CSV 导出 + 静态 `<svg>` 保底），零外部 CDN。
+- **`企业风控简要备忘录_<主体>.md`**（`deliverables[].kind = "`card_md`"`）：面向风控/商务沟通的 Markdown 风险速查卡（含第五部分深度案由/原被告/关联传导摘要）。
+
+- **开关与依赖**：需安装 `openpyxl`（及本机 Node.js 用于静态 SVG 预渲染）；支持 `--no-deliverables` 抑制交付件写入；`--basic-only` 关闭扩展 MCP 探测工具（`risk_insight_tax_arrears`、`risk_insight_bankruptcy`）；`--probe-top N`（默认 `10`）与 `--no-deep-probe` 控制 L4 跨企业与负面舆情传导探测。
+- **离线与空值保底**：所有 Office 产物需通过 OOXML Schema 校验；所有 HTML 交付物零外部 CDN，稀疏/空数据回退渲染真实证据覆盖率仪表盘 `<svg>`，不编造业务数值。
+- **领域防幻觉底线**：7 类司法计数独立分列、未去重不冒充独立案件数；未明确披露当事方角色的一律归为『未披露诉讼地位』；上游风险分仅作原始字段展示，不将缺失/未覆盖推断为“无风险”。
