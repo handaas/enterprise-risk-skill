@@ -145,7 +145,7 @@ python scripts/compose_report.py \
   --pdf-output output/report.pdf
 ```
 
-同时产出四个文件：
+同时产出以下文件：
 
 | 文件 | 说明 |
 | --- | --- |
@@ -153,22 +153,13 @@ python scripts/compose_report.py \
 | `output/report.md` | Markdown 格式，适合放入 Wiki / 文档系统 |
 | `output/report.json` | 结构化原始数据，适合二次处理 |
 | `output/report.pdf` | 打印友好版，需安装 Playwright；含图表的生成另需 Node.js |
+| `output/企业涉诉与失信风险台账_<主体>.xlsx` | 多工作表风险核查台账，汇总司法分项统计、涉诉与限高明细、行政处罚、欠税、抵押出质及关联风险 |
+| `output/企业风险事件时间线看板_<主体>.html` | 离线交互风控时间线看板，展示司法分布、高频案由与风险事件明细，浏览器直接打开 |
+| `output/企业风控简要备忘录_<主体>.md` | 面向风控与商务核查的 Markdown 风险速查备忘录 |
+
+可选参数：支持 `--basic-only` 仅查询基础风控维度、`--probe-top N` 或 `--no-deep-probe` 调整关联排查范围；附加 `--no-deliverables` 时仅生成基础报告。
 
 HTML 打开时先显示生成期内嵌的静态 SVG 图表，无需 JavaScript；允许 JavaScript 时再以 ECharts 增强 tooltip、图例等交互，交互失败仍保留静态图表。静态优先渲染不保证会剥离 SVG / 图片或只展示 HTML 源码的平台能显示图表。
-
-<!-- DOMAIN_DELIVERABLES_README_DOC -->
-### 领域原生交付物（Multi-Format Deliverables）
-
-除标准 `report.html` / `report.md` / `report.json` 外，默认还在同一输出目录自动生成贴合本领域工作流的高价值交付件：
-
-| 文件 | 说明 |
-| --- | --- |
-| `企业涉诉与失信风险台账_<主体>.xlsx` | 6-Sheet 风险台账（风险评分与7类司法分列 / 司法涉诉与限高明细 / 行政处罚经营异常与欠税 / 动产抵押与知产出质 / 全量风控事件时间轴 / 案由原被告拆解与关联传导） |
-| `企业风险事件时间线看板_<主体>.html` | 纯离线交互风控时间线看板（7 类司法分布 + 高频案由柱图 + 欠税/破产扩展探测 + 融资承压与关联传导/负面舆情面板 + 静态 `<svg>` 保底），零外部 CDN |
-| `企业风控简要备忘录_<主体>.md` | 面向风控/商务沟通的 Markdown 风险速查卡（含第五部分深度案由/原被告/关联传导摘要） |
-
-- 依赖扩展：`openpyxl`；支持 `--no-deliverables`、`--basic-only`、`--probe-top 10` / `--no-deep-probe`。
-- **核验与边界**：7 类司法计数独立分列、未去重不冒充独立案件数；未明确写明当事人角色的一律归为『未披露诉讼地位』；上游风险分仅作原始字段展示，不将缺失/未覆盖推断为“无风险”。
 
 ### 重渲染已有 JSON
 
