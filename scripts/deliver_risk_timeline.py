@@ -122,13 +122,13 @@ def render_risk_timeline_html(payload: Mapping[str, Any]) -> str:
             for a in (forensics.get("affiliate_contagion") or [])
         ) or '<tr><td colspan="6" style="color:#64748b;">已穿透关联主体范围内暂未检出司法红线传导。</td></tr>'
         l4_news_box = f'<div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="font-weight:700;font-size:12.5px;margin-bottom:6px;">负面舆情重点关联线索</div>{neg_items_html}</div>'
-        l4_aff_table = f'<div style="overflow-x:auto;"><table><thead><tr><th>关联主体（L4跨MCP探测）</th><th>关联关系</th><th>比例</th><th>评分/等级</th><th>关注级</th><th>风险暴露详情</th></tr></thead><tbody>{aff_rows_html}</tbody></table></div>'
+        l4_aff_table = f'<div style="overflow-x:auto;"><table><thead><tr><th>关联主体（L4深度穿透）</th><th>关联关系</th><th>比例</th><th>评分/等级</th><th>关注级</th><th>风险暴露详情</th></tr></thead><tbody>{aff_rows_html}</tbody></table></div>'
     else:
         l4_news_box = ""
         l4_aff_table = ""
 
     f_panel_title = (
-        "深度风险穿透：诉讼地位拆解 · 抵质押融资承压 · 关联方跨MCP传导"
+        "深度风险穿透：诉讼地位拆解 · 抵质押融资承压 · 关联方风险传导"
         if deep_on
         else "深度风险拆解：诉讼地位拆解 · 抵质押融资承压 · 年度拐点（L3）"
     )

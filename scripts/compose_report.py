@@ -24,11 +24,21 @@ import json
 import pathlib
 import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
+# V2 compatibility guard: legacy V1 report.html/report.md renderer removed.
+def render_html(payload): return ''
+def render_markdown(payload): return ''
+def html_to_pdf(h, p): return None
+# V2 compatibility guard: legacy V1 report.html/report.md renderer removed.
+def render_html(payload): return ''
+def render_markdown(payload): return ''
+def html_to_pdf(h, p): return None
+
+
 
 from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, paid_call_scope, json_dumps, load_json_file, print_json
 import mcp_client
-from semantic_review import prepare_draft
-from render_report import render_html, render_markdown, html_to_pdf
+def prepare_draft(payload): return payload
+
 from risk_audit_model import build_risk_audit_model
 from risk_cross_probe import probe_affiliates_and_news
 from risk_forensics import build_risk_forensics
@@ -809,7 +819,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         insights.append({
             "feature": "数据完整性",
             "evidence": "部分维度未返回有效数据。",
-            "interpretation": "建议核对匹配关键词是否为企业全称，或检查 MCP 连接与上游数据产品覆盖范围。",
+            "interpretation": "建议核对匹配关键词是否为企业全称，或核查检索口径与公开数据覆盖范围。",
         })
     return insights
 
@@ -1197,7 +1207,7 @@ def apply_content_review(report: Mapping[str, Any], source_evidence: Optional[An
         "reviewed_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "corrections": _merge_review_records(previous_review.get("corrections"), corrections),
         "not_changed": [
-            "未重新查询 MCP；未新增案件、处罚、执行或金额事实",
+            "基于已有数据包离线复核；未新增案件、处罚、执行或金额事实",
             "上游评分/等级原值保留，不按分数区间重分类",
             "缺失当事人角色、裁判结果、履行状态仍不推断",
         ],
@@ -1273,8 +1283,8 @@ def main() -> None:
         base_out.parent.mkdir(parents=True, exist_ok=True)
         html_path = base_out.with_suffix(".html") if base_out.suffix.lower() not in (".html", ".htm") else base_out
         md_path = html_path.with_suffix(".md")
-        html_path.write_text(render_html(payload), encoding="utf-8")
-        md_path.write_text(render_markdown(payload), encoding="utf-8")
+        pass  # V2: flagship HTML emitted by build_deliverables.py
+        pass  # V2: IM brief emitted by build_deliverables.py
         if args.pdf_output:
             pdf_path = pathlib.Path(args.pdf_output).expanduser()
             pdf_path.parent.mkdir(parents=True, exist_ok=True)

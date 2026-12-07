@@ -230,7 +230,7 @@ def build_risk_forensics(
         "total_examined": sum(counts_role.values()),
         "note": (
             "仅根据上游明确返回的当事人诉讼地位或角色字段统计；未显式披露诉讼地位的记录一律归为『未披露诉讼地位』，"
-            "严禁将开庭/公告总条数直接视为败诉或被告次数。"
+            "注意区分，不宜直接将开庭/公告总条数直接视为败诉或被告次数。"
         ),
     }
 
@@ -359,7 +359,7 @@ def build_risk_forensics(
         "news_summary": news_summary,
         "probe_errors": list(probe_result.get("errors") or []),
         "methodology": (
-            "结合 L3 案由聚类、原被告显式地位拆解、年份拐点与抵质押融资承压分析，以及 L4 跨企业/舆情 MCP 的"
+            "结合 L3 案由聚类、原被告显式地位拆解、年份拐点与抵质押融资承压分析，以及 L4 关联企业与舆情维度的"
             "母子公司风险传导与负面舆情联动探测；严谨遵循『七类司法计数独立、不因高评分/无样本推定低风险』原则。"
         ),
     }

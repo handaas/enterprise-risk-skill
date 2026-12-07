@@ -294,7 +294,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         out.append(_mk(
             "中关注" if neg >= 10 else "提示参考", conf, cs, "L4负面舆情交叉印证",
             f"跨源舆情检出负面报道 {neg} 条（总舆情 {tot} 条），与司法暴露形成共振",
-            "来自 news-mcp-server 情感统计与企业风险事件交叉比对",
+            "来自 舆情与风险专项数据 情感统计与企业风险事件交叉比对",
             "抽核近期负面舆情原文，区分历史陈年诉讼余波与新增违约/监管爆发事件",
         ))
     return out

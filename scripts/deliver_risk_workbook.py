@@ -245,7 +245,7 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
         ws6,
         8 if deep_on else 7,
         f"{model['subject_name']} · 深度风控穿透：案由结构 · 原被告地位 · 融资承压" + (" · 关联传导" if deep_on else ""),
-        str(forensics.get("methodology") or "严禁将未披露角色默认为被告。"),
+        str(forensics.get("methodology") or "注意区分，不宜直接将未披露角色默认为被告。"),
     )
     role = forensics.get("role_decomposition") or {}
     fin = forensics.get("financing_stress") or {}
@@ -260,7 +260,7 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     ]
     if deep_on:
         meta_rows.append(
-            ["经营异常在列 / 已移出", f"在列 {anom.get('active_count', 0)} / 已移出 {anom.get('removed_count', 0)}", "负面舆情 / 总舆情", f"{nsum.get('negative', '-')} / {nsum.get('total', '-')}", "跨MCP关联方传导预警", str((forensics.get("summary_kpis") or {}).get("contagion_alerts", 0)), _safe_excel("；".join(anom.get("active_reasons") or []) or "当前无在列异常原因")]
+            ["经营异常在列 / 已移出", f"在列 {anom.get('active_count', 0)} / 已移出 {anom.get('removed_count', 0)}", "负面舆情 / 总舆情", f"{nsum.get('negative', '-')} / {nsum.get('total', '-')}", "L4关联方传导预警", str((forensics.get("summary_kpis") or {}).get("contagion_alerts", 0)), _safe_excel("；".join(anom.get("active_reasons") or []) or "当前无在列异常原因")]
         )
     else:
         meta_rows.append(
@@ -277,7 +277,7 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     r = _table(ws6, r, ["年份", "暴露事件数", "风险构成明细", "同比变化与拐点提示"], yr_rows, [14, 14, 42, 30], wrap_cols={3, 4}, center_cols={1, 2}, sev_col=4)
 
     if deep_on:
-        ws6.cell(r, 1, "三、核心母子公司与法人股东跨 MCP 风险传导排查").font = _SEC_FONT
+        ws6.cell(r, 1, "三、核心母子公司与法人股东风险传导排查").font = _SEC_FONT
         r += 1
         aff_rows = [
             [
