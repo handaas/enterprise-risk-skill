@@ -141,13 +141,13 @@ def build_risk_audit_model(payload: Mapping[str, Any], *, dry_run: bool = False)
 
     upstream_score = _s(score_ov.get("风险评分"))
     upstream_level = _s(score_ov.get("风险等级"))
-    upstream_note = _s(score_ov.get("上游评级说明") or score_ov.get("风险评级依据"))
+    upstream_note = _s(score_ov.get("风险模型评级说明") or score_ov.get("上游评级说明") or score_ov.get("风险评级依据"))
     has_judicial = any((c["count"] or 0) > 0 for c in litigation_cats)
 
     score_warning = (
-        f"上游模型评分 {upstream_score}（{upstream_level}），但存在非零司法暴露，不能据此认定总体低风险，必须结合明细逐案核验。"
+        f"风险模型评分 {upstream_score}（{upstream_level}），但存在非零司法暴露，不能据此认定总体低风险，必须结合明细逐案核验。"
         if has_judicial
-        else f"上游模型评分 {upstream_score}（{upstream_level}）；仅作为上游单源参考，不替代合规原件查验。"
+        else f"风险模型评分 {upstream_score}（{upstream_level}）；仅作为单源模型参考，不替代合规原件查验。"
     )
     if requires_confirm:
         score_warning = "当前主体尚存多个模糊候选，未确认前不形成主体风险判断。"
@@ -173,9 +173,9 @@ def build_risk_audit_model(payload: Mapping[str, Any], *, dry_run: bool = False)
         "upstream_note": upstream_note,
         "score_warning": score_warning,
         "methodology_note": (
-            "1) 诉讼7类计数分别来自上游字段，同一事件可跨阶段出现，严禁跨类累加为独立案件总数；"
-            "2) 上游未返回当事人角色、裁判结果或履行状态时不得自行推断；"
-            "3) 即使上游评分高或标签为'低风险'，存在司法/限高/执行/欠税记录时一律禁止认定低风险。"
+            "1) 诉讼7类计数分别来自披露字段，同一事件可跨阶段出现，严禁跨类累加为独立案件总数；"
+            "2) 公开登记记录未披露当事人角色、裁判结果或履行状态时不得自行推断；"
+            "3) 即使风险模型评分高或标签为'低风险'，存在司法/限高/执行/欠税记录时一律禁止认定低风险。"
         ),
         "litigation_cats": litigation_cats,
         "summary_counts": summary_counts,

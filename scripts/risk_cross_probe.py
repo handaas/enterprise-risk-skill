@@ -370,7 +370,7 @@ def _discover_affiliates(enterprise: str, g4_res: Any, inv_res: Any, max_entitie
     for item in _first_list(inv_res):
         if len(out) >= max_entities:
             break
-        _add(item.get("name") or item.get("entName") or item.get("investEnterprise"), "对外投资(L1)", item.get("ratio") or item.get("fundedRatio"), item.get("operStatus"))
+        _add(item.get("name") or item.get("entName") or item.get("investEnterprise"), "对外投资", item.get("ratio") or item.get("fundedRatio"), item.get("operStatus"))
 
     g4 = _as_result(g4_res) if not _is_err(g4_res) else {}
     if isinstance(g4, dict):

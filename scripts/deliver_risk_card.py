@@ -19,21 +19,32 @@ def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
     lines: List[str] = [
         f"# 企业风控速查简报 · {model.get('subject_name', '-')}",
         "",
-        f"> **口径警示**：{model.get('score_warning', '-')}",
+        f"> **口径提示**：{model.get('score_warning', '-')}",
         "",
-        "## 一、上游风险模型原值",
+        "## 一、风险评分模型原值",
         "",
-        f"- **上游模型评分**：{model.get('upstream_score', '-')}｜**上游模型等级**：{model.get('upstream_level', '-')}",
-        f"- **上游评级说明**：{model.get('upstream_note', '-')}",
+        f"- **风险模型评分**：{model.get('upstream_score', '-')}｜**风险模型等级**：{model.get('upstream_level', '-')}",
+        f"- **评级说明**：{model.get('upstream_note', '-')}",
         "",
         "## 二、七类司法维度独立统计（禁止跨类合并为总数）",
         "",
     ]
+    lit_totals: dict[str, Any] = {}
     for c in model.get("litigation_cats") or []:
         lines.append(f"- **{c['category']}**：{c['count_display']}（{c['note']}）")
-    lines.extend(["", "## 三、重点合规与资产权利受限计数", ""])
+        lit_totals[str(c.get("category") or "")] = c.get("count_display")
+    pag_info = ((payload.get("data_source") or {}).get("pagination") or {})
+    lines.extend(["", "## 三、重点合规与资产权利受限抽样明细计数", ""])
     for s in model.get("summary_counts") or []:
-        lines.append(f"- **{s['dimension']}**：{s['count']} 条")
+        dim = str(s.get("dimension") or "")
+        cnt = s.get("count")
+        tot_ref = lit_totals.get(dim)
+        if not tot_ref and isinstance(pag_info.get(dim), Mapping) and pag_info[dim].get("total"):
+            tot_ref = pag_info[dim].get("total")
+        if tot_ref not in (None, "", "-") and str(tot_ref) != str(cnt):
+            lines.append(f"- **{dim}**：本次抽样明细 {cnt} 条（公开记录总量 {tot_ref} 条）")
+        else:
+            lines.append(f"- **{dim}**：{cnt} 条")
     timeline = model.get("timeline") or []
     lines.extend(["", "## 四、近期风险事件摘要 Top 10", ""])
     if timeline:
@@ -61,7 +72,7 @@ def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
     ) or "样本未披露具体案由"
     lines.extend([
         "",
-        "## 五、深度风险穿透：案由拆解、融资承压与关联传导" if deep_on else "## 五、深度风险拆解：案由、诉讼地位与融资承压（L3）",
+        "## 五、深度风险核查：案由拆解、融资承压与关联传导" if deep_on else "## 五、深度风险拆解：案由、诉讼地位与融资承压",
         "",
         f"- **显式诉讼地位拆解**（样本 {role.get('total_examined', 0)} 条）：原告/申请方 {role.get('plaintiff_or_applicant', 0)} 条｜被告/被执行方 {role.get('defendant_or_respondent', 0)} 条｜未披露诉讼地位 {role.get('undisclosed', 0)} 条",
         f"- **高频案由聚类**：{causes_txt}",
@@ -70,7 +81,7 @@ def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
     ])
     if deep_on:
         lines.append(
-            f"- **关联主体传导（L4 跨风险探测 {fkpis.get('probed_affiliates', 0)} 家）**：触发风险传导关注 **{fkpis.get('contagion_alerts', 0)}** 家"
+            f"- **关联主体风险传导（核查 {fkpis.get('probed_affiliates', 0)} 家）**：触发风险传导关注 **{fkpis.get('contagion_alerts', 0)}** 家"
         )
         for aff in [a for a in (forensics.get("affiliate_contagion") or []) if a.get("has_contagion")][:5]:
             lines.append(

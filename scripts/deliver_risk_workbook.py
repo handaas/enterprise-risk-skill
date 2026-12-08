@@ -137,17 +137,17 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     ws1 = wb.active
     ws1.title = "风险评分与7类司法分列"
     r = _banner(ws1, 4, f"{model['subject_name']} · 企业涉诉/合规风险独立口径总览", model["methodology_note"])
-    ws1.cell(r, 1, "一、上游风险模型原值与风控边界提示").font = _SEC_FONT
+    ws1.cell(r, 1, "一、风险模型原值与风控边界提示").font = _SEC_FONT
     r += 1
     ov_rows = [
-        ["上游模型评分", model.get("upstream_score"), "上游模型等级", model.get("upstream_level")],
-        ["上游评级说明", model.get("upstream_note"), "风控警示", model.get("score_warning")],
+        ["风险模型评分", model.get("upstream_score"), "风险模型等级", model.get("upstream_level")],
+        ["风险模型评级说明", model.get("upstream_note"), "风控警示", model.get("score_warning")],
     ]
     r = _table(ws1, r, ["口径项", "数值/内容", "口径项", "数值/说明"], ov_rows, [22, 34, 22, 58], wrap_cols={2, 4})
     ws1.cell(r, 1, "二、7 类司法诉讼维度独立统计（禁止跨类累加为独立案件总数）").font = _SEC_FONT
     r += 1
     lit_rows = [[x.get("category"), x.get("count") if x.get("count") is not None else x.get("count_display"), x.get("note")] for x in (model.get("litigation_cats") or [])]
-    r = _table(ws1, r, ["司法阶段/类别", "上游记录数", "独立口径与边界说明"], lit_rows, [24, 18, 72], wrap_cols={3}, center_cols={2})
+    r = _table(ws1, r, ["司法阶段/类别", "公开记录数", "独立口径与边界说明"], lit_rows, [24, 18, 72], wrap_cols={3}, center_cols={2})
     ws1.cell(r, 1, "三、非诉讼风险与资产受限记录数").font = _SEC_FONT
     r += 1
     sc_rows = [[x.get("dimension"), x.get("count")] for x in (model.get("summary_counts") or [])]
@@ -260,7 +260,7 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     ]
     if deep_on:
         meta_rows.append(
-            ["经营异常在列 / 已移出", f"在列 {anom.get('active_count', 0)} / 已移出 {anom.get('removed_count', 0)}", "负面舆情 / 总舆情", f"{nsum.get('negative', '-')} / {nsum.get('total', '-')}", "L4关联方传导预警", str((forensics.get("summary_kpis") or {}).get("contagion_alerts", 0)), _safe_excel("；".join(anom.get("active_reasons") or []) or "当前无在列异常原因")]
+            ["经营异常在列 / 已移出", f"在列 {anom.get('active_count', 0)} / 已移出 {anom.get('removed_count', 0)}", "负面舆情 / 总舆情", f"{nsum.get('negative', '-')} / {nsum.get('total', '-')}", "关联方风险传导预警", str((forensics.get("summary_kpis") or {}).get("contagion_alerts", 0)), _safe_excel("；".join(anom.get("active_reasons") or []) or "当前无在列异常原因")]
         )
     else:
         meta_rows.append(

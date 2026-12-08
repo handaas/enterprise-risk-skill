@@ -52,7 +52,7 @@ def _dry_run_forensics(subject_name: str) -> Dict[str, Any]:
             "third_party_or_other": 0,
             "undisclosed": 1,
             "total_examined": 3,
-            "note": "【样例演练】仅基于上游明确披露的诉讼地位字段归类；未返回当事方身份标签的记录一律计入『未披露诉讼地位』。",
+            "note": "【样例演练】仅基于公开登记记录明确披露的诉讼地位字段归类；未返回当事方身份标签的记录一律计入『未披露诉讼地位』。",
         },
         "yearly_trend": [
             {"year": "2024", "count": 1, "categories": "开庭公告(1)", "yoy_flag": "基准年"},
@@ -75,7 +75,7 @@ def _dry_run_forensics(subject_name: str) -> Dict[str, Any]:
         "affiliate_contagion": [
             {
                 "name": f"{subject_name[:6]}制造子公司（样例）",
-                "relation": "对外投资(L1)",
+                "relation": "对外投资",
                 "ratio": "100%",
                 "status": "存续",
                 "risk_score": "68",
@@ -86,7 +86,7 @@ def _dry_run_forensics(subject_name: str) -> Dict[str, Any]:
             },
             {
                 "name": "示例华东研发有限公司",
-                "relation": "对外投资(L1)",
+                "relation": "对外投资",
                 "ratio": "60%",
                 "status": "存续",
                 "risk_score": "92",
@@ -106,7 +106,7 @@ def _dry_run_forensics(subject_name: str) -> Dict[str, Any]:
             ],
         },
         "probe_errors": [],
-        "methodology": "【样例演练】覆盖 L3 案由聚类、原被告角色拆解、年份飙升拐点、抵押出质融资压力、经营异常在列/历史区分，以及 L4 核心关联方风险传导与负面舆情联动。",
+        "methodology": "【样例演练】覆盖案由聚类、原被告角色拆解、年份飙升拐点、抵押出质融资压力、经营异常在列/历史区分，以及核心关联方风险传导与负面舆情联动。",
     }
 
 
@@ -229,7 +229,7 @@ def build_risk_forensics(
         "undisclosed": counts_role["undisclosed"],
         "total_examined": sum(counts_role.values()),
         "note": (
-            "仅根据上游明确返回的当事人诉讼地位或角色字段统计；未显式披露诉讼地位的记录一律归为『未披露诉讼地位』，"
+            "仅根据公开登记记录明确披露的当事人诉讼地位或角色字段统计；未显式披露诉讼地位的记录一律归为『未披露诉讼地位』，"
             "注意区分，不宜直接将开庭/公告总条数直接视为败诉或被告次数。"
         ),
     }
@@ -359,7 +359,7 @@ def build_risk_forensics(
         "news_summary": news_summary,
         "probe_errors": list(probe_result.get("errors") or []),
         "methodology": (
-            "结合 L3 案由聚类、原被告显式地位拆解、年份拐点与抵质押融资承压分析，以及 L4 关联企业与舆情维度的"
+            "结合案由聚类、原被告显式地位拆解、年份拐点与抵质押融资承压分析，以及关联企业与舆情维度的"
             "母子公司风险传导与负面舆情联动探测；严谨遵循『七类司法计数独立、不因高评分/无样本推定低风险』原则。"
         ),
     }

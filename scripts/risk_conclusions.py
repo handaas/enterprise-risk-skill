@@ -105,7 +105,7 @@ def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
 
 def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_l4: bool = False) -> Tuple[str, float]:
     if is_l4:
-        return "高置信(跨源核验)", 1.0
+        return "高置信(多维交叉核对)", 1.0
     if is_stats:
         return "高置信(全量统计)", 0.95
     trunc = gate.get("truncated") or []
@@ -113,7 +113,7 @@ def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = Fal
         return f"中置信(样本{sample_n}条)", 0.85
     if trunc and sample_n > 0:
         lbl, f, t = trunc[0]
-        return f"样本观察({f}/{t}条，建议--max-pages 5)", 0.68
+        return f"样本观察({f}/{t}条，可扩样复核)", 0.68
     if sample_n > 0:
         return f"样本观察(样本{sample_n}条)", 0.72
     return "线索观察(待补采)", 0.60
@@ -216,7 +216,7 @@ def _apply_conclusions(
             extra_bits.append(consolidated_limit_note)
         if gate["small_truncated"]:
             lbl, f, t = gate["truncated"][0]
-            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计请使用 --max-pages 5 或更高预算。"
+            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计可扩大分页采样范围复核。"
             if "采样边界提示" not in str(caliber.get("limit") or ""):
                 extra_bits.append(gate_txt)
         if extra_bits:
@@ -240,7 +240,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         out.append(_mk(
             "P0红线", conf, cs, "7类司法高危红线(分列口径)",
             f"检出刚性信用红线：{'、'.join(red_parts)}" + (f"（另开庭公告 {int(kt)} 条）" if kt and kt > 0 else ""),
-            f"上游模型评分 {mmap.get('上游模型评分', '-')} / 等级 {mmap.get('上游模型等级', '-')}；七类司法独立计次不累加",
+            f"风险模型评分 {mmap.get('风险模型评分') or mmap.get('上游模型评分', '-')} / 等级 {mmap.get('风险模型等级') or mmap.get('上游模型等级', '-')}；七类司法独立计次不累加",
             "纳入一票否决或交割前清偿核验清单，逐案查验执行标的总额与账户冻结状态",
         ))
 
@@ -254,7 +254,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         conf, cs = _detail_conf(tax_cnt + bk_cnt + mort_cnt + ip_cnt, gate, is_stats=True)
         sev = "高关注" if (tax_cnt > 0 or bk_cnt > 0) else "中关注"
         out.append(_mk(
-            sev, conf, cs, "L3融资承压与资产权利受限",
+            sev, conf, cs, "融资承压与资产权利受限",
             f"资产受限与信用承压定级「{fin.get('stress_tier', '-')}」：欠税 {tax_cnt} 笔、破产 {bk_cnt} 条、动产抵押 {mort_cnt} 笔、知产出质 {ip_cnt} 笔",
             f"主要抵/质权人：{fin.get('top_pledgees', '-')}",
             "核验完税证明、抵押主债权余额及核心设备/专利处置受限范围",
@@ -267,7 +267,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         c0 = causes[0]
         conf, cs = _detail_conf(len(core.get("court_hearings") or []), gate)
         out.append(_mk(
-            "核心发现", conf, cs, "L3高频案由与诉讼角色拆解",
+            "核心发现", conf, cs, "高频案由与诉讼角色拆解",
             f"样本高频案由首位「{c0.get('cause')}」（{c0.get('count')} 条，占 {c0.get('share_pct', '-')}）；角色拆解：原告 {role.get('plaintiff_or_applicant', 0)} / 被告 {role.get('defendant_or_respondent', 0)} / 未披露 {role.get('undisclosed', 0)}",
             f"代表案号：{c0.get('sample_case_no', '-')}",
             "重点核查未披露角色的判决原文，厘清主体真实原被告地位与或有负债敞口",
@@ -279,7 +279,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         conf, cs = _detail_conf(len(affs), gate, is_l4=True)
         top_names = "、".join(str(a.get("name") or "-") for a in affs[:3])
         out.append(_mk(
-            "高关注", conf, cs, "L4关联方风险传导",
+            "高关注", conf, cs, "关联方风险传导",
             f"穿透 {len(f.get('affiliate_contagion') or [])} 家核心股东/子公司，检出 {len(affs)} 家存在司法风险传导（含 {top_names}）",
             f"首要传导暴露：{affs[0].get('name')} — {affs[0].get('risk_flags', '-')}",
             "排查母子公司连带担保、资金归集及交叉违约条款，隔离关联风险蔓延",
@@ -292,8 +292,8 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         tot = ns.get("total", "-")
         conf, cs = _detail_conf(neg, gate, is_l4=True)
         out.append(_mk(
-            "中关注" if neg >= 10 else "提示参考", conf, cs, "L4负面舆情交叉印证",
-            f"跨源舆情检出负面报道 {neg} 条（总舆情 {tot} 条），与司法暴露形成共振",
+            "中关注" if neg >= 10 else "提示参考", conf, cs, "负面舆情交叉印证",
+            f"多维交叉核对舆情检出负面报道 {neg} 条（总舆情 {tot} 条），与司法暴露形成共振",
             "来自 舆情与风险专项数据 情感统计与企业风险事件交叉比对",
             "抽核近期负面舆情原文，区分历史陈年诉讼余波与新增违约/监管爆发事件",
         ))

@@ -648,9 +648,9 @@ def build_core_analysis(
     # It is the upstream model's explanation text, not a verified causal factor.
     reason = s.get("risk_reason") or s.get("riskReason")
     if isinstance(reason, list) and reason:
-        score_kv["上游评级说明"] = "、".join(str(x) for x in reason if x)
+        score_kv["风险模型评级说明"] = "、".join(str(x) for x in reason if x)
     elif reason:
-        score_kv["上游评级说明"] = _text(reason)
+        score_kv["风险模型评级说明"] = _text(reason)
 
     # Litigation profile KV: real camelCase totals.
     litigation_kv = _kv_from(lit, _LITIGATION_TOTAL_FIELDS)
@@ -684,12 +684,12 @@ def build_core_analysis(
     def _section_note(label: str, payload: Any, rows: Sequence[Mapping[str, Any]]) -> str:
         total = _safe_total(payload) if isinstance(payload, dict) else None
         if total is None:
-            return f"{label}：上游未返回总数，本次采集 {len(rows)} 条"
-        return f"{label}：上游总数 {_text(total)} 条，本次采集 {len(rows)} 条"
+            return f"{label}：公开记录未返回总数，本次采集 {len(rows)} 条"
+        return f"{label}：公开记录总量 {_text(total)} 条，本次采集 {len(rows)} 条"
 
     sections = [
-        {"key": "score_overview", "title": "上游模型风险评分", "kind": "gauge", "note": "上游模型评分与等级（满分 100），不替代司法及合规明细核验", "chart": {"value_key": "风险评分", "level_key": "风险等级", "max": 100}},
-        {"key": "litigation_overview", "title": "诉讼风险画像", "kind": "kv", "note": "按上游字段呈现开庭/立案/裁判/执行/限高/失信记录数；未提供当事人角色、裁判结果或履行状态"},
+        {"key": "score_overview", "title": "风险模型评分", "kind": "gauge", "note": "风险模型评分与等级（满分 100），不替代司法及合规明细核验", "chart": {"value_key": "风险评分", "level_key": "风险等级", "max": 100}},
+        {"key": "litigation_overview", "title": "诉讼风险画像", "kind": "kv", "note": "按披露字段呈现开庭/立案/裁判/执行/限高/失信记录数；未提供当事人角色、裁判结果或履行状态"},
         {"key": "litigation_dist", "title": "诉讼阶段分布", "kind": "bar", "note": "按诉讼阶段统计记录数；同一事件可能在不同阶段各计一次，不能相加为独立案件数", "chart": {"name": "阶段", "value": "数量", "orient": "v"}, "columns": [("阶段", "阶段"), ("数量", "数量")]},
         {"key": "court_hearings", "title": "开庭公告", "kind": "table", "note": _section_note("开庭公告", hearings, hearing_rows), "columns": [("案号", "案号"), ("公告类型", "公告类型"), ("法院", "法院"), ("开庭日期", "开庭日期"), ("案由", "案由"), ("公告日期", "公告日期")]},
         {"key": "court_announcements", "title": "法院公告", "kind": "table", "note": _section_note("法院公告", announce, announce_rows), "columns": [("案号", "案号"), ("公告类型", "公告类型"), ("法院", "法院"), ("案由", "案由"), ("开庭日期", "开庭日期"), ("刊登日期", "刊登日期")]},
@@ -739,14 +739,14 @@ def build_records(core: Mapping[str, Any]) -> List[Dict[str, Any]]:
 def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
     insights: List[Dict[str, Any]] = []
     metric_map = {m["label"]: str(m["value"]) for m in metrics}
-    risk_score = metric_map.get("上游模型评分") or metric_map.get("风险评分")
-    risk_level = metric_map.get("上游模型等级") or metric_map.get("风险等级")
+    risk_score = metric_map.get("风险模型评分") or metric_map.get("上游模型评分") or metric_map.get("风险评分")
+    risk_level = metric_map.get("风险模型等级") or metric_map.get("上游模型等级") or metric_map.get("风险等级")
     serious_total = metric_map.get("严重违法")
 
     judicial_exposure = bool(core.get("court_hearings") or core.get("court_announcements") or core.get("litigation_dist") or core.get("consumption_restrictions"))
     if risk_score or risk_level:
-        evidence = "、".join(p for p in (f"上游模型评分 {risk_score}" if risk_score else None, f"上游模型等级 {risk_level}" if risk_level else None) if p)
-        focus_hint = "（上游评分与等级按原值呈现，报告不自行按分数区间重分类）"
+        evidence = "、".join(p for p in (f"风险模型评分 {risk_score}" if risk_score else None, f"风险模型等级 {risk_level}" if risk_level else None) if p)
+        focus_hint = "（风险模型评分与等级按原值呈现，报告不自行按分数区间重分类）"
         if judicial_exposure:
             if risk_level and "低风险" in risk_level:
                 focus_hint += "（司法记录非零，不能据此认定总体低风险，仍需结合明细交叉核验）"
@@ -755,16 +755,16 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         insights.append({
             "feature": "综合风险水平",
             "evidence": f"{evidence}。{focus_hint}",
-            "interpretation": "评分和等级是上游模型结果；应与司法、处罚等明细交叉核验，不应单独替代总体风险判断。",
+            "interpretation": "评分和等级为风险模型结果；应与司法、处罚等明细交叉核验，不应单独替代总体风险判断。",
         })
     # 上游评级说明 (risk_reason list) insight
     score_kv = core.get("score_overview") or {}
-    reason = score_kv.get("上游评级说明") or score_kv.get("风险评级依据")
+    reason = score_kv.get("风险模型评级说明") or score_kv.get("上游评级说明") or score_kv.get("风险评级依据")
     if reason:
         insights.append({
-            "feature": "上游评级说明",
-            "evidence": f"上游原文：{reason}。",
-            "interpretation": "该内容为上游模型返回的说明字段，不是经核验的风险成因，也不代表本报告对风险来源的认定；报告未获得模型权重或贡献度。",
+            "feature": "风险模型评级说明",
+            "evidence": f"模型说明原文：{reason}。",
+            "interpretation": "该内容为风险模型披露的说明字段，不是经核验的风险成因，也不代表本报告对风险来源的认定；报告未获得模型权重或贡献度。",
         })
     # 诉讼阶段集中度 from litigation_dist bar chart rows.
     litigation_dist = core.get("litigation_dist") or []
@@ -774,7 +774,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
             insights.append({
                 "feature": "诉讼阶段集中度",
                 "evidence": f"“{conc['top']}”为最主要的诉讼阶段，占比约 {conc['top_share']:.0f}%，前 2 阶段合计 {conc['cr']:.0f}%（CR2）。",
-                "interpretation": "阶段占比仅描述上游记录数分布；未提供当事人角色、裁判结果或履行状态，不能据此推断责任、败诉、未履行或失信。",
+                "interpretation": "阶段占比仅描述公开登记记录数分布；未提供当事人角色、裁判结果或履行状态，不能据此推断责任、败诉、未履行或失信。",
             })
         dimension_sum = sum(_int(row.get("数量")) or 0 for row in litigation_dist if isinstance(row, dict))
         if dimension_sum:
@@ -787,21 +787,21 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         insights.append({
             "feature": "严重违法",
             "evidence": f"严重违法记录 {serious_total} 条。",
-            "interpretation": "该值仅描述上游严重违法产品返回的记录数；具体事由、当前状态及业务影响需逐条核验。",
+            "interpretation": "该值仅描述公开登记严重违法记录数；具体事由、当前状态及业务影响需逐条核验。",
         })
     restrictions = core.get("consumption_restrictions") or []
     if restrictions:
         insights.append({
             "feature": "限制高消费",
             "evidence": f"限制高消费记录 {len(restrictions)} 条。",
-            "interpretation": "该值仅描述上游返回的限制高消费记录；需核验案件主体身份、法律文书与当前状态，不据此推断责任或履行情况。",
+            "interpretation": "该值仅描述公开登记记录中的限制高消费记录；需核验案件主体身份、法律文书与当前状态，不据此推断责任或履行情况。",
         })
     anomalies = core.get("business_anomalies") or []
     if anomalies:
         insights.append({
             "feature": "经营异常",
             "evidence": f"经营异常记录 {len(anomalies)} 条。",
-            "interpretation": "该值仅描述上游经营异常产品返回的记录；列入原因、移出状态及当前影响需逐条核验。",
+            "interpretation": "该值仅描述公开登记经营异常记录；列入原因、移出状态及当前影响需逐条核验。",
         })
     # risk dimension coverage
     dimension_keys = [
@@ -883,9 +883,9 @@ def build_metrics(
         return "-"
 
     # Preserve upstream score and level verbatim; do not impose local thresholds.
-    metrics.append({"label": "上游模型评分", "value": _text_or_dash(s.get("risk_score")), "hint": "上游模型输出（满分 100），需与风险明细交叉核验"})
+    metrics.append({"label": "风险模型评分", "value": _text_or_dash(s.get("risk_score")), "hint": "风险模型输出（满分 100），需与风险明细交叉核验"})
     risk_level_val = _text_or_dash(s.get("risk_level"))
-    metrics.append({"label": "上游模型等级", "value": risk_level_val, "hint": "上游模型输出，不代表报告综合定性"})
+    metrics.append({"label": "风险模型等级", "value": risk_level_val, "hint": "风险模型输出，不代表报告综合定性"})
 
     def _lit_int(key: str) -> str:
         n = _int(lit.get(key))
@@ -899,8 +899,8 @@ def build_metrics(
     metrics.append({"label": "限制高消费", "value": _lit_int("limitedTotal"), "hint": "限制高消费记录数"})
     metrics.append({"label": "失信被执行", "value": _lit_int("edTotal"), "hint": "失信被执行人记录数"})
     metrics.append({"label": "严重违法", "value": _ttotal(serious), "hint": "严重违法记录条数"})
-    metrics.append({"label": "动产抵押", "value": _ttotal(mortgage), "hint": "上游 mortgageCount"})
-    metrics.append({"label": "知识产权出质", "value": _ttotal(ip_pledge), "hint": "上游 iprPledgeCount"})
+    metrics.append({"label": "动产抵押", "value": _ttotal(mortgage), "hint": "公开登记动产抵押记录数"})
+    metrics.append({"label": "知识产权出质", "value": _ttotal(ip_pledge), "hint": "公开登记知识产权出质记录数"})
     metrics.append({"label": "行政处罚", "value": _ttotal(penalties), "hint": "行政处罚记录条数"})
     metrics.append({"label": "经营异常", "value": _ttotal(anomalies), "hint": "经营异常记录条数"})
     return [m for m in metrics if m.get("value") not in ("", None, "-")]
@@ -1186,12 +1186,12 @@ def apply_content_review(report: Mapping[str, Any], source_evidence: Optional[An
     score = core.get("score_overview") or {}
     if isinstance(score, dict) and "风险评级依据" in score:
         before = score.pop("风险评级依据")
-        score["上游评级说明"] = before
+        score["风险模型评级说明"] = before
         corrections.append({
             "field": "core_analysis.score_overview.风险评级依据",
             "before": "风险评级依据",
-            "after": "上游评级说明",
-            "reason": "该字段是上游模型说明原文，不是经核验的风险成因",
+            "after": "风险模型评级说明",
+            "reason": "该字段是风险模型说明原文，不是经核验的风险成因",
         })
 
     insights = build_insights(subject, core, out.get("metrics") or [])
@@ -1229,8 +1229,8 @@ def main() -> None:
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
     parser.add_argument("--basic-only", action="store_true", help="仅调用基础 11 个风险工具，不探测欠税公告/破产重整扩展接口")
-    parser.add_argument("--probe-top", type=int, default=10, help="L4跨企业/舆情MCP深挖前N家母子公司与法人股东风险传导（默认10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="禁用L4关联方传导与负面舆情探测（仅运行L3本域案由/角色/融资分析）")
+    parser.add_argument("--probe-top", type=int, default=10, help="重点母子公司与法人股东风险传导核查上限（默认10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="禁用关联方风险传导与负面舆情核查（仅运行本域案由/角色/融资分析）")
     parser.add_argument("--no-deliverables", action="store_true", help="跳过生成涉诉风险台账 Excel、时间线看板 HTML 与风控简报 MD")
     args = parser.parse_args()
 
