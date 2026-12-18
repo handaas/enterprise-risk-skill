@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+from decimal import Decimal, InvalidOperation
 import json
 import os
 import threading
@@ -11,6 +12,10 @@ import time
 import pathlib
 import sys
 from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+import risk_time_split
+
+from mcp_server_wrapper import local_stdio_env
 
 
 # 单 MCP 闭环配置：生产环境严格仅连接当前 Skill 专属 MCP 服务（enterprise-risk-mcp-server）；
@@ -88,13 +93,8 @@ def _get_connection(domain: str = "own") -> Optional[Dict[str, str]]:
     return _get_experimental_connection(domain)
 
 
-def _resolve_wrapper_path() -> Optional[pathlib.Path]:
-    here = pathlib.Path(__file__).resolve()
-    for base in (here.parents[1], here.parents[2] if len(here.parents) > 2 else here.parents[1]):
-        cand = base / "assets" / "mcp_server_wrapper.py"
-        if cand.is_file():
-            return cand
-    return None
+def _resolve_wrapper_path() -> pathlib.Path:
+    return pathlib.Path(__file__).resolve().parent / "mcp_server_wrapper.py"
 
 def _sys_exec() -> str:
     py = os.environ.get("HANDAAS_MCP_PYTHON", "").strip()
@@ -299,8 +299,45 @@ class _SiblingClient:
                 tok = conn.get("token", "")
                 if tok and "token=" not in conn["url"]:
                     headers["Authorization"] = f"Bearer {tok}"
+
+                class _SseSafeAsyncClient(httpx.AsyncClient):
+                    async def send(self, request: Any, *args: Any, **send_kwargs: Any) -> Any:
+                        resp = await super().send(request, *args, **send_kwargs)
+                        ctype = (resp.headers.get("content-type") or "").lower()
+                        if "text/event-stream" in ctype:
+                            orig_aiter_text = resp.aiter_text
+
+                            async def _safe_aiter_lines():
+                                buf = ""
+                                async for chunk in orig_aiter_text():
+                                    buf += chunk
+                                    start = 0
+                                    i = 0
+                                    n = len(buf)
+                                    while i < n:
+                                        ch = buf[i]
+                                        if ch == "\n":
+                                            yield buf[start:i]
+                                            i += 1
+                                            start = i
+                                        elif ch == "\r":
+                                            if i + 1 < n:
+                                                yield buf[start:i]
+                                                i += 2 if buf[i + 1] == "\n" else 1
+                                                start = i
+                                            else:
+                                                break
+                                        else:
+                                            i += 1
+                                    buf = buf[start:]
+                                if buf:
+                                    yield buf.rstrip("\r")
+
+                            resp.aiter_lines = _safe_aiter_lines  # type: ignore[assignment]
+                        return resp
+
                 hc = await self._stack.enter_async_context(
-                    httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
+                    _SseSafeAsyncClient(headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
                 )
                 streams = await self._stack.enter_async_context(streamable_http_client(url=conn["url"], http_client=hc))
                 r, w, *_ = streams
@@ -310,8 +347,8 @@ class _SiblingClient:
                 spath = pathlib.Path(conn["server_path"])
                 cwd = str(spath.resolve().parents[1])
                 wp = _resolve_wrapper_path()
-                wrapper_args = [str(wp), str(spath)] if wp else [str(spath), "stdio"]
-                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=None, cwd=cwd)
+                wrapper_args = [str(wp), str(spath)]
+                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=local_stdio_env(), cwd=cwd)
                 streams = await self._stack.enter_async_context(stdio_client(params))
                 r, w, *_ = streams
             session = await self._stack.enter_async_context(ClientSession(r, w))
@@ -345,43 +382,151 @@ class _SiblingClient:
             return {"_error": f"[{OWN_SERVER_DIR}:{tool}] {exc}"}
 
 
-def _discover_affiliates(enterprise: str, g4_res: Any, inv_res: Any, max_entities: int) -> List[Dict[str, str]]:
-    out: List[Dict[str, str]] = []
+def format_source_ratio(val: Any) -> str:
+    """Preserve exact upstream ratio precision without arbitrary rounding or trailing-zero padding."""
+    if val in (None, "", "-", "—"):
+        return "-"
+    if isinstance(val, str):
+        s = val.strip()
+        if not s or s in ("-", "null", "None"):
+            return "-"
+        if "%" in s:
+            return s
+        try:
+            d = Decimal(s)
+        except InvalidOperation:
+            return s
+    elif isinstance(val, (int, float)) and not isinstance(val, bool):
+        try:
+            d = Decimal(str(val))
+        except InvalidOperation:
+            return str(val)
+    else:
+        return _text(val) or "-"
+    if d == 0:
+        return "0%"
+    pct = d * Decimal("100") if Decimal("0") < d <= Decimal("1") else d
+    txt = format(pct.normalize(), "f")
+    if "." in txt:
+        txt = txt.rstrip("0").rstrip(".")
+    return f"{txt}%"
+
+
+def _cap_value(raw_cap: Any) -> float:
+    if isinstance(raw_cap, Mapping):
+        raw_cap = raw_cap.get("value")
+    try:
+        return float(raw_cap or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _ratio_numeric(val: Any) -> float:
+    if val in (None, "", "-"):
+        return 0.0
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        v = float(val)
+        return v * 100.0 if 0 < v <= 1.0 else v
+    s = str(val).strip().rstrip("%")
+    try:
+        v = float(s)
+        return v * 100.0 if 0 < v <= 1.0 and "%" not in str(val) else v
+    except ValueError:
+        return 0.0
+
+
+def _discover_affiliates(enterprise: str, g4_res: Any, inv_res: Any, max_entities: int) -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
     seen: set[str] = {enterprise}
 
-    def _add(name: str, rel: str, ratio: Any, status: Any) -> None:
+    def _add(name: str, rel: str, ratio: Any, status: Any, reg_cap: Any = None) -> None:
         n = _text(name)
         if not n or n == "-" or n in seen:
             return
-        # Skip natural persons (short 2-4 CJK names with no company suffix) & placeholders
         if len(n) <= 4 and not any(k in n for k in ("公司", "集团", "厂", "院", "局", "中心", "银行", "合伙")):
             return
         if "其他" in n:
             return
         seen.add(n)
-        r_str = _text(ratio) or "-"
+        r_str = format_source_ratio(ratio)
         if isinstance(status, dict):
             st_str = _text(status.get("value") or status.get("second") or status.get("first")) or "-"
         else:
             st_str = _text(status) or "-"
-        out.append({"name": n, "relation": rel, "ratio": r_str, "status": st_str})
+        out.append({
+            "name": n,
+            "relation": rel,
+            "ratio": r_str,
+            "ratio_num": _ratio_numeric(ratio),
+            "status": st_str,
+            "reg_capital_val": _cap_value(reg_cap),
+        })
 
-    # Prefer active controlled/invested companies first, then corporate holders
-    for item in _first_list(inv_res):
-        if len(out) >= max_entities:
-            break
-        _add(item.get("name") or item.get("entName") or item.get("investEnterprise"), "对外投资", item.get("ratio") or item.get("fundedRatio"), item.get("operStatus"))
-
+    # 1. Rank active controlled/invested companies by (active, controlled>=50%, regCapital desc)
+    inv_rows = list(_first_list(inv_res))
     g4 = _as_result(g4_res) if not _is_err(g4_res) else {}
+    if not inv_rows and isinstance(g4, dict) and isinstance(g4.get("calInvestList"), list):
+        inv_rows = [x for x in g4["calInvestList"] if isinstance(x, dict)]
+
+    def _inv_rank(item: Mapping[str, Any]) -> tuple:
+        st_raw = item.get("operStatus")
+        st_txt = _text(st_raw.get("value") if isinstance(st_raw, Mapping) else st_raw)
+        is_active = not any(w in st_txt for w in ("注销", "吊销", "清算", "停业"))
+        r_num = _ratio_numeric(item.get("ratio") or item.get("fundedRatio"))
+        cap = _cap_value(item.get("regCapital") or item.get("regCapitalValue"))
+        return (1 if is_active else 0, 1 if r_num >= 50.0 else 0, cap, r_num)
+
+    inv_rows.sort(key=_inv_rank, reverse=True)
+    sub_quota = max(1, max_entities - 2) if max_entities >= 4 else max_entities
+    for item in inv_rows:
+        if len(out) >= sub_quota:
+            break
+        r_num = _ratio_numeric(item.get("ratio") or item.get("fundedRatio"))
+        rel = "控股子公司" if r_num >= 50.0 else "对外投资"
+        _add(
+            item.get("name") or item.get("entName") or item.get("investEnterprise"),
+            rel,
+            item.get("ratio") or item.get("fundedRatio"),
+            item.get("operStatus"),
+            item.get("regCapital") or item.get("regCapitalValue"),
+        )
+
+    # 2. Upper-layer corporate shareholders from four_level_graph (calStockHolderList + nested calHolderList)
     if isinstance(g4, dict):
-        for h in (g4.get("calHolderList") or []):
+        holders_l1 = g4.get("calStockHolderList") or g4.get("calHolderList") or []
+        for h in holders_l1:
             if len(out) >= max_entities:
                 break
-            if isinstance(h, dict):
-                htype = _text(h.get("type"))
-                if "自然人" in htype:
+            if not isinstance(h, dict):
+                continue
+            htype = _text(h.get("entityType") or h.get("type"))
+            if "自然人" in htype or htype == "person":
+                continue
+            _add(h.get("name"), "上层股东(直接)", h.get("ratio"), h.get("operStatus") or "存续参考", h.get("regCapital"))
+            for h2 in (h.get("calHolderList") or []):
+                if len(out) >= max_entities:
+                    break
+                if not isinstance(h2, dict):
                     continue
-                _add(h.get("name"), f"上层股东(L{h.get('level', 1)})", h.get("ratio"), "存续参考")
+                h2type = _text(h2.get("entityType") or h2.get("type"))
+                if "自然人" in h2type or h2type == "person":
+                    continue
+                rel2 = "实际控制关联" if h2.get("isController") else "上层控股股东"
+                _add(h2.get("name"), rel2, h2.get("ratio"), h2.get("operStatus") or "存续参考", h2.get("regCapital"))
+
+    # Fill any remaining slots from ranked investments
+    for item in inv_rows:
+        if len(out) >= max_entities:
+            break
+        r_num = _ratio_numeric(item.get("ratio") or item.get("fundedRatio"))
+        rel = "控股子公司" if r_num >= 50.0 else "对外投资"
+        _add(
+            item.get("name") or item.get("entName") or item.get("investEnterprise"),
+            rel,
+            item.get("ratio") or item.get("fundedRatio"),
+            item.get("operStatus"),
+            item.get("regCapital") or item.get("regCapitalValue"),
+        )
     return out[:max_entities]
 
 
@@ -404,7 +549,7 @@ async def _probe_async(enterprise: str, max_entities: int) -> Dict[str, Any]:
         news_stats_task = cli.call("news", "risk_insight_news_stats", {"matchKeyword": enterprise, "keywordType": "name"})
         news_neg_task = cli.call("news", "risk_insight_news_list", {"matchKeyword": enterprise, "keywordType": "name", "sentimentLabel": 0, "pageIndex": 1, "pageSize": 8})
 
-        async def _one_aff(t: Dict[str, str]) -> Dict[str, Any]:
+        async def _one_aff(t: Dict[str, Any]) -> Dict[str, Any]:
             nm = t["name"]
             sc_res, lt_res, xg_res = await asyncio.gather(
                 cli.call("enterprise-risk", "enterprise_risk_insight_score", {"matchKeyword": nm, "keywordType": "name"}),
@@ -419,29 +564,44 @@ async def _probe_async(enterprise: str, max_entities: int) -> Dict[str, Any]:
             xg_cnt = _pick_int(lp, "limitedTotal", "limitHighCount", "xgCount") or len(_first_list(xg_res))
             kt_cnt = _pick_int(lp, "caKaitingTotal", "courtCount", "ktggCount") or 0
             ws_cnt = _pick_int(lp, "jdTotal", "judgementCount", "cpwsCount") or 0
-            score_v = sc.get("score") if isinstance(sc, dict) else None
+            score_v = None
+            level_v = "-"
+            if isinstance(sc, dict):
+                score_v = sc.get("risk_score") if sc.get("risk_score") is not None else sc.get("score")
+                level_v = _text(sc.get("risk_level") or sc.get("riskLevel") or sc.get("grade")) or "-"
+            dual = risk_time_split.analyze_risk_bundle_dual(
+                litigation_profile=lp if isinstance(lp, dict) and lp else None,
+                consumption_restrictions=xg_res if not _is_err(xg_res) else None,
+            )
+            cur_enf = int(((dual.get("dimensions") or {}).get("enforcement") or {}).get("current") or 0)
+            hist_enf = int(((dual.get("dimensions") or {}).get("enforcement") or {}).get("historical") or 0)
             flags: List[str] = []
             if sx_cnt > 0:
                 flags.append(f"失信({sx_cnt})")
             if xg_cnt > 0:
                 flags.append(f"限高({xg_cnt})")
             if ex_cnt > 0:
-                flags.append(f"被执行({ex_cnt})")
+                flags.append(f"被执行({ex_cnt}，近12月{cur_enf}/历史{hist_enf})")
             if kt_cnt > 0:
                 flags.append(f"开庭({kt_cnt})")
             if ws_cnt > 0:
                 flags.append(f"裁判文书({ws_cnt})")
-            severity = "高关注" if (sx_cnt > 0 or xg_cnt > 0) else ("中关注" if (ex_cnt > 0 or kt_cnt >= 5) else "提示参考")
+            severity = "高关注" if (sx_cnt > 0 or xg_cnt > 0 or cur_enf >= 3) else ("中关注" if (cur_enf > 0 or ex_cnt > 0 or kt_cnt >= 5) else "提示参考")
             return {
                 "name": nm,
                 "relation": t["relation"],
                 "ratio": t["ratio"],
                 "status": t["status"],
                 "risk_score": str(score_v) if score_v is not None else "-",
-                "risk_level": _text(sc.get("riskLevel") or sc.get("grade")) or "-" if isinstance(sc, dict) else "-",
-                "risk_flags": "、".join(flags) or "暂无司法红线命中",
+                "risk_level": level_v,
+                "risk_flags": "、".join(flags) or "已查资料中未发现相关司法记录",
                 "severity": severity,
                 "has_contagion": bool(sx_cnt > 0 or xg_cnt > 0 or ex_cnt > 0 or kt_cnt >= 5),
+                "current_risk_items": dual.get("current_count", 0),
+                "historical_risk_items": dual.get("historical_count", 0),
+                "current_enforcement": cur_enf,
+                "historical_enforcement": hist_enf,
+                "dual_verdict": dual.get("verdict", ""),
             }
 
         aff_coros = [_one_aff(t) for t in targets]

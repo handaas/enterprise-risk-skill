@@ -91,7 +91,7 @@ def _dry_run_forensics(subject_name: str) -> Dict[str, Any]:
                 "status": "存续",
                 "risk_score": "92",
                 "risk_level": "正常参考",
-                "risk_flags": "暂无司法红线命中",
+                "risk_flags": "已查资料中未发现相关司法记录",
                 "severity": "提示参考",
                 "has_contagion": False,
             },
@@ -237,24 +237,43 @@ def build_risk_forensics(
     # L3 Check 3: Chronological yearly trend & YoY surge inflection
     timeline = list(payload_or_model.get("timeline") or [])
     if not timeline:
-        # fallback build from core lists
+        # fallback build from core lists (including enforcement/judgment/restrictions/tax + case-year)
         for row, cat in (
-            [(x, "开庭公告") for x in hearings]
+            [(x, "被执行人") for x in (core.get("enforcement_records") or []) if isinstance(x, Mapping)]
+            + [(x, "裁判文书") for x in (core.get("judgment_records") or []) if isinstance(x, Mapping)]
+            + [(x, "限制高消费") for x in restrictions]
+            + [(x, "开庭公告") for x in hearings]
             + [(x, "法院公告") for x in announcements]
             + [(x, "行政处罚") for x in (core.get("penalties") or []) if isinstance(x, Mapping)]
+            + [(x, "欠税公告") for x in tax_arrears]
             + [(x, "动产抵押") for x in mortgages]
             + [(x, "知产出质") for x in ip_pledges]
         ):
-            dstr = _s(row.get("开庭日期") or row.get("刊登日期") or row.get("决定日期") or row.get("登记日期") or row.get("公示日期"), "")
+            dstr = _s(
+                row.get("立案时间") or row.get("发布日期") or row.get("publishDate")
+                or row.get("开庭日期") or row.get("刊登日期") or row.get("决定日期")
+                or row.get("登记日期") or row.get("公示日期") or row.get("案号"),
+                "",
+            )
             m = re.search(r"(20\d{2}|19\d{2})", dstr)
             timeline.append({"year": m.group(1) if m else "未知年份", "category": cat})
 
+    timing_counts = ((payload_or_model.get("data_source") or {}).get("judicial_timing_counts") or {})
+    excluded_categories = {
+        category for key, category in (
+            ("court_hearings", "开庭公告"),
+            ("court_announcements", "法院公告"),
+            ("consumption_restrictions", "限制高消费"),
+        ) if key in timing_counts
+    }
     yr_buckets: Dict[str, Dict[str, int]] = {}
     for ev in timeline:
         yr = _s(ev.get("year"), "")
         if not re.fullmatch(r"\d{4}", yr):
             continue
         cat = _s(ev.get("category"), "其他")
+        if cat in excluded_categories:
+            continue
         yr_buckets.setdefault(yr, {})
         yr_buckets[yr][cat] = yr_buckets[yr].get(cat, 0) + 1
 
@@ -361,5 +380,8 @@ def build_risk_forensics(
         "methodology": (
             "结合案由聚类、原被告显式地位拆解、年份拐点与抵质押融资承压分析，以及关联企业与舆情维度的"
             "母子公司风险传导与负面舆情联动探测；严谨遵循『七类司法计数独立、不因高评分/无样本推定低风险』原则。"
+        ) + (
+            " 分段抽取的司法明细只用于逐项核查及样本结构观察，年度对比已剔除这些司法维度。"
+            if excluded_categories else ""
         ),
     }

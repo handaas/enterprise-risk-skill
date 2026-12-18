@@ -57,7 +57,11 @@ def clean_risk_payload(
         rows = payload
     else:
         rows = []
-        for k in ("resultList", "list", "items", "records", "data"):
+        for k in (
+            "resultList", "punishmentList", "taxPenaltyList", "anomalyList",
+            "illegalInfoList", "mortgageInfoList", "iprPledgeList",
+            "list", "items", "records", "data",
+        ):
             if isinstance(payload.get(k), list):
                 list_key = k
                 rows = payload[k]

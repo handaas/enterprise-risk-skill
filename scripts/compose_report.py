@@ -35,7 +35,8 @@ def html_to_pdf(h, p): return None
 
 
 
-from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, paid_call_scope, json_dumps, load_json_file, print_json
+from common import billing_unconfirmed
+from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, large_page_plan, paid_call_scope, json_dumps, load_json_file, print_json
 import mcp_client
 def prepare_draft(payload): return payload
 
@@ -44,9 +45,11 @@ from risk_cross_probe import probe_affiliates_and_news
 from risk_forensics import build_risk_forensics
 from risk_conclusions import synthesize_risk_conclusions
 from risk_hygiene import clean_risk_payload, summarize_hygiene
+import risk_time_split
 from deliver_risk_workbook import build_risk_workbook
 from deliver_risk_timeline import render_risk_timeline_html
 from deliver_risk_card import render_risk_card_markdown
+from deliver_risk_docx import build_risk_docx
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -81,7 +84,7 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce 5-Sheet Risk Audit Excel, Timeline HTML & Short Risk Brief MD."""
+    """Produce V3 Editable Word DOCX deliverable (chart SVGs rendered strictly in memory)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     subject = payload.get("subject") or {}
     core = payload.setdefault("core_analysis", {})
@@ -90,16 +93,12 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
             payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
         )
     safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
-    xlsx_path = out_dir / f"企业涉诉与失信风险台账_{safe_name}.xlsx"
-    html_path = out_dir / f"企业风险事件时间线看板_{safe_name}.html"
-    md_path = out_dir / f"企业风控简要备忘录_{safe_name}.md"
-    build_risk_workbook(payload, xlsx_path)
-    html_path.write_text(render_risk_timeline_html(payload), encoding="utf-8")
-    md_path.write_text(render_risk_card_markdown(payload), encoding="utf-8")
+    docx_path = out_dir / f"企业经营风险核查专报_{safe_name}.docx"
+    # Render chart SVGs strictly in memory so zero retired .html files are written to out_dir
+    cockpit_html = render_risk_timeline_html(payload)
+    build_risk_docx(payload, docx_path, cockpit_html=cockpit_html)
     deliverables = [
-        {"kind": "xlsx", "title": "企业涉诉与失信风险台账（5-Sheet Excel）", "path": str(xlsx_path)},
-        {"kind": "timeline_html", "title": "企业风险事件时间线交互看板（HTML）", "path": str(html_path)},
-        {"kind": "card_md", "title": "企业风控简要备忘录（Markdown）", "path": str(md_path)},
+        {"kind": "docx", "title": "企业经营风险核查专报（Word可编辑）", "path": str(docx_path)},
     ]
     payload["deliverables"] = deliverables
     return deliverables
@@ -111,6 +110,7 @@ _WRAPPER_LIST_COUNT_KEYS = (
     ("punishmentList", "punishmentCount"),
     ("taxPenaltyList", "taxPenaltyCount"),
     ("anomalyList", "anomalyCount"),
+    ("brDetailList", "brCount"),
 )
 
 
@@ -268,6 +268,9 @@ def _int(value: Any) -> Optional[int]:
 def _safe_call(tool: str, arguments: Dict[str, Any]) -> Any:
     try:
         result = call_tool_once(mcp_client.call_tool, tool, arguments)
+        pending = billing_unconfirmed(result)
+        if pending:
+            return pending
         # Detect API error responses (405, etc.) and return error marker
         if _is_api_error(result):
             return {"_error": "API错误", "_raw": result}
@@ -286,7 +289,9 @@ def _safe_total(payload: Any) -> Any:
     return None
 
 
-def _collect_detail_pages(tool: str, arguments: Dict[str, Any], max_pages: int) -> Dict[str, Any]:
+def _collect_detail_pages(
+    tool: str, arguments: Dict[str, Any], max_pages: int, *, stratify: bool = False,
+) -> Dict[str, Any]:
     """Total-driven detail collection within an explicit paid-page budget (default 1 page).
 
     The first paid page serves both as report data and as total discovery; it is
@@ -295,7 +300,23 @@ def _collect_detail_pages(tool: str, arguments: Dict[str, Any], max_pages: int) 
     return collect_detail_pages(
         _safe_call, tool, dict(arguments), get_rows=_first_list, get_total=_safe_total,
         is_error=_is_api_error, max_pages=max_pages,
+        page_plan=large_page_plan if stratify else None,
     )
+
+
+def _clean_judicial_detail(payload: Dict[str, Any], **kwargs: Any) -> tuple[Any, Dict[str, Any], Any]:
+    clean, audit = clean_risk_payload(payload, **kwargs)
+    paging = payload.get("_pagination") or {}
+    if paging.get("collection_mode") != "stratified_page_position":
+        return clean, audit, clean
+    prefix_pages = 0
+    for expected, page in enumerate(paging["sampled_pages"], 1):
+        if page != expected:
+            break
+        prefix_pages = expected
+    timing_payload = {**payload, "resultList": _first_list(payload)[:prefix_pages * paging["page_size"]]}
+    timing_clean, _ = clean_risk_payload(timing_payload, **kwargs)
+    return clean, audit, timing_clean
 
 
 def _concentration(rows: List[Mapping[str, Any]], top_n: int = 3) -> Dict[str, Any]:
@@ -685,6 +706,8 @@ def build_core_analysis(
         total = _safe_total(payload) if isinstance(payload, dict) else None
         if total is None:
             return f"{label}：公开记录未返回总数，本次采集 {len(rows)} 条"
+        if (payload.get("_pagination") or {}).get("collection_mode") == "stratified_page_position":
+            return f"{label}公开记录总量 {_text(total)} 条，沿来源排序分段抽取 {len(rows)} 条供逐项核查。"
         return f"{label}：公开记录总量 {_text(total)} 条，本次采集 {len(rows)} 条"
 
     sections = [
@@ -793,7 +816,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
     if restrictions:
         insights.append({
             "feature": "限制高消费",
-            "evidence": f"限制高消费记录 {len(restrictions)} 条。",
+            "evidence": f"本次核查取得限制高消费明细 {len(restrictions)} 条。",
             "interpretation": "该值仅描述公开登记记录中的限制高消费记录；需核验案件主体身份、法律文书与当前状态，不据此推断责任或履行情况。",
         })
     anomalies = core.get("business_anomalies") or []
@@ -935,6 +958,17 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
     core = sample.get("core_analysis") or {}
     metrics = sample.get("metrics") or []
     report = _assemble(subject, core, metrics, dry_run=True)
+    report["risk_dual_track"] = risk_time_split.analyze_risk_bundle_dual(
+        litigation_profile=core.get("litigation_overview"),
+        penalties=core.get("penalties"),
+        anomalies=core.get("business_anomalies"),
+        serious_violations=core.get("serious_violations"),
+        consumption_restrictions=core.get("consumption_restrictions"),
+        court_hearings=core.get("court_hearings"),
+        court_announcements=core.get("court_announcements"),
+        chattel_mortgage=core.get("chattel_mortgage"),
+        ip_pledge=core.get("ip_pledge"),
+    )
     report.setdefault("core_analysis", {})["risk_forensics"] = build_risk_forensics(report, dry_run=True)
     return synthesize_risk_conclusions(report)
 
@@ -1017,6 +1051,7 @@ def build_payload(
     include_extended: bool = False,
     deep_probe: bool = False,
     probe_top: int = 10,
+    stratify_judicial: bool = True,
 ) -> Dict[str, Any]:
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
@@ -1030,13 +1065,13 @@ def build_payload(
     score = _safe_call(T_SCORE, mk_args)
     serious = _safe_call(T_SERIOUS, mk_args)
     mortgage = _safe_call(T_MORTGAGE, mk_args)
-    hearings = _collect_detail_pages(T_HEARINGS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages)
+    hearings = _collect_detail_pages(T_HEARINGS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages, stratify=stratify_judicial)
     litigation = _safe_call(T_LITIGATION, mk_args)
-    announce = _collect_detail_pages(T_ANNOUNCE, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages)
+    announce = _collect_detail_pages(T_ANNOUNCE, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages, stratify=stratify_judicial)
     ip_pledge = _safe_call(T_IP_PLEDGE, mk_args)
     penalties = _safe_call(T_PENALTIES, mk_args)
     anomalies = _safe_call(T_ANOMALIES, mk_args)
-    restrictions = _collect_detail_pages(T_RESTRICTIONS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages)
+    restrictions = _collect_detail_pages(T_RESTRICTIONS, {**mk_args, "pageIndex": 1, "pageSize": page_size}, max_pages, stratify=stratify_judicial)
 
     tax_arrears: Any = None
     bankruptcy: Any = None
@@ -1048,15 +1083,62 @@ def build_payload(
         if T_BANKRUPTCY in avail_tools:
             bankruptcy = _safe_call(T_BANKRUPTCY, mk_args)
 
-    hearings, h_aud = clean_risk_payload(hearings, dataset="开庭公告", key_fields=("caseNo", "caseCode", "hearingDate", "caseReason"), date_fields=("hearingDate", "courtDate"))
-    announce, a_aud = clean_risk_payload(announce, dataset="法院公告", key_fields=("caseNo", "caseCode", "publishDate", "anncType"), date_fields=("publishDate",))
-    penalties, p_aud = clean_risk_payload(penalties, dataset="行政处罚", key_fields=("punishNumber", "decisionDocNo", "punishDate", "illegalFact"), date_fields=("punishDate", "decisionDate"))
-    anomalies, an_aud = clean_risk_payload(anomalies, dataset="经营异常", key_fields=("putDate", "putReason", "putDepartment"), date_fields=("putDate", "removeDate"))
-    restrictions, r_aud = clean_risk_payload(restrictions, dataset="限制高消费", key_fields=("caseCode", "caseNo", "publishDate"), date_fields=("publishDate", "caseCreateTime"))
+    hearings, h_aud, timing_hearings = _clean_judicial_detail(
+        hearings, dataset="开庭公告",
+        key_fields=("caseId", "relatedCaseNumber", "publishUnit", "caseType"),
+        date_fields=("date", "hearingDate", "publishDate"),
+    )
+    announce, a_aud, timing_announce = _clean_judicial_detail(
+        announce, dataset="法院公告",
+        key_fields=("caseId", "relatedCaseNumber", "publishDate", "caseType"),
+        date_fields=("publishDate", "date"),
+    )
+    penalties, p_aud = clean_risk_payload(
+        penalties, dataset="行政处罚",
+        key_fields=("punishId", "penaltyDecisionNumber", "punishDecisionDate", "punishContent"),
+        date_fields=("punishDecisionDate", "penaltyDate", "punishDate"),
+    )
+    anomalies, an_aud = clean_risk_payload(
+        anomalies, dataset="经营异常",
+        key_fields=("createDate", "createReason", "createAuthority"),
+        date_fields=("createDate", "removeDate"),
+    )
+    restrictions, r_aud, timing_restrictions = _clean_judicial_detail(
+        restrictions, dataset="限制高消费",
+        key_fields=("efCaseNumber", "efExecutiveCourt", "efLimitedPersonCasePublishTime", "efLimitedPersonName"),
+        date_fields=("efLimitedPersonCasePublishTime", "efCaseCreateTime"),
+    )
     data_hygiene = summarize_hygiene([h_aud, a_aud, p_aud, an_aud, r_aud])
 
     subject = build_subject(raw, resolved, keyword_type)
     core = build_core_analysis(score, serious, mortgage, hearings, litigation, announce, ip_pledge, penalties, anomalies, restrictions)
+    if isinstance(litigation, dict) and not _is_api_error(litigation):
+        enf_rows: List[Dict[str, Any]] = []
+        for item in (litigation.get("enforcementList") or []):
+            if isinstance(item, dict):
+                dt_v = _text(item.get("efCaseCreateTime")) or "-"
+                cno_v = _text(item.get("efCaseNumberDetail")) or "-"
+                bkt, _ = risk_time_split.classify_event_bucket(dt_v, case_no=cno_v)
+                enf_rows.append({
+                    "案号": cno_v,
+                    "立案时间": dt_v,
+                    "时效分层": "当前存续/近12月" if bkt == "current" else ("历史已结(12月前)" if bkt == "historical" else "日期未披露"),
+                })
+        jd_rows: List[Dict[str, Any]] = []
+        for item in (litigation.get("jdList") or []):
+            if isinstance(item, dict):
+                dt_v = _text(item.get("jdPublishDate")) or "-"
+                cno_v = _text(item.get("jdCaseNumber")) or "-"
+                bkt, _ = risk_time_split.classify_event_bucket(dt_v, case_no=cno_v)
+                jd_rows.append({
+                    "案号": cno_v,
+                    "发布日期": dt_v,
+                    "时效分层": "当前存续/近12月" if bkt == "current" else ("历史已结(12月前)" if bkt == "historical" else "日期未披露"),
+                })
+        if enf_rows:
+            core["enforcement_records"] = enf_rows
+        if jd_rows:
+            core["judgment_records"] = jd_rows
     if tax_arrears is not None and not _is_api_error(tax_arrears):
         tax_rows = [r for r in _first_list(tax_arrears) if isinstance(r, dict) and not _is_empty_response(r)]
         core["tax_arrears"] = tax_rows
@@ -1071,6 +1153,19 @@ def build_payload(
     # --- Enterprise profile enrichment (from fuzzy_search) ---
     _enrich_metrics_with_profile(metrics, resolved.get("record") if isinstance(resolved, dict) else None)
     report = _assemble(subject, core, metrics, dry_run=False)
+    report["risk_dual_track"] = risk_time_split.analyze_risk_bundle_dual(
+        litigation_profile=litigation if isinstance(litigation, dict) and not _is_api_error(litigation) else None,
+        penalties=penalties if not _is_api_error(penalties) else None,
+        anomalies=anomalies if not _is_api_error(anomalies) else None,
+        serious_violations=serious if not _is_api_error(serious) else None,
+        consumption_restrictions=timing_restrictions if not _is_api_error(timing_restrictions) else None,
+        tax_arrears=tax_arrears if not _is_api_error(tax_arrears) else None,
+        court_hearings=timing_hearings if not _is_api_error(timing_hearings) else None,
+        court_announcements=timing_announce if not _is_api_error(timing_announce) else None,
+        bankruptcy=bankruptcy if not _is_api_error(bankruptcy) else None,
+        chattel_mortgage=mortgage if not _is_api_error(mortgage) else None,
+        ip_pledge=ip_pledge if not _is_api_error(ip_pledge) else None,
+    )
     paginated_map = {"开庭公告": hearings, "法院公告": announce, "限制高消费": restrictions}
     if tax_arrears is not None:
         paginated_map["欠税公告"] = tax_arrears
@@ -1078,6 +1173,20 @@ def build_payload(
     if bankruptcy is not None:
         report.setdefault("data_source", {}).setdefault("products", []).append({"name": "破产重整", "product_id": "66a0e1672a48e767de32be6a"})
     report = attach_pagination(report, paginated_map)
+    timing_counts = {
+        key: len(_table_from(timing_payload, fields))
+        for key, full_payload, timing_payload, fields in (
+            ("court_hearings", hearings, timing_hearings, _HEARING_FIELDS),
+            ("court_announcements", announce, timing_announce, _ANNOUNCE_FIELDS),
+            ("consumption_restrictions", restrictions, timing_restrictions, _RESTRICTION_FIELDS),
+        )
+        if full_payload is not timing_payload
+    }
+    if timing_counts:
+        report["data_source"]["judicial_timing_counts"] = timing_counts
+        report["caliber"]["limit"] += (
+            " 分段抽取的司法明细用于逐项核查。涉及时效的计数与日期仅覆盖来源起始连续样本。"
+        )
     call_map = {"风险评分": score, "严重违法": serious, "动产抵押": mortgage, "开庭公告": hearings, "诉讼画像": litigation, "法院公告": announce, "知识产权出质": ip_pledge, "行政处罚": penalties, "经营异常": anomalies, "限制高消费": restrictions}
     if tax_arrears is not None:
         call_map["欠税公告"] = tax_arrears
@@ -1222,8 +1331,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Compose an enterprise-risk analysis report via the risk MCP.")
     parser.add_argument("--enterprise", required=True, help="企业全称或关键词（关键词将自动模糊补全）")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode")
-    parser.add_argument("--page-size", type=int, default=10, help="分页类风险维度单页大小（最多 50）")
-    parser.add_argument("--max-pages", type=int, default=1, help="分页类风险明细最多查询页数（正整数，默认 1 页；按报告结论需要先计划预算再显式扩大）")
+    parser.add_argument("--page-size", type=int, default=50, help="分页类风险维度单页大小（默认 %(default)s，最多 50）")
+    parser.add_argument("--max-pages", type=int, default=6, help="分页类风险明细最多查询页数（正整数，默认 %(default)s 页；按报告结论需要先计划预算再显式扩大）")
     parser.add_argument("--dry-run", action="store_true", help="不调用真实 MCP，使用样例数据组装报告骨架")
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")

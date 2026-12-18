@@ -233,15 +233,56 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
     # 1. Judicial redlines (7 categories strictly separate)
     mmap = {m.get("label"): m.get("value") for m in (report.get("metrics") or []) if isinstance(m, Mapping)}
-    sx, xg, ex, kt = _num(mmap.get("失信被执行人")), _num(mmap.get("限制高消费")), _num(mmap.get("被执行人")), _num(mmap.get("开庭公告"))
+    sx = _num(mmap.get("失信被执行人") or mmap.get("失信被执行"))
+    xg = _num(mmap.get("限制高消费"))
+    ex = _num(mmap.get("被执行人"))
+    kt = _num(mmap.get("开庭公告"))
+    score_num = _num(mmap.get("风险模型评分") or mmap.get("上游模型评分") or mmap.get("风险评分"))
+    score_lvl = str(mmap.get("风险模型等级") or mmap.get("上游模型等级") or mmap.get("风险等级") or "-")
+
+    # 1a. Dual-track Current vs Historical synthesis (highest analytical priority)
+    dual = report.get("risk_dual_track") if isinstance(report.get("risk_dual_track"), Mapping) else {}
+    if dual and (dual.get("current_items") or dual.get("historical_items")):
+        cur_items = list(dual.get("current_items") or [])
+        hist_items = list(dual.get("historical_items") or [])
+        cur_labels = "；".join(str(x.get("label") or "") for x in cur_items[:3])
+        hist_labels = "；".join(str(x.get("label") or "") for x in hist_items[:3])
+        cut_d = str(dual.get("cutoff_date") or "-")
+        has_high_cur = bool(dual.get("has_current_high_risk") or any(x.get("severity") == "high" for x in cur_items))
+        score_div = ""
+        if has_high_cur and score_num is not None and score_num >= 80:
+            score_div = f"（风险模型评分 {int(score_num)}/{score_lvl} 与近期重大执行记录并不一致，需核实案件进展）"
+        conf, cs = _detail_conf(0, gate, is_stats=True)
+        if has_high_cur:
+            out.append(_mk(
+                "P0红线", conf, cs, "近期与历史司法记录",
+                f"切分点 {cut_d} 以来检出当前存续/近12月实质风险 {len(cur_items)} 项（{cur_labels}），另存历史记录 {len(hist_items)} 项{score_div}",
+                f"当前存续/近12月：{cur_labels or '无'}｜12个月前历史：{hist_labels or '无'}",
+                "优先核实近 12 个月新增执行案件以及其他重大事项的清偿或和解进展",
+            ))
+        elif cur_items:
+            out.append(_mk(
+                "中关注", conf, cs, "近期与历史司法记录",
+                f"已查资料未见失信、限高或新增执行，近 12 个月一般涉诉涉及 {len(cur_items)} 项（{cur_labels}）；12个月前历史记录 {len(hist_items)} 项",
+                f"窗口切分点 {cut_d}｜历史参考：{hist_labels or '无'}",
+                "按常规尽调核验近期开庭/公告的原被告地位与标的额，历史已结记录仅作背景参考",
+            ))
+        else:
+            out.append(_mk(
+                "核心发现", conf, cs, "近期与历史司法记录",
+                f"当前存续及近12个月（{cut_d}以来）未检出新增实质风险，仅存在 {len(hist_items)} 项历史已结/已移出记录",
+                f"历史背景记录：{hist_labels or '无'}",
+                "根据已核查的信用记录，可按常规流程推进合作准入，建议按季度复核",
+            ))
+
     red_parts = [f"{lbl} {int(v)} 条" for lbl, v in (("失信被执行人", sx), ("限制高消费", xg), ("被执行人", ex)) if v and v > 0]
     if red_parts:
         conf, cs = _detail_conf(0, gate, is_stats=True)
         out.append(_mk(
-            "P0红线", conf, cs, "7类司法高危红线(分列口径)",
-            f"检出刚性信用红线：{'、'.join(red_parts)}" + (f"（另开庭公告 {int(kt)} 条）" if kt and kt > 0 else ""),
-            f"风险模型评分 {mmap.get('风险模型评分') or mmap.get('上游模型评分', '-')} / 等级 {mmap.get('风险模型等级') or mmap.get('上游模型等级', '-')}；七类司法独立计次不累加",
-            "纳入一票否决或交割前清偿核验清单，逐案查验执行标的总额与账户冻结状态",
+            "P0红线", conf, cs, "七类司法记录及重点核查事项",
+            f"需核实的公开司法记录包括{'、'.join(red_parts)}" + (f"（另开庭公告 {int(kt)} 条）" if kt and kt > 0 else ""),
+            f"风险模型评分 {mmap.get('风险模型评分') or mmap.get('上游模型评分', '-')} / 等级 {score_lvl}；七类司法独立计次不累加",
+            "在决定是否交割前逐案核实执行金额、账户冻结状态及清偿进展",
         ))
 
     # 2. Financing stress & tax arrears / bankruptcy
@@ -293,7 +334,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         conf, cs = _detail_conf(neg, gate, is_l4=True)
         out.append(_mk(
             "中关注" if neg >= 10 else "提示参考", conf, cs, "负面舆情交叉印证",
-            f"多维交叉核对舆情检出负面报道 {neg} 条（总舆情 {tot} 条），与司法暴露形成共振",
+            f"共检索到 {tot} 条报道，其中负面报道 {neg} 条，相关事项需结合司法记录核实",
             "来自 舆情与风险专项数据 情感统计与企业风险事件交叉比对",
             "抽核近期负面舆情原文，区分历史陈年诉讼余波与新增违约/监管爆发事件",
         ))

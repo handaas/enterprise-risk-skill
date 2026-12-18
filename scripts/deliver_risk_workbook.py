@@ -148,7 +148,20 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     r += 1
     lit_rows = [[x.get("category"), x.get("count") if x.get("count") is not None else x.get("count_display"), x.get("note")] for x in (model.get("litigation_cats") or [])]
     r = _table(ws1, r, ["司法阶段/类别", "公开记录数", "独立口径与边界说明"], lit_rows, [24, 18, 72], wrap_cols={3}, center_cols={2})
-    ws1.cell(r, 1, "三、非诉讼风险与资产受限记录数").font = _SEC_FONT
+    ws1.cell(r, 1, "三、风险时效分层（当前存续/近12个月 vs 历史已结）").font = _SEC_FONT
+    r += 1
+    dual = payload.get("risk_dual_track") if isinstance(payload.get("risk_dual_track"), Mapping) else (model.get("risk_dual_track") or {})
+    dim_rows = list(dual.get("dimension_rows") or [])
+    if dim_rows:
+        d_table_rows = [
+            [x.get("dimension"), x.get("total", 0), x.get("current", 0), x.get("historical", 0), x.get("latest_current") or "-", x.get("latest_historical") or "-", x.get("status") or "-"]
+            for x in dim_rows
+        ]
+        r = _table(ws1, r, ["风险维度", "披露总量", "当前存续/近12月", "12个月前历史", "近12月最新日期", "历史最新日期", "时效研判"], d_table_rows, [22, 14, 16, 16, 16, 16, 22], center_cols={2, 3, 4, 5, 6}, sev_col=7)
+    else:
+        dual_rows = [[f"切分点 {dual.get('cutoff_date', '-')}", dual.get("verdict") or "低风险清洁", "当前存续与历史维度均未检出实质异常"]]
+        r = _table(ws1, r, ["时效窗口", "双轨定性", "核查结论"], dual_rows, [24, 34, 58], wrap_cols={2, 3})
+    ws1.cell(r, 1, "四、非诉讼风险与资产受限记录数").font = _SEC_FONT
     r += 1
     sc_rows = [[x.get("dimension"), x.get("count")] for x in (model.get("summary_counts") or [])]
     _table(ws1, r, ["合规/资产维度", "已采明细记录数"], sc_rows, [26, 22], center_cols={2})
@@ -169,8 +182,30 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
     r += 1
     rs_rows = [[x.get("案号"), "限制高消费", x.get("执行法院"), x.get("限制消费人员"), x.get("立案时间"), x.get("发布日期")] for x in (model.get("consumption_restrictions") or [])]
     for b in (model.get("bankruptcy") or []):
-        rs_rows.append([b.get("案号") or b.get("caseNo"), "破产重整", b.get("法院") or b.get("court"), b.get("案件类型") or "-", "-", b.get("发布日期") or "-"])
-    _table(ws2, r, ["案号", "风险类别", "法院", "相关主体/类型", "立案时间", "发布日期"], rs_rows, [24, 16, 28, 26, 16, 16], wrap_cols={1, 3, 4}, center_cols={2, 5, 6}, sev_col=2)
+        b_ident = b.get("brIdentity") or ""
+        b_cat = f"破产重整({b_ident})" if b_ident else "破产重整"
+        rs_rows.append([
+            b.get("brId") or b.get("案号") or b.get("caseNo") or "-",
+            b_cat,
+            b.get("brHandlingCourt") or b.get("法院") or b.get("court") or "-",
+            b.get("brType") or b.get("案件类型") or "-",
+            "-",
+            b.get("brPublishDate") or b.get("发布日期") or "-",
+        ])
+    r = _table(ws2, r, ["案号", "风险类别", "法院", "相关主体/类型", "立案时间", "发布日期"], rs_rows, [24, 16, 28, 26, 16, 16], wrap_cols={1, 3, 4}, center_cols={2, 5, 6}, sev_col=2)
+    enf_recs = list(model.get("enforcement_records") or [])
+    jd_recs = list(model.get("judgment_records") or [])
+    if enf_recs or jd_recs:
+        ws2.cell(r, 1, "四、被执行人与裁判文书近期样本明细（含时效切分依据）").font = _SEC_FONT
+        r += 1
+        ej_rows = [
+            [x.get("案号") or x.get("efCaseNumberDetail") or "-", "被执行人", x.get("立案时间") or x.get("efCaseCreateTime") or "-", x.get("时效分层") or "-"]
+            for x in enf_recs
+        ] + [
+            [x.get("案号") or x.get("jdCaseNumber") or "-", "裁判文书", x.get("发布日期") or x.get("jdPublishDate") or "-", x.get("时效分层") or "-"]
+            for x in jd_recs
+        ]
+        _table(ws2, r, ["案号", "记录类型", "立案/发布日期", "时效分层"], ej_rows, [32, 16, 18, 22], wrap_cols={1}, center_cols={2, 3, 4}, sev_col=4)
     ws2.freeze_panes = "A5"
 
     # Sheet 3: 行政处罚经营异常与欠税
@@ -226,9 +261,9 @@ def build_risk_workbook(payload: Mapping[str, Any], output_path: str | pathlib.P
 
     # Sheet 5: 全量风控事件时间轴
     ws5 = wb.create_sheet("全量风控事件时间轴")
-    r = _banner(ws5, 7, f"{model['subject_name']} · 全量风险事件倒序时间轴", "聚合各风险模块带日期记录，便于研判近 1-3 年集中暴露窗口。")
-    tl_rows = [[x.get("date"), x.get("category"), x.get("severity"), x.get("case_no"), x.get("authority"), x.get("title"), x.get("detail")] for x in (model.get("timeline") or [])]
-    _table(ws5, r, ["日期", "风险类别", "严重级别", "案号/文号", "机关/法院", "主题/案由", "详情/金额"], tl_rows, [14, 16, 14, 24, 24, 28, 32], wrap_cols={4, 5, 6, 7}, center_cols={1, 2, 3}, sev_col=2)
+    r = _banner(ws5, 8, f"{model['subject_name']} · 全量风险事件倒序时间轴（含当前存续/历史已结分层）", "聚合各风险模块带日期记录，按当前存续/近12月与12个月前历史严格分层。")
+    tl_rows = [[x.get("date"), x.get("recency_bucket"), x.get("category"), x.get("severity"), x.get("case_no"), x.get("authority"), x.get("title"), x.get("detail")] for x in (model.get("timeline") or [])]
+    _table(ws5, r, ["日期", "时效分层", "风险类别", "严重级别", "案号/文号", "机关/法院", "主题/案由", "详情/金额"], tl_rows, [14, 18, 16, 14, 24, 24, 28, 32], wrap_cols={5, 6, 7, 8}, center_cols={1, 2, 3, 4}, sev_col=3)
     ws5.freeze_panes = "A5"
 
     # Sheet 6: 案由原被告拆解与关联传导（L4 关闭时隐藏关联传导与负面舆情子表）
