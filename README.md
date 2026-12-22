@@ -115,15 +115,28 @@ python3 enterprise-risk-skill/scripts/verify_gate.py \
 | `--compare` | `交易对手信用与风险准入对比专报_<主体>.docx` | `data.json` |
 | `--mode contagion` | `集团股权穿透与风险传导专报_<主体>.docx` | `data.json` |
 
+### 快速查看示例交付物
+
+全部业务场景示例成品已整理在 [examples/README.md](examples/README.md)，点击下方链接可直接快速查看：
+
+| 示例场景 | 模式 | 快速查看 |
+| --- | --- | --- |
+| 宁德时代 vs 亿纬锂能 vs 孚能科技 · 交易对手信用与风险准入对比分析 | `compare` | [Word](examples/risk_compare_newenergy/交易对手信用与风险准入对比专报_宁德时代_vs_亿纬锂能_vs_孚能科技.docx) · [JSON](examples/risk_compare_newenergy/data.json) · [说明](examples/risk_compare_newenergy/README.md) |
+| 北京碧水源科技股份有限公司 · 集团股权穿透与风险传导排查报告 | `contagion` | [Word](examples/risk_contagion_group/集团股权穿透与风险传导专报_北京碧水源科技股份有限公司.docx) · [JSON](examples/risk_contagion_group/data.json) · [说明](examples/risk_contagion_group/README.md) |
+| 北京碧水源科技股份有限公司 · 企业当前与历史风险双轨核查报告 | `dual` | [Word](examples/risk_dual_bishuiyuan/企业当前与历史风险双轨核查专报_北京碧水源科技股份有限公司.docx) · [JSON](examples/risk_dual_bishuiyuan/data.json) · [说明](examples/risk_dual_bishuiyuan/README.md) |
+| 恒大地产集团有限公司 企业风险分析报告 | `enterprise` | [Word](examples/risk_evergrande/企业经营风险核查专报_恒大地产集团有限公司.docx) · [JSON](examples/risk_evergrande/data.json) · [说明](examples/risk_evergrande/README.md) |
+
 ## 目录结构与延伸阅读
 
 ```text
 enterprise-risk-skill/
 ├── README.md                      # 安装、配置与使用指南
+├── PRODUCT_README.md              # 面向业务用户的产品介绍与场景说明
 ├── SKILL.md                       # 智能体使用契约、场景路由与写作规范
 ├── requirements.txt               # 本 Skill 独立运行依赖
 ├── agents/openai.yaml             # 智能体元数据定义
 ├── assets/config.example.json     # 脱敏示例配置
+├── examples/                      # 业务场景示例交付物与说明（见 examples/README.md）
 ├── references/
 │   ├── deliverable-spec.md        # 交付物规范与数据口径
 │   └── mcp-tools-reference.md     # MCP 工具参考 — enterprise-risk-mcp-server
@@ -138,5 +151,7 @@ enterprise-risk-skill/
 ```
 
 - [使用流程、意图路由与执行契约（SKILL.md）](SKILL.md)
+- [产品介绍与业务场景说明（PRODUCT_README.md）](PRODUCT_README.md)
+- [业务场景示例交付物总览（examples/README.md）](examples/README.md)
 - [`enterprise-risk-skill` 交付物规范与数据口径](references/deliverable-spec.md)
 - [MCP 工具参考 — enterprise-risk-mcp-server](references/mcp-tools-reference.md)

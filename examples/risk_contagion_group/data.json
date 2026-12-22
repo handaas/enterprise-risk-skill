@@ -1,0 +1,2298 @@
+{
+  "schema_version": "v3",
+  "report_type": "enterprise_risk_analysis",
+  "title": "北京碧水源科技股份有限公司 · 集团股权穿透与风险传导排查报告",
+  "banner": "企业风险分析报告",
+  "subject": {
+    "enterprise": "北京碧水源科技股份有限公司",
+    "matchKeyword": "北京碧水源科技股份有限公司",
+    "keywordType": "name",
+    "match_raw": "北京碧水源科技股份有限公司",
+    "resolved": true
+  },
+  "abstract": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。",
+  "summary": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。 重点高危子公司包括：「碧水源建设」（持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)）、「洱源碧海」（持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)）。母公司「碧水源」自身近12月新增被执行 16 条（累计 41 条），母子实体在施工/履约链条呈现显著同步承压，需警惕交叉违约与连带担保传导。",
+  "executive_highlights": [
+    {
+      "tone": "risk",
+      "tag": "集团风险传导全景",
+      "title": "穿透 8 家核心子公司：需优先核查 2 家 / 待补充核验 0 家",
+      "body": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。"
+    },
+    {
+      "tone": "risk",
+      "tag": "核心传导源定位",
+      "title": "首要风险传导节点：碧水源建设",
+      "body": "重点高危子公司包括：「碧水源建设」（持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)）、「洱源碧海」（持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)）。母公司「碧水源」自身近12月新增被执行 16 条（累计 41 条），母子实体在施工/履约链条呈现显著同步承压，需警惕交叉违约与连带担保传导。"
+    },
+    {
+      "tone": "warn",
+      "tag": "高分评级穿透校核",
+      "title": "2 家核心子公司存在模型高分与实况背离",
+      "body": "上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。"
+    },
+    {
+      "tone": "accent",
+      "tag": "隔离与尽调行动建议",
+      "title": "锁定签约主体，严防集团资金归集与连带担保",
+      "body": "建议商务签约与授信优先锁定 已核查范围内未发现相关风险的公司或具备独立现金流的运营项目公司，避免与 需优先核查的子公司（碧水源建设、洱源碧海）直接发生无担保赊销；签约前核查母公司对高危子公司的对外担保余额与资金池归集安排。"
+    }
+  ],
+  "executive_summary": [
+    "【集团风险传导全景】穿透 8 家核心子公司：需优先核查 2 家 / 待补充核验 0 家：「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。",
+    "【核心传导源定位】首要风险传导节点：碧水源建设：重点高危子公司包括：「碧水源建设」（持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)）、「洱源碧海」（持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)）。母公司「碧水源」自身近12月新增被执行 16 条（累计 41 条），母子实体在施工/履约链条呈现显著同步承压，需警惕交叉违约与连带担保传导。",
+    "【高分评级穿透校核】2 家核心子公司存在模型高分与实况背离：上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。",
+    "【隔离与尽调行动建议】锁定签约主体，严防集团资金归集与连带担保：建议商务签约与授信优先锁定 已核查范围内未发现相关风险的公司或具备独立现金流的运营项目公司，避免与 需优先核查的子公司（碧水源建设、洱源碧海）直接发生无担保赊销；签约前核查母公司对高危子公司的对外担保余额与资金池归集安排。"
+  ],
+  "metrics": [
+    {
+      "label": "对外投资总量",
+      "value": "333 家",
+      "hint": "核心穿透前 8 家存续控股子公司"
+    },
+    {
+      "label": "子公司传导分级",
+      "value": "P0:2 / P1:0 / P2:3 / P3:3",
+      "hint": "按 2025-12-09 区分近 12 个月与历史记录"
+    },
+    {
+      "label": "母公司近12月被执行",
+      "value": "16 条",
+      "hint": "累计 41 条（历史 25 条）"
+    },
+    {
+      "label": "下属限高 / 近12月被执行",
+      "value": "4 / 50",
+      "hint": "失信 2 条 · 模型高分背离 2 家"
+    }
+  ],
+  "caliber": {
+    "match_target": "北京碧水源科技股份有限公司",
+    "match_type": "集团四级股权穿透与核心子公司风险传导排查",
+    "data_scope": "集团主体为「北京碧水源科技股份有限公司」；穿透四级股权图谱（识别上层控股谱系 5 家）与对外投资列表（全量 333 家），对排名前 8 家存续核心控股子公司逐一核查风险评分、7类司法画像、限制高消费，区分近期与历史记录，并核对涉及母公司的公开报道。",
+    "reference_basis": "中国裁判文书网、中国执行信息公开网、全国企业破产重整案件信息网、国家税务总局欠税公告、国家企业信用信息公示系统行政处罚/经营异常/动产抵押及股权出质公开记录，以及工商四级股权投资穿透登记记录。",
+    "limit": "1. 子公司筛选口径：从「北京碧水源科技股份有限公司」对外投资全集（共 333 家）中剔除已注销/吊销主体，优先按控股比例（≥50%）与注册资本规模降序抽取前 8 家存续核心子公司执行穿透核查。 2. 时效分层口径：母公司与全部被核查子公司统一按 2025-12-09 为 12 个月窗口切分点，区分当前存续/近12月新增风险与 12 个月前历史记录。 3. 传导分级规则：需优先核查（存在失信/限高或近12月被执行≥3条）；需补充核验（近12月被执行1–2条或活跃涉诉≥5条）；仅有历史记录（已核查的涉诉记录均在12个月前）；未发现相关记录。 4. 关联责任边界：母子公司作为独立法人，股权控制并不自动等同于连带清偿责任；实际传导需结合对外担保公告、资金归集协议及关联交易核实。",
+    "products": [
+      "四级股权图谱",
+      "企业对外投资",
+      "风险评分",
+      "诉讼风险画像",
+      "限制高消费",
+      "全网舆情统计",
+      "全网负面舆情"
+    ]
+  },
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "集团传导定性：母公司近12月被执行 16 条；8 家核心子公司中 需优先核查 2 家 / 待补充核验 0 家",
+    "has_current_high_risk": true,
+    "current_count": 6,
+    "historical_count": 7,
+    "current_event_sum": 134,
+    "historical_event_sum": 222,
+    "current_items": [
+      {
+        "category": "被执行人（近12月）",
+        "count": 16,
+        "latest_date": "2026-12-04",
+        "label": "近12月新增被执行 16 条（最新 2026-12-04；累计披露 41 条）",
+        "severity": "high"
+      },
+      {
+        "category": "裁判文书（近12月）",
+        "count": 6,
+        "latest_date": "2026-11-10",
+        "label": "近12月新增裁判文书 6 份（最新 2026-11-10；累计 173 份）",
+        "severity": "medium"
+      },
+      {
+        "category": "法院公告（近12月）",
+        "count": 8,
+        "latest_date": "2026-09-14",
+        "label": "近12月新增法院公告 8 条（最新 2026-09-14；累计 64 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "开庭公告（当年/近期）",
+        "count": 13,
+        "label": "近期/当年案号开庭公告 13 条（累计总披露 237 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "子公司·碧水源建设",
+        "count": 89,
+        "label": "[需优先核查] 持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)",
+        "severity": "high"
+      },
+      {
+        "category": "子公司·洱源碧海",
+        "count": 2,
+        "label": "[需优先核查] 持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)",
+        "severity": "high"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "历史被执行人",
+        "count": 25,
+        "latest_date": "2025-11-26",
+        "label": "12个月前历史被执行 25 条（历史最新 2025-11-26）"
+      },
+      {
+        "category": "历史裁判文书",
+        "count": 44,
+        "latest_date": "2025-10-23",
+        "label": "12个月前历史裁判文书 44 份（历史最新 2025-10-23）"
+      },
+      {
+        "category": "历史法院公告",
+        "count": 14,
+        "latest_date": "2024-05-17",
+        "label": "12个月前历史法院公告 14 条"
+      },
+      {
+        "category": "历史开庭公告",
+        "count": 16,
+        "label": "历史年份开庭公告 16 条（按案号年份归类）"
+      },
+      {
+        "category": "子公司历史·北京碧水源",
+        "count": 2,
+        "label": "[仅有历史记录] 当前清洁，历史记录 2 条（文书(2)）"
+      },
+      {
+        "category": "子公司历史·光山碧水源",
+        "count": 4,
+        "label": "[仅有历史记录] 当前清洁，历史记录 4 条（文书(4)）"
+      },
+      {
+        "category": "子公司历史·中宁县碧水源水务",
+        "count": 10,
+        "label": "[仅有历史记录] 当前清洁，历史记录 10 条（被执行(2，近12月0/历史2)、开庭(3)、文书(5)）"
+      }
+    ],
+    "dimension_rows": [
+      {
+        "key": "parent",
+        "dimension": "碧水源（母公司）",
+        "total": 142,
+        "current": 43,
+        "historical": 99,
+        "latest_current": "2026-12-04",
+        "latest_historical": "2025-11-26",
+        "status": "母公司基线"
+      },
+      {
+        "key": "sub_0",
+        "dimension": "碧水源建设（100%）",
+        "total": 179,
+        "current": 89,
+        "historical": 90,
+        "latest_current": "2026-12-04",
+        "latest_historical": "2025-11-11",
+        "status": "需优先核查"
+      },
+      {
+        "key": "sub_1",
+        "dimension": "北京碧水源（84.7826087%）",
+        "total": 2,
+        "current": 0,
+        "historical": 2,
+        "latest_current": "-",
+        "latest_historical": "2023-02-03",
+        "status": "仅有历史记录"
+      },
+      {
+        "key": "sub_2",
+        "dimension": "光山碧水源（95.00002459%）",
+        "total": 4,
+        "current": 0,
+        "historical": 4,
+        "latest_current": "-",
+        "latest_historical": "2019-01-01",
+        "status": "仅有历史记录"
+      },
+      {
+        "key": "sub_3",
+        "dimension": "太原碧水源水务（69.69747148%）",
+        "total": 0,
+        "current": 0,
+        "historical": 0,
+        "latest_current": "-",
+        "latest_historical": "-",
+        "status": "未发现相关记录"
+      },
+      {
+        "key": "sub_4",
+        "dimension": "中宁县碧水源水务（80.75%）",
+        "total": 10,
+        "current": 0,
+        "historical": 10,
+        "latest_current": "-",
+        "latest_historical": "2025-07-09",
+        "status": "仅有历史记录"
+      },
+      {
+        "key": "sub_5",
+        "dimension": "洱源碧海（70%）",
+        "total": 19,
+        "current": 2,
+        "historical": 17,
+        "latest_current": "-",
+        "latest_historical": "2025-06-25",
+        "status": "需优先核查"
+      },
+      {
+        "key": "sub_6",
+        "dimension": "漾濞碧水源（89.81996856%）",
+        "total": 0,
+        "current": 0,
+        "historical": 0,
+        "latest_current": "-",
+        "latest_historical": "-",
+        "status": "未发现相关记录"
+      },
+      {
+        "key": "sub_7",
+        "dimension": "安徽京源（100%）",
+        "total": 0,
+        "current": 0,
+        "historical": 0,
+        "latest_current": "-",
+        "latest_historical": "-",
+        "status": "未发现相关记录"
+      }
+    ],
+    "yearly_series": [
+      {
+        "year": "2014",
+        "current": 0,
+        "historical": 1,
+        "total": 1
+      },
+      {
+        "year": "2015",
+        "current": 0,
+        "historical": 2,
+        "total": 2
+      },
+      {
+        "year": "2016",
+        "current": 0,
+        "historical": 3,
+        "total": 3
+      },
+      {
+        "year": "2017",
+        "current": 0,
+        "historical": 3,
+        "total": 3
+      },
+      {
+        "year": "2018",
+        "current": 0,
+        "historical": 1,
+        "total": 1
+      },
+      {
+        "year": "2020",
+        "current": 0,
+        "historical": 2,
+        "total": 2
+      },
+      {
+        "year": "2021",
+        "current": 0,
+        "historical": 3,
+        "total": 3
+      },
+      {
+        "year": "2022",
+        "current": 0,
+        "historical": 21,
+        "total": 21
+      },
+      {
+        "year": "2023",
+        "current": 0,
+        "historical": 23,
+        "total": 23
+      },
+      {
+        "year": "2024",
+        "current": 0,
+        "historical": 11,
+        "total": 11
+      },
+      {
+        "year": "2025",
+        "current": 4,
+        "historical": 29,
+        "total": 33
+      },
+      {
+        "year": "2026",
+        "current": 39,
+        "historical": 0,
+        "total": 39
+      }
+    ]
+  },
+  "core_analysis": {
+    "scenario_mode": "contagion",
+    "risk_contagion_scenario": {
+      "subject_name": "北京碧水源科技股份有限公司",
+      "short_name": "碧水源",
+      "cutoff_date": "2025-12-09",
+      "total_investments": 333,
+      "parent": {
+        "name": "北京碧水源科技股份有限公司",
+        "short_name": "碧水源",
+        "risk_score": "100",
+        "risk_level": "低风险",
+        "litigation_totals": {
+          "开庭公告": 237,
+          "立案公告": 5,
+          "法院公告": 64,
+          "裁判文书": 173,
+          "被执行人": 41,
+          "限制高消费": 0,
+          "失信被执行人": 0
+        },
+        "current_enforcement": 16,
+        "historical_enforcement": 25,
+        "current_event_sum": 43,
+        "historical_event_sum": 99,
+        "dual_verdict": "当前存续或近 12 个月新增的重大风险需复核",
+        "news": {
+          "total": 2183,
+          "negative": 103,
+          "positive": 730,
+          "neutral": 1344,
+          "neg_pct": 4.72
+        },
+        "negative_news_items": [
+          {
+            "date": "2026-08-12",
+            "title": "涉9项违法行为被监管处罚:北京中关村银行合规水平亟待提升",
+            "source": "新浪财经"
+          },
+          {
+            "date": "2026-08-06",
+            "title": "中冶沈勘工程技术有限公司诉碧水源等案2026年8月21日在肇州县人民...",
+            "source": "新浪财经"
+          },
+          {
+            "date": "2025-11-01",
+            "title": "第1章:中国黑臭水体治理行业发展综述",
+            "source": "前瞻网"
+          },
+          {
+            "date": "2025-08-29",
+            "title": "碧水源持股5%以上股东文剑平部分股份被司法冻结,累计冻结比例近半",
+            "source": "新浪财经"
+          },
+          {
+            "date": "2025-08-28",
+            "title": "碧水源 2025 上半年营收 29.28 亿 经营现金流 2.5 亿",
+            "source": "www.h2o-china.com"
+          },
+          {
+            "date": "2025-05-03",
+            "title": "碧水源(300070)新增1条被执行人信息,执行标的134.79万元",
+            "source": "证券之星"
+          }
+        ]
+      },
+      "parent_lineage": [
+        {
+          "name": "中国城乡控股集团有限公司",
+          "level": "一级直接法人股东",
+          "entity_type": "企业法人",
+          "ratio": "-",
+          "is_controller": true
+        },
+        {
+          "name": "中国交通建设集团有限公司",
+          "level": "二级间接控股/实控方",
+          "entity_type": "企业法人",
+          "ratio": "100%",
+          "is_controller": true
+        },
+        {
+          "name": "香港中央结算有限公司",
+          "level": "一级直接法人股东",
+          "entity_type": "企业法人",
+          "ratio": "-",
+          "is_controller": false
+        },
+        {
+          "name": "中交投资基金管理(北京)有限公司",
+          "level": "一级直接法人股东",
+          "entity_type": "企业法人",
+          "ratio": "-",
+          "is_controller": false
+        },
+        {
+          "name": "中交资本控股有限公司",
+          "level": "二级间接控股/实控方",
+          "entity_type": "企业法人",
+          "ratio": "100%",
+          "is_controller": true
+        }
+      ],
+      "subsidiaries": [
+        {
+          "name": "碧水源建设集团有限公司",
+          "short_name": "碧水源建设",
+          "relation": "全资子公司",
+          "ratio": "100%",
+          "reg_capital_display": "20.80 亿元",
+          "reg_capital_yi": 20.8,
+          "oper_status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2005-01-25",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": true,
+          "tier_code": "p0",
+          "tier_label": "需优先核查",
+          "litigation_totals": {
+            "开庭公告": 663,
+            "法院公告": 129,
+            "裁判文书": 445,
+            "被执行人": 185,
+            "限制高消费": 2,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 50,
+          "historical_enforcement": 0,
+          "current_event_sum": 89,
+          "historical_event_sum": 90,
+          "latest_current_date": "2026-12-04",
+          "latest_historical_date": "2025-11-11",
+          "risk_flags": "限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)",
+          "dual_verdict": "当前存续或近 12 个月新增的重大风险需复核"
+        },
+        {
+          "name": "洱源碧海环保科技有限公司",
+          "short_name": "洱源碧海",
+          "relation": "控股子公司",
+          "ratio": "70%",
+          "reg_capital_display": "3.13 亿元",
+          "reg_capital_yi": 3.13,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2017-06-24",
+          "risk_score": "90",
+          "risk_level": "低风险",
+          "score_deviation": true,
+          "tier_code": "p0",
+          "tier_label": "需优先核查",
+          "litigation_totals": {
+            "开庭公告": 2,
+            "法院公告": 1,
+            "裁判文书": 7,
+            "被执行人": 6,
+            "限制高消费": 2,
+            "失信被执行人": 2
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 6,
+          "current_event_sum": 2,
+          "historical_event_sum": 17,
+          "latest_current_date": "-",
+          "latest_historical_date": "2025-06-25",
+          "risk_flags": "失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)",
+          "dual_verdict": "当前存续或近 12 个月新增的重大风险需复核"
+        },
+        {
+          "name": "北京碧水源环境科技有限公司",
+          "short_name": "北京碧水源",
+          "relation": "控股子公司",
+          "ratio": "84.7826087%",
+          "reg_capital_display": "4.60 亿元",
+          "reg_capital_yi": 4.6,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2010-12-01",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p2",
+          "tier_label": "仅有历史记录",
+          "litigation_totals": {
+            "开庭公告": 0,
+            "法院公告": 0,
+            "裁判文书": 2,
+            "被执行人": 0,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 0,
+          "current_event_sum": 0,
+          "historical_event_sum": 2,
+          "latest_current_date": "-",
+          "latest_historical_date": "2023-02-03",
+          "risk_flags": "文书(2)",
+          "dual_verdict": "仅发现12个月前或已移出的记录，近12个月未发现新增重大风险"
+        },
+        {
+          "name": "光山碧水源环境科技有限公司",
+          "short_name": "光山碧水源",
+          "relation": "控股子公司",
+          "ratio": "95.00002459%",
+          "reg_capital_display": "4.07 亿元",
+          "reg_capital_yi": 4.07,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2018-03-26",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p2",
+          "tier_label": "仅有历史记录",
+          "litigation_totals": {
+            "开庭公告": 0,
+            "法院公告": 1,
+            "裁判文书": 4,
+            "被执行人": 0,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 0,
+          "current_event_sum": 0,
+          "historical_event_sum": 4,
+          "latest_current_date": "-",
+          "latest_historical_date": "2019-01-01",
+          "risk_flags": "文书(4)",
+          "dual_verdict": "仅发现12个月前或已移出的记录，近12个月未发现新增重大风险"
+        },
+        {
+          "name": "中宁县碧水源水务有限公司",
+          "short_name": "中宁县碧水源水务",
+          "relation": "控股子公司",
+          "ratio": "80.75%",
+          "reg_capital_display": "3.21 亿元",
+          "reg_capital_yi": 3.21,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2016-12-22",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p2",
+          "tier_label": "仅有历史记录",
+          "litigation_totals": {
+            "开庭公告": 3,
+            "法院公告": 0,
+            "裁判文书": 5,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "current_event_sum": 0,
+          "historical_event_sum": 10,
+          "latest_current_date": "-",
+          "latest_historical_date": "2025-07-09",
+          "risk_flags": "被执行(2，近12月0/历史2)、开庭(3)、文书(5)",
+          "dual_verdict": "仅发现12个月前或已移出的记录，近12个月未发现新增重大风险"
+        },
+        {
+          "name": "太原碧水源水务有限公司",
+          "short_name": "太原碧水源水务",
+          "relation": "控股子公司",
+          "ratio": "69.69747148%",
+          "reg_capital_display": "3.96 亿元",
+          "reg_capital_yi": 3.96,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2014-12-17",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p3",
+          "tier_label": "未发现相关记录",
+          "litigation_totals": {
+            "开庭公告": 0,
+            "法院公告": 0,
+            "裁判文书": 0,
+            "被执行人": 0,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 0,
+          "current_event_sum": 0,
+          "historical_event_sum": 0,
+          "latest_current_date": "-",
+          "latest_historical_date": "-",
+          "risk_flags": "已核查的公开司法记录中未发现相关事项",
+          "dual_verdict": "已核查的公开记录中未发现异常或涉诉事项"
+        },
+        {
+          "name": "漾濞碧水源环保科技有限公司",
+          "short_name": "漾濞碧水源",
+          "relation": "控股子公司",
+          "ratio": "89.81996856%",
+          "reg_capital_display": "3.09 亿元",
+          "reg_capital_yi": 3.09,
+          "oper_status": "存续(在营、开业、在册)",
+          "found_time": "2017-08-10",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p3",
+          "tier_label": "未发现相关记录",
+          "litigation_totals": {
+            "开庭公告": 0,
+            "法院公告": 0,
+            "裁判文书": 0,
+            "被执行人": 0,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 0,
+          "current_event_sum": 0,
+          "historical_event_sum": 0,
+          "latest_current_date": "-",
+          "latest_historical_date": "-",
+          "risk_flags": "已核查的公开司法记录中未发现相关事项",
+          "dual_verdict": "已核查的公开记录中未发现异常或涉诉事项"
+        },
+        {
+          "name": "安徽京源环境科技有限公司",
+          "short_name": "安徽京源",
+          "relation": "全资子公司",
+          "ratio": "100%",
+          "reg_capital_display": "3.00 亿元",
+          "reg_capital_yi": 3.0,
+          "oper_status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2014-12-09",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "score_deviation": false,
+          "tier_code": "p3",
+          "tier_label": "未发现相关记录",
+          "litigation_totals": {
+            "开庭公告": 0,
+            "法院公告": 0,
+            "裁判文书": 0,
+            "被执行人": 0,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_enforcement": 0,
+          "historical_enforcement": 0,
+          "current_event_sum": 0,
+          "historical_event_sum": 0,
+          "latest_current_date": "-",
+          "latest_historical_date": "-",
+          "risk_flags": "已核查的公开司法记录中未发现相关事项",
+          "dual_verdict": "已核查的公开记录中未发现异常或涉诉事项"
+        }
+      ],
+      "group_events": [
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)黑0621民初2111号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)浙0324民初10381号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)黑0621民初1308号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)黑0621民初2111号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-12-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执3019号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-12-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执3019号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-30",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)浙0324执8646号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-11-20",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)冀0824执恢758号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-19",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0113执14142号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-18",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)冀0281民初8661号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-16",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)甘0602执5866号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-11-10",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2026)京0117民初14577号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-10",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)晋0110执2594号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-11-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)冀0281执2572号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-20",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0118执6116号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-20",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "限制高消费",
+          "severity": "需重点核查",
+          "case_no": "(2026)内0421执1468号",
+          "authority": "内蒙古自治区赤峰市阿鲁科尔沁旗人民法院",
+          "detail": "限制消费人员：李海港"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-10-19",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)云0103执7424号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-10-14",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)湘0104执13262号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-14",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)新4002执9341号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-10-13",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执2480号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-13",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执2480号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-10",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)浙0424执3790号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-10-09",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)川1325执2250号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-09-29",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)黔2702执恢491号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-09-28",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)川1325执2240号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-09-18",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0113执11792号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-09-15",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2026)内01民终4454号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-09-14",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-09-02",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)甘0602执4592号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-09-02",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)内0421执1468号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-08-24",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0108执45029号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-08-21",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)浙0402执6413号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-08-14",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0108执32588号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-08-12",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执1815号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源建设",
+          "entity_full": "碧水源建设集团有限公司",
+          "relation": "全资子公司(100%)",
+          "date": "2026-08-12",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执1815号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-08-06",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)鲁1425执2112号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-07-01",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)黔0113执3447号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-06-15",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执1389号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-06-10",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0307执28335号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-05-26",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-05-19",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)冀0824民初4814号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-05-19",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-05-13",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)粤0785执1006号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-04-30",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2026)内0303执152号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-04-08",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-03-23",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-02-09",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)内0303执152号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-02-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2026)京0108执6328号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-01-13",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2026-01-08",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-12-29",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤0307民初14813号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-12-28",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)内0303民初262号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-12-19",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)陕1002执1986号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-12-15",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)云0103财保11651号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-11-26",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)京0108执30075号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-10-23",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)陕1002民初302号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-08-27",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)京0108执21087号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-08-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)陕0191民初1470号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-08-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)陕0191民初1470号之一",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "碧水源",
+          "entity_full": "北京碧水源科技股份有限公司",
+          "relation": "母公司（主体）",
+          "date": "2025-08-07",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)京0108执18419号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2025-07-09",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)宁0521执1784号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2025-06-30",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "限制高消费",
+          "severity": "需重点核查",
+          "case_no": "(2025)云2930执恢45号",
+          "authority": "洱源县人民法院",
+          "detail": "限制消费人员：尹学平"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2025-06-25",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)云2930执恢45号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2025-05-31",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)宁05民终268号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-12-06",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "限制高消费",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执809号",
+          "authority": "洱源县人民法院",
+          "detail": "限制消费人员：尹学平"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执809号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-18",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)云2930执772号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-18",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)云2930执771号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-18",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)云2930执735号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-12",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执772号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-11-12",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执771号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-10-08",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执735号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-08-30",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)云2930执540号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2024-05-21",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)云2930执540号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2024-01-26",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)宁0521民初1552号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2024-01-19",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)宁0521民初2868号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2023（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2023)宁05民终380号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2023-07-21",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)宁0521执1144号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2023-06-05",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)宁05民终380号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2023-06-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)云29民终154号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2023-05-04",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2023)宁0521执1144号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "北京碧水源",
+          "entity_full": "北京碧水源环境科技有限公司",
+          "relation": "控股子公司(84.7826087%)",
+          "date": "2023-02-03",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)京0109民初3560号之二",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2022（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2022)宁0521民初2336号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "中宁县碧水源水务",
+          "entity_full": "中宁县碧水源水务有限公司",
+          "relation": "控股子公司(80.75%)",
+          "date": "2022（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2022)宁0521民初1552号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2022（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2022)云2930民初189号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2022-04-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)云2930民初189号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2022-04-19",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2021)云2930民初943号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2021（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2021)云2930民初943号",
+          "authority": "-",
+          "detail": "法院公告"
+        },
+        {
+          "entity": "洱源碧海",
+          "entity_full": "洱源碧海环保科技有限公司",
+          "relation": "控股子公司(70%)",
+          "date": "2021（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2021)云2930民初943号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "光山碧水源",
+          "entity_full": "光山碧水源环境科技有限公司",
+          "relation": "控股子公司(95.00002459%)",
+          "date": "2019-01-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)豫1522民初3076号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "光山碧水源",
+          "entity_full": "光山碧水源环境科技有限公司",
+          "relation": "控股子公司(95.00002459%)",
+          "date": "2019-01-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)豫1522民初3076-2号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "光山碧水源",
+          "entity_full": "光山碧水源环境科技有限公司",
+          "relation": "控股子公司(95.00002459%)",
+          "date": "2018（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2018)豫1522民初3076-1号",
+          "authority": "-",
+          "detail": "法院公告"
+        },
+        {
+          "entity": "光山碧水源",
+          "entity_full": "光山碧水源环境科技有限公司",
+          "relation": "控股子公司(95.00002459%)",
+          "date": "2018-12-31",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)豫1522执保138号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "光山碧水源",
+          "entity_full": "光山碧水源环境科技有限公司",
+          "relation": "控股子公司(95.00002459%)",
+          "date": "2018-12-17",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)豫1522民初3076-1号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "北京碧水源",
+          "entity_full": "北京碧水源环境科技有限公司",
+          "relation": "控股子公司(84.7826087%)",
+          "date": "2018-11-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)京0109民初281号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        }
+      ],
+      "kpis": {
+        "total_investments": 333,
+        "scanned_subsidiaries": 8,
+        "p0_count": 2,
+        "p1_count": 0,
+        "p2_count": 3,
+        "p3_count": 3,
+        "sub_total_limited": 4,
+        "sub_total_dishonest": 2,
+        "sub_total_current_enforcement": 50,
+        "score_deviation_count": 2
+      },
+      "executive_highlights": [
+        {
+          "tone": "risk",
+          "tag": "集团风险传导全景",
+          "title": "穿透 8 家核心子公司：需优先核查 2 家 / 待补充核验 0 家",
+          "body": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。"
+        },
+        {
+          "tone": "risk",
+          "tag": "核心传导源定位",
+          "title": "首要风险传导节点：碧水源建设",
+          "body": "重点高危子公司包括：「碧水源建设」（持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)）、「洱源碧海」（持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)）。母公司「碧水源」自身近12月新增被执行 16 条（累计 41 条），母子实体在施工/履约链条呈现显著同步承压，需警惕交叉违约与连带担保传导。"
+        },
+        {
+          "tone": "warn",
+          "tag": "高分评级穿透校核",
+          "title": "2 家核心子公司存在模型高分与实况背离",
+          "body": "上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。"
+        },
+        {
+          "tone": "accent",
+          "tag": "隔离与尽调行动建议",
+          "title": "锁定签约主体，严防集团资金归集与连带担保",
+          "body": "建议商务签约与授信优先锁定 已核查范围内未发现相关风险的公司或具备独立现金流的运营项目公司，避免与 需优先核查的子公司（碧水源建设、洱源碧海）直接发生无担保赊销；签约前核查母公司对高危子公司的对外担保余额与资金池归集安排。"
+        }
+      ],
+      "charts": {
+        "group_dual_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "碧水源(母)",
+            "碧水源建设",
+            "洱源碧海",
+            "北京碧水源",
+            "光山碧水源",
+            "中宁县碧水源水务",
+            "太原碧水源水务",
+            "漾濞碧水源"
+          ],
+          "series": [
+            {
+              "name": "当前存续/近12月风险",
+              "data": [
+                43,
+                89,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "color": "#dc2626"
+            },
+            {
+              "name": "12个月前历史风险",
+              "data": [
+                99,
+                90,
+                17,
+                2,
+                4,
+                10,
+                0,
+                0
+              ],
+              "color": "#64748b"
+            }
+          ]
+        },
+        "sub_judicial_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "碧水源建设",
+            "洱源碧海",
+            "北京碧水源",
+            "光山碧水源",
+            "中宁县碧水源水务"
+          ],
+          "series": [
+            {
+              "name": "被执行人",
+              "data": [
+                185,
+                6,
+                0,
+                0,
+                2
+              ],
+              "color": "#dc2626"
+            },
+            {
+              "name": "限高/失信",
+              "data": [
+                2,
+                4,
+                0,
+                0,
+                0
+              ],
+              "color": "#991b1b"
+            },
+            {
+              "name": "裁判文书",
+              "data": [
+                445,
+                7,
+                2,
+                4,
+                5
+              ],
+              "color": "#0b5ca8"
+            },
+            {
+              "name": "开庭公告",
+              "data": [
+                663,
+                2,
+                0,
+                0,
+                3
+              ],
+              "color": "#d97706"
+            }
+          ]
+        },
+        "tier_pie": {
+          "type": "pie",
+          "donut": true,
+          "data": [
+            {
+              "name": "需优先核查",
+              "value": 2
+            },
+            {
+              "name": "仅有历史记录",
+              "value": 3
+            },
+            {
+              "name": "未发现相关记录",
+              "value": 3
+            }
+          ]
+        },
+        "sub_capital_bar": {
+          "type": "bar",
+          "orient": "h",
+          "unit": "亿",
+          "names": [
+            "安徽京源",
+            "漾濞碧水源",
+            "洱源碧海",
+            "中宁县碧水源水务",
+            "太原碧水源水务",
+            "光山碧水源",
+            "北京碧水源",
+            "碧水源建设"
+          ],
+          "values": [
+            3.0,
+            3.09,
+            3.13,
+            3.21,
+            3.96,
+            4.07,
+            4.6,
+            20.8
+          ]
+        }
+      },
+      "caliber_formal": {
+        "data_scope": "集团主体为「北京碧水源科技股份有限公司」；穿透四级股权图谱（识别上层控股谱系 5 家）与对外投资列表（全量 333 家），对排名前 8 家存续核心控股子公司逐一核查风险评分、7类司法画像、限制高消费，区分近期与历史记录，并核对涉及母公司的公开报道。",
+        "reference_basis": "中国裁判文书网、中国执行信息公开网、全国企业破产重整案件信息网、国家税务总局欠税公告、国家企业信用信息公示系统行政处罚/经营异常/动产抵押及股权出质公开记录，以及工商四级股权投资穿透登记记录。",
+        "attention_points": [
+          "子公司筛选口径：从「北京碧水源科技股份有限公司」对外投资全集（共 333 家）中剔除已注销/吊销主体，优先按控股比例（≥50%）与注册资本规模降序抽取前 8 家存续核心子公司执行穿透核查。",
+          "时效分层口径：母公司与全部被核查子公司统一按 2025-12-09 为 12 个月窗口切分点，区分当前存续/近12月新增风险与 12 个月前历史记录。",
+          "传导分级规则：需优先核查（存在失信/限高或近12月被执行≥3条）；需补充核验（近12月被执行1–2条或活跃涉诉≥5条）；仅有历史记录（已核查的涉诉记录均在12个月前）；未发现相关记录。",
+          "关联责任边界：母子公司作为独立法人，股权控制并不自动等同于连带清偿责任；实际传导需结合对外担保公告、资金归集协议及关联交易核实。"
+        ],
+        "attention_text": "1. 子公司筛选口径：从「北京碧水源科技股份有限公司」对外投资全集（共 333 家）中剔除已注销/吊销主体，优先按控股比例（≥50%）与注册资本规模降序抽取前 8 家存续核心子公司执行穿透核查。 2. 时效分层口径：母公司与全部被核查子公司统一按 2025-12-09 为 12 个月窗口切分点，区分当前存续/近12月新增风险与 12 个月前历史记录。 3. 传导分级规则：需优先核查（存在失信/限高或近12月被执行≥3条）；需补充核验（近12月被执行1–2条或活跃涉诉≥5条）；仅有历史记录（已核查的涉诉记录均在12个月前）；未发现相关记录。 4. 关联责任边界：母子公司作为独立法人，股权控制并不自动等同于连带清偿责任；实际传导需结合对外担保公告、资金归集协议及关联交易核实。"
+      },
+      "data_hygiene": {
+        "raw_records": 95,
+        "clean_records": 95,
+        "dedup_removed": 0,
+        "anomaly_count": 2,
+        "summary_text": "共核查母公司及前 8 家存续核心子公司（自动剔除注销/吊销主体），提取集团关键风险事件 95 条，识别高分背离子公司 2 家。",
+        "findings_and_actions": [
+          {
+            "问题类型": "子公司活跃度筛选与规模排序",
+            "发现情况": "目标集团对外投资共 333 家，包含不同注册资本体量与经营状态的企业。",
+            "处理方式": "剔除注销/吊销主体并按控股比例（≥50%）与注册资本从高到低锁定前 8 家核心运营平台执行风险穿透。"
+          },
+          {
+            "问题类型": "持股比例原精度保留与国资高分背离校验",
+            "发现情况": "检出 2 家国资背景子公司获模型 100 分/低风险但存在限高或近期被执行记录。",
+            "处理方式": "所有持股比例按原始有效精度转换保留；传导分级完全以实时司法暴露与近12个月新增记录为准，不受单一评分掩盖。"
+          }
+        ]
+      },
+      "dry_run": false
+    }
+  },
+  "insights": [
+    {
+      "feature": "集团风险传导全景",
+      "evidence": "穿透 8 家核心子公司：需优先核查 2 家 / 待补充核验 0 家",
+      "interpretation": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。"
+    },
+    {
+      "feature": "核心传导源定位",
+      "evidence": "首要风险传导节点：碧水源建设",
+      "interpretation": "重点高危子公司包括：「碧水源建设」（持股 100%，限高(2)、被执行(185，近12月50/历史0)、开庭(663)、文书(445)）、「洱源碧海」（持股 70%，失信(2)、限高(2)、被执行(6，近12月0/历史6)、开庭(2)、文书(7)）。母公司「碧水源」自身近12月新增被执行 16 条（累计 41 条），母子实体在施工/履约链条呈现显著同步承压，需警惕交叉违约与连带担保传导。"
+    },
+    {
+      "feature": "高分评级穿透校核",
+      "evidence": "2 家核心子公司存在模型高分与实况背离",
+      "interpretation": "上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。"
+    },
+    {
+      "feature": "隔离与尽调行动建议",
+      "evidence": "锁定签约主体，严防集团资金归集与连带担保",
+      "interpretation": "建议商务签约与授信优先锁定 已核查范围内未发现相关风险的公司或具备独立现金流的运营项目公司，避免与 需优先核查的子公司（碧水源建设、洱源碧海）直接发生无担保赊销；签约前核查母公司对高危子公司的对外担保余额与资金池归集安排。"
+    }
+  ],
+  "data_source": {
+    "mcp_server": "enterprise-risk-mcp-server",
+    "scenario_mode": "contagion",
+    "generated_at": "2026-12-09T00:13:09+08:00",
+    "dry_run": false,
+    "data_hygiene": {
+      "raw_records": 95,
+      "clean_records": 95,
+      "dedup_removed": 0,
+      "anomaly_count": 2,
+      "summary_text": "共核查母公司及前 8 家存续核心子公司（自动剔除注销/吊销主体），提取集团关键风险事件 95 条，识别高分背离子公司 2 家。",
+      "findings_and_actions": [
+        {
+          "问题类型": "子公司活跃度筛选与规模排序",
+          "发现情况": "目标集团对外投资共 333 家，包含不同注册资本体量与经营状态的企业。",
+          "处理方式": "剔除注销/吊销主体并按控股比例（≥50%）与注册资本从高到低锁定前 8 家核心运营平台执行风险穿透。"
+        },
+        {
+          "问题类型": "持股比例原精度保留与国资高分背离校验",
+          "发现情况": "检出 2 家国资背景子公司获模型 100 分/低风险但存在限高或近期被执行记录。",
+          "处理方式": "所有持股比例按原始有效精度转换保留；传导分级完全以实时司法暴露与近12个月新增记录为准，不受单一评分掩盖。"
+        }
+      ]
+    },
+    "quality_report": {
+      "total_sections": 6,
+      "populated_sections": 6,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [],
+      "field_completeness": {
+        "basis": "摘要指标",
+        "filled": 4,
+        "slots": 4,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 6/6 · 未记录可比的明细采集量 · 摘要指标字段完整率约 100%（4/4）"
+    },
+    "products": [
+      {
+        "name": "四级股权图谱",
+        "product_id": "66b0a51fce5e524754b85009"
+      },
+      {
+        "name": "企业对外投资",
+        "product_id": "669e5ee54efb02e6f96c7c9c"
+      },
+      {
+        "name": "风险评分",
+        "product_id": "68fb5d6c5e8fca298e2b1c7f"
+      },
+      {
+        "name": "诉讼风险画像",
+        "product_id": "66bb1aa834d3cd3e43928163"
+      },
+      {
+        "name": "限制高消费",
+        "product_id": "669e3087d6e30dd7e6d03e55"
+      },
+      {
+        "name": "全网舆情统计",
+        "product_id": "66a24d28515324c521d66312"
+      },
+      {
+        "name": "全网负面舆情",
+        "product_id": "66a24d27515324c521d66302"
+      }
+    ],
+    "call_usage": {
+      "executed_requests": 35,
+      "reused_requests": 0,
+      "scope": "current_report_only"
+    }
+  },
+  "deliverables": [
+    {
+      "kind": "docx",
+      "title": "集团股权穿透与风险传导专报（Word可编辑）",
+      "path": "集团股权穿透与风险传导专报_北京碧水源科技股份有限公司.docx"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "风险传导路径",
+      "evidence": "近 12 个月母公司有 16 条被执行记录。下属企业的限制高消费记录与近 12 个月被执行记录分别为 4 / 50",
+      "conclusion": "母子公司需分别核实案号，只有查到连带担保、共同债务或资金往来后才评估风险传导",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "近 12 个月母公司有 16 条被执行记录。下属企业的限制高消费记录与近 12 个月被执行记录分别为 4 / 50。母子公司需分别核实案号，只有查到连带担保、共同债务或资金往来后才评估风险传导。",
+      "index": "01",
+      "scope_note": "章节覆盖 6/6 · 未记录可比的明细采集量 · 摘要指标字段完整率约 100%（4/4）"
+    },
+    {
+      "topic": "穿透 8 家核心子公司：需优先核查 2 家 / 待补充核验 0 家",
+      "tag": "集团风险传导全景",
+      "tone": "info",
+      "evidence": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。",
+      "conclusion": "签约或授信前逐案核实执行标的、履行状态以及本次交易是否涉及同一主体。",
+      "index": "02",
+      "sentence": "「碧水源」对外投资共 333 家，本次按控股优先与注册资本排序穿透前 8 家存续核心子公司，检出 需优先核查 2 家、需补充核验 0 家、仅有历史记录 3 家、未发现相关记录 3 家；合计下属限高 4 条、失信 2 条、近12月新增被执行 50 条。签约或授信前逐案核实执行标的、履行状态以及本次交易是否涉及同一主体。"
+    },
+    {
+      "topic": "2 家核心子公司存在模型高分与实况背离",
+      "tag": "高分评级穿透校核",
+      "tone": "info",
+      "evidence": "核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。",
+      "conclusion": "上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。",
+      "index": "03",
+      "sentence": "核查发现 2 家子公司（含 碧水源建设、洱源碧海）获评 100 分/低风险（受国资控股标签影响），但实质存在限高或近12月新增被执行，必须穿透底层司法明细而非仅看评分。上层股权谱系：中国城乡控股集团有限公司 → 中国交通建设集团有限公司。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "风险传导路径",
+      "evidence": "近 12 个月母公司有 16 条被执行记录。下属企业的限制高消费记录与近 12 个月被执行记录分别为 4 / 50",
+      "conclusion": "母子公司需分别核实案号，只有查到连带担保、共同债务或资金往来后才评估风险传导",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "近 12 个月母公司有 16 条被执行记录。下属企业的限制高消费记录与近 12 个月被执行记录分别为 4 / 50。母子公司需分别核实案号，只有查到连带担保、共同债务或资金往来后才评估风险传导。"
+    }
+  ]
+}

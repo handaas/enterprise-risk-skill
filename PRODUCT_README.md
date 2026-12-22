@@ -87,6 +87,15 @@
 | 多交易对手信用准入对比 | Word 专报 + JSON 数据 | 多主体执行、抵质押、破产身份鉴别与分层准入建议 |
 | 集团股权穿透与风险传导排查 | Word 专报 + JSON 数据 | 实控人及核心存续控股子公司逐家排查、子公司风险分级传导 |
 
+**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
+
+| 示例场景 | 快速查看 |
+| --- | --- |
+| 宁德时代 vs 亿纬锂能 vs 孚能科技 · 交易对手信用与风险准入对比分析 | [Word](examples/risk_compare_newenergy/交易对手信用与风险准入对比专报_宁德时代_vs_亿纬锂能_vs_孚能科技.docx) · [JSON](examples/risk_compare_newenergy/data.json) · [说明](examples/risk_compare_newenergy/README.md) |
+| 北京碧水源科技股份有限公司 · 集团股权穿透与风险传导排查报告 | [Word](examples/risk_contagion_group/集团股权穿透与风险传导专报_北京碧水源科技股份有限公司.docx) · [JSON](examples/risk_contagion_group/data.json) · [说明](examples/risk_contagion_group/README.md) |
+| 北京碧水源科技股份有限公司 · 企业当前与历史风险双轨核查报告 | [Word](examples/risk_dual_bishuiyuan/企业当前与历史风险双轨核查专报_北京碧水源科技股份有限公司.docx) · [JSON](examples/risk_dual_bishuiyuan/data.json) · [说明](examples/risk_dual_bishuiyuan/README.md) |
+| 恒大地产集团有限公司 企业风险分析报告 | [Word](examples/risk_evergrande/企业经营风险核查专报_恒大地产集团有限公司.docx) · [JSON](examples/risk_evergrande/data.json) · [说明](examples/risk_evergrande/README.md) |
+
 ## 💡 使用数据时，请留意
 
 - **7 类司法记录独立计次，不跨类相加。** 同一纠纷可能先后产生立案、开庭、裁判文书和被执行多条记录，把不同类别直接相加会严重虚增案件数，报告始终按类分列。

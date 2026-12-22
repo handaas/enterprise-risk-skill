@@ -1,17 +1,17 @@
-# enterprise-risk-skill：已验收示例
+# enterprise-risk-skill：业务场景示例交付物
 
-本目录只展示 **5 个完全通过的真实正向场景**（最低要求4例）。
+本目录与 [README.md](../README.md)、[PRODUCT_README.md](../PRODUCT_README.md) 中的业务场景一一对应，提供可直接打开查阅的最新完整交付物组合。
 
-每例均为真实、非空、非缓存调用；技术检查、独立业务检查和离线浏览器检查全部通过。不把空数据、报错处理或仅生成页面计作通过。历史验收记录保留在本地 test-records/；本目录的 HTML/Markdown 由原 JSON 重渲染，不代表重新查询或重新验收。
+| 场景标题 | 模式 | 示例对象 | 快速查看交付物 |
+| --- | --- | --- | --- |
+| [宁德时代 vs 亿纬锂能 vs 孚能科技 · 交易对手信用与风险准入对比分析](risk_compare_newenergy/README.md) | `compare` | 宁德时代 vs 亿纬锂能 vs 孚能科技 | [Word](risk_compare_newenergy/交易对手信用与风险准入对比专报_宁德时代_vs_亿纬锂能_vs_孚能科技.docx) · [JSON](risk_compare_newenergy/data.json) |
+| [北京碧水源科技股份有限公司 · 集团股权穿透与风险传导排查报告](risk_contagion_group/README.md) | `contagion` | 北京碧水源科技股份有限公司 | [Word](risk_contagion_group/集团股权穿透与风险传导专报_北京碧水源科技股份有限公司.docx) · [JSON](risk_contagion_group/data.json) |
+| [北京碧水源科技股份有限公司 · 企业当前与历史风险双轨核查报告](risk_dual_bishuiyuan/README.md) | `dual` | 北京碧水源科技股份有限公司 | [Word](risk_dual_bishuiyuan/企业当前与历史风险双轨核查专报_北京碧水源科技股份有限公司.docx) · [JSON](risk_dual_bishuiyuan/data.json) |
+| [恒大地产集团有限公司 企业风险分析报告](risk_evergrande/README.md) | `enterprise` | 恒大地产集团有限公司 | [Word](risk_evergrande/企业经营风险核查专报_恒大地产集团有限公司.docx) · [JSON](risk_evergrande/data.json) |
 
-| 场景 | 真实使用需求 | 报告 |
-|---|---|---|
-| [供应商风险准入](01-supplier-risk/README.md) | 对宁德时代新能源科技股份有限公司做供应商风险初筛，覆盖评分、诉讼、处罚、异常和限高。 | [HTML](01-supplier-risk/report.html) / [MD](01-supplier-risk/report.md) / [JSON](01-supplier-risk/report.json) |
-| [重大合同相对方风控](02-contract-risk/README.md) | 检查中国建筑第八工程局有限公司的诉讼画像、开庭公告、法院公告与动产抵押。 | [HTML](02-contract-risk/report.html) / [MD](02-contract-risk/report.md) / [JSON](02-contract-risk/report.json) |
-| [品牌合作负面风险核验](04-brand-risk/README.md) | 查看贵州茅台酒股份有限公司是否有处罚、异常、诉讼和限高线索。 | [HTML](04-brand-risk/report.html) / [MD](04-brand-risk/report.md) / [JSON](04-brand-risk/report.json) |
-| [平台企业合规风险概览](05-platform-risk/README.md) | 核查北京京东世纪贸易有限公司的行政处罚、经营异常、诉讼画像和法院公告。 | [HTML](05-platform-risk/report.html) / [MD](05-platform-risk/report.md) / [JSON](05-platform-risk/report.json) |
-| [管理层风险快报](07-compact-risk/README.md) | 生成华为技术有限公司风险快报，列表每类最多展示 5 条。 | [HTML](07-compact-risk/report.html) / [MD](07-compact-risk/report.md) / [JSON](07-compact-risk/report.json) |
+## 说明与归档
 
-- [逐例验收结果](results.json) · [业务复核](review.json) · [证据摘要](evidence-index.json)
-- 完整测试记录仅存于本地 test-records/live-replaced-20261027/（仅本地审计用，不随本目录发布），不属于可展示示例。
-- 当前数据与结论限于原查询时点及公开样本；覆盖率不代表准确率或低风险。
+- 场景元数据清单：[scenarios.json](scenarios.json)
+- 以上示例均由实测数据按当前规范离线复编而成；各项指标口径、样本边界及局限详见各场景子目录 `README.md` 与报告文末「口径与边界」。
+- 早期历史验收批次（2026-10-27）原始记录保留在本地 `test-records/live-replaced-20261027/`（仅本地审计留档，不随远端仓库发布）。
+- 若场景包含 HTML 交互看板/报告，支持在浏览器中直接打开、离线交互筛选以及通过打印功能导出 PDF。

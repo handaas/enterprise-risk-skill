@@ -1,0 +1,4082 @@
+{
+  "schema_version": "v3",
+  "report_type": "enterprise_risk_analysis",
+  "title": "宁德时代 vs 亿纬锂能 vs 孚能科技 · 交易对手信用与风险准入对比分析",
+  "banner": "企业风险分析报告",
+  "subject": {
+    "enterprise": "宁德时代 vs 亿纬锂能 vs 孚能科技",
+    "matchKeyword": "宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司",
+    "keywordType": "compare_peers",
+    "match_raw": "宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司",
+    "resolved": true,
+    "peers": [
+      "宁德时代新能源科技股份有限公司",
+      "惠州亿纬锂能股份有限公司",
+      "孚能科技（赣州）股份有限公司"
+    ]
+  },
+  "abstract": "「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。",
+  "summary": "「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。 以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；「亿纬锂能」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2024-08-12）；「孚能科技」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2025-02-05）。三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况；「亿纬锂能」涉及 6 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况。",
+  "executive_highlights": [
+    {
+      "tone": "warn",
+      "tag": "交易对手准入建议",
+      "title": "对标 3 家：常规准入 2 家、补充核验 1 家、暂缓准入 0 家",
+      "body": "「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。"
+    },
+    {
+      "tone": "navy",
+      "tag": "司法记录核查",
+      "title": "被执行记录与破产案件中的当事人身份",
+      "body": "以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；「亿纬锂能」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2024-08-12）；「孚能科技」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2025-02-05）。三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况；「亿纬锂能」涉及 6 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况。"
+    },
+    {
+      "tone": "accent",
+      "tag": "涉诉密度与资产受限对照",
+      "title": "开庭/公告体量与历史抵质押呈现分化",
+      "body": "「宁德时代」开庭 232 / 法院公告 137 / 文书 97 / 动产抵押 11 笔；「亿纬锂能」开庭 103 / 法院公告 331 / 文书 106 / 动产抵押 0 笔；「孚能科技」开庭 55 / 法院公告 31 / 文书 18 / 动产抵押 0 笔。高体量头部主体通常伴随更多常态化商业诉讼，需结合营收体量与近12月增速客观评估。"
+    },
+    {
+      "tone": "ok",
+      "tag": "舆情印证与准入建议",
+      "title": "优先推荐「亿纬锂能」，对「宁德时代」重点复核",
+      "body": "「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。对建议按常规流程准入的主体，可沿用现行授信和账期要求。对需补充核验或近12个月涉诉较多的主体，建议核查主要案件中的当事人身份，并按季度复核。"
+    }
+  ],
+  "executive_summary": [
+    "【交易对手准入建议】对标 3 家：常规准入 2 家、补充核验 1 家、暂缓准入 0 家：「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。",
+    "【司法记录核查】被执行记录与破产案件中的当事人身份：以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；「亿纬锂能」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2024-08-12）；「孚能科技」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2025-02-05）。三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况；「亿纬锂能」涉及 6 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况。",
+    "【涉诉密度与资产受限对照】开庭/公告体量与历史抵质押呈现分化：「宁德时代」开庭 232 / 法院公告 137 / 文书 97 / 动产抵押 11 笔；「亿纬锂能」开庭 103 / 法院公告 331 / 文书 106 / 动产抵押 0 笔；「孚能科技」开庭 55 / 法院公告 31 / 文书 18 / 动产抵押 0 笔。高体量头部主体通常伴随更多常态化商业诉讼，需结合营收体量与近12月增速客观评估。",
+    "【舆情印证与准入建议】优先推荐「亿纬锂能」，对「宁德时代」重点复核：「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。对建议按常规流程准入的主体，可沿用现行授信和账期要求。对需补充核验或近12个月涉诉较多的主体，建议核查主要案件中的当事人身份，并按季度复核。"
+  ],
+  "metrics": [
+    {
+      "label": "对标交易对手",
+      "value": "3 家",
+      "hint": "宁德时代 vs 亿纬锂能 vs 孚能科技"
+    },
+    {
+      "label": "准入建议分布",
+      "value": "常规准入 2 家、补充核验 1 家、暂缓准入 0 家",
+      "hint": "按 2025-12-09 区分当前与历史记录"
+    },
+    {
+      "label": "综合稳健首位",
+      "value": "亿纬锂能 (94.2)",
+      "hint": "按常规流程准入"
+    },
+    {
+      "label": "当前/历史风险样本",
+      "value": "37 / 348",
+      "hint": "各对标主体时效分层合计"
+    }
+  ],
+  "caliber": {
+    "match_target": "宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司",
+    "match_type": "多交易对手信用与风险准入横向对比",
+    "data_scope": "横向准入对标主体共 3 家（宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司）；逐家核查风险评分、7类司法风险画像及近期样本、严重违法、行政处罚、经营异常、限制高消费、欠税公告、破产重整、动产抵押、知产出质与全网舆情情感，。分列当前存续或近 12 个月新增事项及历史记录。",
+    "reference_basis": "中国裁判文书网、中国执行信息公开网、全国企业破产重整案件信息网、国家税务总局欠税公告、国家企业信用信息公示系统行政处罚/经营异常/动产抵押及股权出质公开记录。",
+    "limit": "1. 以 2025-12-09 为近12个月的分界日期。有失信、限高、在列严重违法，或近12个月有破产重整、欠税公告或至少5条新增被执行记录时，建议暂缓准入。其他主体中，近12个月有1至4条新增被执行记录、行政处罚、至少15条一般涉诉或公告记录，有在列或近12个月经营异常，或负面舆情占比达到10%，均需补充核验后准入。其余主体可按常规流程准入。 2. 原始评分与准入稳健度分列：上游风险模型评分与等级按原值保留；五维稳健度为基于公开指标按规则推算的相对对照分，便于同业横向排序。 3. 7 类司法统计严禁跨类累加，且大型行业龙头企业常态商业诉讼基数通常高于中小主体，建议结合企业体量综合研判。 4. 适用边界：仅反映公开可查司法与信用公示记录，大额授信或核心供应链准入请结合财务审计报告与原件凭证复核。",
+    "products": [
+      "风险评分",
+      "诉讼风险画像",
+      "严重违法",
+      "行政处罚",
+      "经营异常",
+      "限制高消费",
+      "欠税公告",
+      "破产重整",
+      "动产抵押",
+      "知识产权出质",
+      "全网舆情情感统计"
+    ]
+  },
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "对标 3 家主体：常规准入 2 家、补充核验 1 家、暂缓准入 0 家",
+    "has_current_high_risk": false,
+    "current_count": 7,
+    "historical_count": 9,
+    "current_event_sum": 37,
+    "historical_event_sum": 348,
+    "current_items": [
+      {
+        "category": "宁德时代·裁判文书（近12月）",
+        "count": 3,
+        "latest_date": "2026-05-21",
+        "label": "近12月新增裁判文书 3 份（最新 2026-05-21；累计 97 份）",
+        "severity": "medium"
+      },
+      {
+        "category": "宁德时代·法院公告（近12月）",
+        "count": 3,
+        "latest_date": "2026-09-28",
+        "label": "近12月新增法院公告 3 条（最新 2026-09-28；累计 137 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "宁德时代·开庭公告（当年/近期）",
+        "count": 13,
+        "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "亿纬锂能·裁判文书（近12月）",
+        "count": 2,
+        "latest_date": "2026-05-18",
+        "label": "近12月新增裁判文书 2 份（最新 2026-05-18；累计 106 份）",
+        "severity": "medium"
+      },
+      {
+        "category": "亿纬锂能·法院公告（近12月）",
+        "count": 7,
+        "latest_date": "2026-10-22",
+        "label": "近12月新增法院公告 7 条（最新 2026-10-22；累计 331 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "孚能科技·法院公告（近12月）",
+        "count": 4,
+        "latest_date": "2026-04-21",
+        "label": "近12月新增法院公告 4 条（最新 2026-04-21；累计 31 条）",
+        "severity": "medium"
+      },
+      {
+        "category": "孚能科技·开庭公告（当年/近期）",
+        "count": 5,
+        "label": "近期/当年案号开庭公告 5 条（累计总披露 55 条）",
+        "severity": "medium"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "宁德时代·历史被执行人",
+        "count": 2,
+        "latest_date": "2019-07-25",
+        "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+      },
+      {
+        "category": "宁德时代·历史裁判文书",
+        "count": 47,
+        "latest_date": "2025-04-22",
+        "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+      },
+      {
+        "category": "宁德时代·历史法院公告",
+        "count": 44,
+        "latest_date": "2025-10-28",
+        "label": "12个月前历史法院公告 44 条"
+      },
+      {
+        "category": "亿纬锂能·历史被执行人",
+        "count": 2,
+        "latest_date": "2024-08-12",
+        "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+      },
+      {
+        "category": "亿纬锂能·历史裁判文书",
+        "count": 48,
+        "latest_date": "2025-10-21",
+        "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+      },
+      {
+        "category": "亿纬锂能·历史法院公告",
+        "count": 43,
+        "latest_date": "2025-11-26",
+        "label": "12个月前历史法院公告 43 条"
+      },
+      {
+        "category": "孚能科技·历史被执行人",
+        "count": 2,
+        "latest_date": "2025-02-05",
+        "label": "12个月前历史被执行 2 条（历史最新 2025-02-05）"
+      },
+      {
+        "category": "孚能科技·历史裁判文书",
+        "count": 18,
+        "latest_date": "2025-07-02",
+        "label": "12个月前历史裁判文书 18 份（历史最新 2025-07-02）"
+      }
+    ],
+    "dimension_rows": [
+      {
+        "key": "peer_0",
+        "dimension": "宁德时代（补充核验后准入）",
+        "total": 160,
+        "current": 19,
+        "historical": 141,
+        "latest_current": "2026-05-21",
+        "latest_historical": "2019-07-25",
+        "status": "补充核验后准入"
+      },
+      {
+        "key": "peer_1",
+        "dimension": "亿纬锂能（按常规流程准入）",
+        "total": 146,
+        "current": 9,
+        "historical": 137,
+        "latest_current": "2026-05-18",
+        "latest_historical": "2024-08-12",
+        "status": "按常规流程准入"
+      },
+      {
+        "key": "peer_2",
+        "dimension": "孚能科技（按常规流程准入）",
+        "total": 79,
+        "current": 9,
+        "historical": 70,
+        "latest_current": "2026-04-21",
+        "latest_historical": "2025-02-05",
+        "status": "按常规流程准入"
+      }
+    ],
+    "yearly_series": []
+  },
+  "core_analysis": {
+    "scenario_mode": "compare",
+    "risk_compare_scenario": {
+      "subject_name": "宁德时代 vs 亿纬锂能 vs 孚能科技",
+      "full_names": [
+        "宁德时代新能源科技股份有限公司",
+        "惠州亿纬锂能股份有限公司",
+        "孚能科技（赣州）股份有限公司"
+      ],
+      "cutoff_date": "2025-12-09",
+      "peers": [
+        {
+          "name": "宁德时代新能源科技股份有限公司",
+          "short_name": "宁德时代",
+          "reg_capital": "45.64 亿元",
+          "found_time": "2011-12-16",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "世界500强",
+          "gate_code": "yellow",
+          "gate_label": "补充核验后准入",
+          "gate_reason": "需补充核验。近12月一般涉诉/公告较活跃（19 条）",
+          "safety_index": 86.5,
+          "radar_values": [
+            100.0,
+            65.8,
+            100.0,
+            72.5,
+            85.2
+          ],
+          "litigation_totals": {
+            "开庭公告": 232,
+            "立案公告": 1,
+            "法院公告": 137,
+            "裁判文书": 97,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 3,
+          "historical_items_count": 6,
+          "current_event_sum": 19,
+          "historical_event_sum": 141,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2019-07-25",
+          "current_judgments": 3,
+          "current_announcements": 3,
+          "current_hearings": 13,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 1,
+          "mortgage_total": 11,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 5573,
+            "negative": 184,
+            "positive": 2362,
+            "neutral": 3007,
+            "neg_pct": 3.3
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 3,
+            "historical_count": 6,
+            "current_event_sum": 19,
+            "historical_event_sum": 141,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 3,
+                "latest_date": "2026-05-21",
+                "label": "近12月新增裁判文书 3 份（最新 2026-05-21；累计 97 份）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 3,
+                "latest_date": "2026-09-28",
+                "label": "近12月新增法院公告 3 条（最新 2026-09-28；累计 137 条）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 13,
+                "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2019-07-25",
+                "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 47,
+                "latest_date": "2025-04-22",
+                "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 44,
+                "latest_date": "2025-10-28",
+                "label": "12个月前历史法院公告 44 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 36,
+                "label": "历史年份开庭公告 36 条（按案号年份归类）"
+              },
+              {
+                "category": "破产案件（申请人·债权追偿）",
+                "count": 1,
+                "latest_date": "2021-04-19",
+                "label": "作为申请人发起对下游/债务方破产清算 1 条（近12月 0 条；非自身破产，提示关注应收款回款）"
+              },
+              {
+                "category": "历史动产抵押",
+                "count": 11,
+                "latest_date": "2018-09-28",
+                "label": "历史/已注销动产抵押 11 条"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2019-07-25"
+              },
+              "judgments": {
+                "total": 97,
+                "sample": 50,
+                "current": 3,
+                "historical": 47,
+                "latest_current": "2026-05-21",
+                "latest_historical": "2025-04-22"
+              },
+              "court_announcements": {
+                "total": 137,
+                "sample": 50,
+                "current": 3,
+                "historical": 44,
+                "latest_current": "2026-09-28",
+                "latest_historical": "2025-10-28"
+              },
+              "court_hearings": {
+                "total": 232,
+                "sample": 50,
+                "current": 13,
+                "historical": 36,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 1,
+                "sample": 1,
+                "current": 0,
+                "historical": 0,
+                "respondent_total": 0,
+                "respondent_current": 0,
+                "respondent_historical": 0,
+                "applicant_total": 1,
+                "applicant_current": 0,
+                "applicant_historical": 1,
+                "latest_current": "",
+                "latest_historical": "2021-04-19"
+              },
+              "chattel_mortgage": {
+                "total": 11,
+                "sample": 11,
+                "current": 0,
+                "historical": 11,
+                "latest_current": "",
+                "latest_historical": "2018-09-28"
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2019-07-25",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 97,
+                "current": 3,
+                "historical": 47,
+                "latest_current": "2026-05-21",
+                "latest_historical": "2025-04-22",
+                "status": "近12月活跃关注",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 137,
+                "current": 3,
+                "historical": 44,
+                "latest_current": "2026-09-28",
+                "latest_historical": "2025-10-28",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 232,
+                "current": 13,
+                "historical": 36,
+                "latest_current": "2026（案号年份）",
+                "latest_historical": "2025（案号年份）",
+                "status": "近12月活跃关注",
+                "basis": "按案号年份归类"
+              },
+              {
+                "key": "bankruptcy_creditor",
+                "dimension": "破产案件(债权申请人)",
+                "total": 1,
+                "current": 0,
+                "historical": 1,
+                "latest_current": "-",
+                "latest_historical": "2021-04-19",
+                "status": "债权追偿·非自身破产",
+                "basis": "主体为破产申请人（非被申请人）"
+              },
+              {
+                "key": "chattel_mortgage",
+                "dimension": "动产抵押",
+                "total": 11,
+                "current": 0,
+                "historical": 11,
+                "latest_current": "-",
+                "latest_historical": "2018-09-28",
+                "status": "仅有历史记录",
+                "basis": "按登记/公示日期与有效状态切分"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2015",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2018",
+                "current": 0,
+                "historical": 6,
+                "total": 6
+              },
+              {
+                "year": "2019",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 18,
+                "total": 18
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 19,
+                "total": 19
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 8,
+                "total": 8
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 15,
+                "total": 15
+              },
+              {
+                "year": "2025",
+                "current": 0,
+                "historical": 58,
+                "total": 58
+              },
+              {
+                "year": "2026",
+                "current": 19,
+                "historical": 0,
+                "total": 19
+              }
+            ]
+          }
+        },
+        {
+          "name": "惠州亿纬锂能股份有限公司",
+          "short_name": "亿纬锂能",
+          "reg_capital": "21.73 亿元",
+          "found_time": "2001-12-24",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "世界500强",
+          "gate_code": "green",
+          "gate_label": "按常规流程准入",
+          "gate_reason": "已查资料未见当前失信、限高或新增执行（近12月一般涉诉 9 条，历史记录已过12月窗口）",
+          "safety_index": 94.2,
+          "radar_values": [
+            100.0,
+            83.8,
+            100.0,
+            100.0,
+            88.3
+          ],
+          "litigation_totals": {
+            "开庭公告": 103,
+            "立案公告": 27,
+            "法院公告": 331,
+            "裁判文书": 106,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 2,
+          "historical_items_count": 5,
+          "current_event_sum": 9,
+          "historical_event_sum": 137,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2024-08-12",
+          "current_judgments": 2,
+          "current_announcements": 7,
+          "current_hearings": 0,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 6,
+          "mortgage_total": 0,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 3044,
+            "negative": 79,
+            "positive": 1214,
+            "neutral": 1749,
+            "neg_pct": 2.6
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 2,
+            "historical_count": 5,
+            "current_event_sum": 9,
+            "historical_event_sum": 137,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 2,
+                "latest_date": "2026-05-18",
+                "label": "近12月新增裁判文书 2 份（最新 2026-05-18；累计 106 份）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 7,
+                "latest_date": "2026-10-22",
+                "label": "近12月新增法院公告 7 条（最新 2026-10-22；累计 331 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2024-08-12",
+                "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 48,
+                "latest_date": "2025-10-21",
+                "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 43,
+                "latest_date": "2025-11-26",
+                "label": "12个月前历史法院公告 43 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 38,
+                "label": "历史年份开庭公告 38 条（按案号年份归类）"
+              },
+              {
+                "category": "破产案件（申请人·债权追偿）",
+                "count": 6,
+                "latest_date": "2026-06-15",
+                "label": "作为申请人发起对下游/债务方破产清算 6 条（近12月 2 条；非自身破产，提示关注应收款回款）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2024-08-12"
+              },
+              "judgments": {
+                "total": 106,
+                "sample": 50,
+                "current": 2,
+                "historical": 48,
+                "latest_current": "2026-05-18",
+                "latest_historical": "2025-10-21"
+              },
+              "court_announcements": {
+                "total": 331,
+                "sample": 50,
+                "current": 7,
+                "historical": 43,
+                "latest_current": "2026-10-22",
+                "latest_historical": "2025-11-26"
+              },
+              "court_hearings": {
+                "total": 103,
+                "sample": 50,
+                "current": 0,
+                "historical": 38,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 6,
+                "sample": 6,
+                "current": 0,
+                "historical": 0,
+                "respondent_total": 0,
+                "respondent_current": 0,
+                "respondent_historical": 0,
+                "applicant_total": 6,
+                "applicant_current": 2,
+                "applicant_historical": 4,
+                "latest_current": "2026-06-15",
+                "latest_historical": "2023-10-26"
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2024-08-12",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 106,
+                "current": 2,
+                "historical": 48,
+                "latest_current": "2026-05-18",
+                "latest_historical": "2025-10-21",
+                "status": "近12月活跃关注",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 331,
+                "current": 7,
+                "historical": 43,
+                "latest_current": "2026-10-22",
+                "latest_historical": "2025-11-26",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 103,
+                "current": 0,
+                "historical": 38,
+                "latest_current": "-",
+                "latest_historical": "2025（案号年份）",
+                "status": "仅有历史记录",
+                "basis": "按案号年份归类"
+              },
+              {
+                "key": "bankruptcy_creditor",
+                "dimension": "破产案件(债权申请人)",
+                "total": 6,
+                "current": 0,
+                "historical": 6,
+                "latest_current": "2026-06-15",
+                "latest_historical": "2023-10-26",
+                "status": "债权追偿·非自身破产",
+                "basis": "主体为破产申请人（非被申请人）"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 12,
+                "total": 12
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 30,
+                "total": 30
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 34,
+                "total": 34
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 21,
+                "total": 21
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 14,
+                "total": 14
+              },
+              {
+                "year": "2025",
+                "current": 1,
+                "historical": 19,
+                "total": 20
+              },
+              {
+                "year": "2026",
+                "current": 8,
+                "historical": 0,
+                "total": 8
+              }
+            ]
+          }
+        },
+        {
+          "name": "孚能科技（赣州）股份有限公司",
+          "short_name": "孚能科技",
+          "reg_capital": "12.22 亿元",
+          "found_time": "2009-12-18",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "",
+          "gate_code": "green",
+          "gate_label": "按常规流程准入",
+          "gate_reason": "已查资料未见当前失信、限高或新增执行（近12月一般涉诉 9 条，历史记录已过12月窗口）",
+          "safety_index": 93.8,
+          "radar_values": [
+            100.0,
+            83.8,
+            100.0,
+            100.0,
+            85.5
+          ],
+          "litigation_totals": {
+            "开庭公告": 55,
+            "立案公告": 0,
+            "法院公告": 31,
+            "裁判文书": 18,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 2,
+          "historical_items_count": 4,
+          "current_event_sum": 9,
+          "historical_event_sum": 70,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2025-02-05",
+          "current_judgments": 0,
+          "current_announcements": 4,
+          "current_hearings": 5,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 0,
+          "mortgage_total": 0,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 2301,
+            "negative": 74,
+            "positive": 797,
+            "neutral": 1423,
+            "neg_pct": 3.22
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 2,
+            "historical_count": 4,
+            "current_event_sum": 9,
+            "historical_event_sum": 70,
+            "current_items": [
+              {
+                "category": "法院公告（近12月）",
+                "count": 4,
+                "latest_date": "2026-04-21",
+                "label": "近12月新增法院公告 4 条（最新 2026-04-21；累计 31 条）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 5,
+                "label": "近期/当年案号开庭公告 5 条（累计总披露 55 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2025-02-05",
+                "label": "12个月前历史被执行 2 条（历史最新 2025-02-05）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 18,
+                "latest_date": "2025-07-02",
+                "label": "12个月前历史裁判文书 18 份（历史最新 2025-07-02）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 14,
+                "latest_date": "2025-12-02",
+                "label": "12个月前历史法院公告 14 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 36,
+                "label": "历史年份开庭公告 36 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2025-02-05"
+              },
+              "judgments": {
+                "total": 18,
+                "sample": 18,
+                "current": 0,
+                "historical": 18,
+                "latest_current": "",
+                "latest_historical": "2025-07-02"
+              },
+              "court_announcements": {
+                "total": 31,
+                "sample": 31,
+                "current": 4,
+                "historical": 14,
+                "latest_current": "2026-04-21",
+                "latest_historical": "2025-12-02"
+              },
+              "court_hearings": {
+                "total": 55,
+                "sample": 50,
+                "current": 5,
+                "historical": 36,
+                "by_case_year": true
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2025-02-05",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 18,
+                "current": 0,
+                "historical": 18,
+                "latest_current": "-",
+                "latest_historical": "2025-07-02",
+                "status": "仅有历史记录",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 31,
+                "current": 4,
+                "historical": 14,
+                "latest_current": "2026-04-21",
+                "latest_historical": "2025-12-02",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 55,
+                "current": 5,
+                "historical": 36,
+                "latest_current": "2026（案号年份）",
+                "latest_historical": "2025（案号年份）",
+                "status": "近12月活跃关注",
+                "basis": "按案号年份归类"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2016",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2018",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2019",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 16,
+                "total": 16
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 8,
+                "total": 8
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 6,
+                "total": 6
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 14,
+                "total": 14
+              },
+              {
+                "year": "2025",
+                "current": 3,
+                "historical": 17,
+                "total": 20
+              },
+              {
+                "year": "2026",
+                "current": 6,
+                "historical": 0,
+                "total": 6
+              }
+            ]
+          }
+        }
+      ],
+      "peers_ranked": [
+        {
+          "name": "惠州亿纬锂能股份有限公司",
+          "short_name": "亿纬锂能",
+          "reg_capital": "21.73 亿元",
+          "found_time": "2001-12-24",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "世界500强",
+          "gate_code": "green",
+          "gate_label": "按常规流程准入",
+          "gate_reason": "已查资料未见当前失信、限高或新增执行（近12月一般涉诉 9 条，历史记录已过12月窗口）",
+          "safety_index": 94.2,
+          "radar_values": [
+            100.0,
+            83.8,
+            100.0,
+            100.0,
+            88.3
+          ],
+          "litigation_totals": {
+            "开庭公告": 103,
+            "立案公告": 27,
+            "法院公告": 331,
+            "裁判文书": 106,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 2,
+          "historical_items_count": 5,
+          "current_event_sum": 9,
+          "historical_event_sum": 137,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2024-08-12",
+          "current_judgments": 2,
+          "current_announcements": 7,
+          "current_hearings": 0,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 6,
+          "mortgage_total": 0,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 3044,
+            "negative": 79,
+            "positive": 1214,
+            "neutral": 1749,
+            "neg_pct": 2.6
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 2,
+            "historical_count": 5,
+            "current_event_sum": 9,
+            "historical_event_sum": 137,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 2,
+                "latest_date": "2026-05-18",
+                "label": "近12月新增裁判文书 2 份（最新 2026-05-18；累计 106 份）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 7,
+                "latest_date": "2026-10-22",
+                "label": "近12月新增法院公告 7 条（最新 2026-10-22；累计 331 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2024-08-12",
+                "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 48,
+                "latest_date": "2025-10-21",
+                "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 43,
+                "latest_date": "2025-11-26",
+                "label": "12个月前历史法院公告 43 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 38,
+                "label": "历史年份开庭公告 38 条（按案号年份归类）"
+              },
+              {
+                "category": "破产案件（申请人·债权追偿）",
+                "count": 6,
+                "latest_date": "2026-06-15",
+                "label": "作为申请人发起对下游/债务方破产清算 6 条（近12月 2 条；非自身破产，提示关注应收款回款）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2024-08-12"
+              },
+              "judgments": {
+                "total": 106,
+                "sample": 50,
+                "current": 2,
+                "historical": 48,
+                "latest_current": "2026-05-18",
+                "latest_historical": "2025-10-21"
+              },
+              "court_announcements": {
+                "total": 331,
+                "sample": 50,
+                "current": 7,
+                "historical": 43,
+                "latest_current": "2026-10-22",
+                "latest_historical": "2025-11-26"
+              },
+              "court_hearings": {
+                "total": 103,
+                "sample": 50,
+                "current": 0,
+                "historical": 38,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 6,
+                "sample": 6,
+                "current": 0,
+                "historical": 0,
+                "respondent_total": 0,
+                "respondent_current": 0,
+                "respondent_historical": 0,
+                "applicant_total": 6,
+                "applicant_current": 2,
+                "applicant_historical": 4,
+                "latest_current": "2026-06-15",
+                "latest_historical": "2023-10-26"
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2024-08-12",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 106,
+                "current": 2,
+                "historical": 48,
+                "latest_current": "2026-05-18",
+                "latest_historical": "2025-10-21",
+                "status": "近12月活跃关注",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 331,
+                "current": 7,
+                "historical": 43,
+                "latest_current": "2026-10-22",
+                "latest_historical": "2025-11-26",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 103,
+                "current": 0,
+                "historical": 38,
+                "latest_current": "-",
+                "latest_historical": "2025（案号年份）",
+                "status": "仅有历史记录",
+                "basis": "按案号年份归类"
+              },
+              {
+                "key": "bankruptcy_creditor",
+                "dimension": "破产案件(债权申请人)",
+                "total": 6,
+                "current": 0,
+                "historical": 6,
+                "latest_current": "2026-06-15",
+                "latest_historical": "2023-10-26",
+                "status": "债权追偿·非自身破产",
+                "basis": "主体为破产申请人（非被申请人）"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 12,
+                "total": 12
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 30,
+                "total": 30
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 34,
+                "total": 34
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 21,
+                "total": 21
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 14,
+                "total": 14
+              },
+              {
+                "year": "2025",
+                "current": 1,
+                "historical": 19,
+                "total": 20
+              },
+              {
+                "year": "2026",
+                "current": 8,
+                "historical": 0,
+                "total": 8
+              }
+            ]
+          }
+        },
+        {
+          "name": "孚能科技（赣州）股份有限公司",
+          "short_name": "孚能科技",
+          "reg_capital": "12.22 亿元",
+          "found_time": "2009-12-18",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "",
+          "gate_code": "green",
+          "gate_label": "按常规流程准入",
+          "gate_reason": "已查资料未见当前失信、限高或新增执行（近12月一般涉诉 9 条，历史记录已过12月窗口）",
+          "safety_index": 93.8,
+          "radar_values": [
+            100.0,
+            83.8,
+            100.0,
+            100.0,
+            85.5
+          ],
+          "litigation_totals": {
+            "开庭公告": 55,
+            "立案公告": 0,
+            "法院公告": 31,
+            "裁判文书": 18,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 2,
+          "historical_items_count": 4,
+          "current_event_sum": 9,
+          "historical_event_sum": 70,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2025-02-05",
+          "current_judgments": 0,
+          "current_announcements": 4,
+          "current_hearings": 5,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 0,
+          "mortgage_total": 0,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 2301,
+            "negative": 74,
+            "positive": 797,
+            "neutral": 1423,
+            "neg_pct": 3.22
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 2,
+            "historical_count": 4,
+            "current_event_sum": 9,
+            "historical_event_sum": 70,
+            "current_items": [
+              {
+                "category": "法院公告（近12月）",
+                "count": 4,
+                "latest_date": "2026-04-21",
+                "label": "近12月新增法院公告 4 条（最新 2026-04-21；累计 31 条）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 5,
+                "label": "近期/当年案号开庭公告 5 条（累计总披露 55 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2025-02-05",
+                "label": "12个月前历史被执行 2 条（历史最新 2025-02-05）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 18,
+                "latest_date": "2025-07-02",
+                "label": "12个月前历史裁判文书 18 份（历史最新 2025-07-02）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 14,
+                "latest_date": "2025-12-02",
+                "label": "12个月前历史法院公告 14 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 36,
+                "label": "历史年份开庭公告 36 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2025-02-05"
+              },
+              "judgments": {
+                "total": 18,
+                "sample": 18,
+                "current": 0,
+                "historical": 18,
+                "latest_current": "",
+                "latest_historical": "2025-07-02"
+              },
+              "court_announcements": {
+                "total": 31,
+                "sample": 31,
+                "current": 4,
+                "historical": 14,
+                "latest_current": "2026-04-21",
+                "latest_historical": "2025-12-02"
+              },
+              "court_hearings": {
+                "total": 55,
+                "sample": 50,
+                "current": 5,
+                "historical": 36,
+                "by_case_year": true
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2025-02-05",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 18,
+                "current": 0,
+                "historical": 18,
+                "latest_current": "-",
+                "latest_historical": "2025-07-02",
+                "status": "仅有历史记录",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 31,
+                "current": 4,
+                "historical": 14,
+                "latest_current": "2026-04-21",
+                "latest_historical": "2025-12-02",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 55,
+                "current": 5,
+                "historical": 36,
+                "latest_current": "2026（案号年份）",
+                "latest_historical": "2025（案号年份）",
+                "status": "近12月活跃关注",
+                "basis": "按案号年份归类"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2016",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2018",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2019",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 16,
+                "total": 16
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 8,
+                "total": 8
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 6,
+                "total": 6
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 14,
+                "total": 14
+              },
+              {
+                "year": "2025",
+                "current": 3,
+                "historical": 17,
+                "total": 20
+              },
+              {
+                "year": "2026",
+                "current": 6,
+                "historical": 0,
+                "total": 6
+              }
+            ]
+          }
+        },
+        {
+          "name": "宁德时代新能源科技股份有限公司",
+          "short_name": "宁德时代",
+          "reg_capital": "45.64 亿元",
+          "found_time": "2011-12-16",
+          "oper_status": "营业",
+          "risk_score": "100",
+          "risk_level": "低风险",
+          "risk_reason": "世界500强",
+          "gate_code": "yellow",
+          "gate_label": "补充核验后准入",
+          "gate_reason": "需补充核验。近12月一般涉诉/公告较活跃（19 条）",
+          "safety_index": 86.5,
+          "radar_values": [
+            100.0,
+            65.8,
+            100.0,
+            72.5,
+            85.2
+          ],
+          "litigation_totals": {
+            "开庭公告": 232,
+            "立案公告": 1,
+            "法院公告": 137,
+            "裁判文书": 97,
+            "被执行人": 2,
+            "限制高消费": 0,
+            "失信被执行人": 0
+          },
+          "current_items_count": 3,
+          "historical_items_count": 6,
+          "current_event_sum": 19,
+          "historical_event_sum": 141,
+          "current_enforcement": 0,
+          "historical_enforcement": 2,
+          "latest_enforcement_date": "2019-07-25",
+          "current_judgments": 3,
+          "current_announcements": 3,
+          "current_hearings": 13,
+          "penalty_total": 0,
+          "anomaly_total": 0,
+          "serious_total": 0,
+          "tax_total": 0,
+          "bankruptcy_total": 0,
+          "bankruptcy_applicant_total": 1,
+          "mortgage_total": 11,
+          "ip_pledge_total": 0,
+          "news": {
+            "total": 5573,
+            "negative": 184,
+            "positive": 2362,
+            "neutral": 3007,
+            "neg_pct": 3.3
+          },
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "has_current_high_risk": false,
+            "current_count": 3,
+            "historical_count": 6,
+            "current_event_sum": 19,
+            "historical_event_sum": 141,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 3,
+                "latest_date": "2026-05-21",
+                "label": "近12月新增裁判文书 3 份（最新 2026-05-21；累计 97 份）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 3,
+                "latest_date": "2026-09-28",
+                "label": "近12月新增法院公告 3 条（最新 2026-09-28；累计 137 条）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 13,
+                "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2019-07-25",
+                "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 47,
+                "latest_date": "2025-04-22",
+                "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 44,
+                "latest_date": "2025-10-28",
+                "label": "12个月前历史法院公告 44 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 36,
+                "label": "历史年份开庭公告 36 条（按案号年份归类）"
+              },
+              {
+                "category": "破产案件（申请人·债权追偿）",
+                "count": 1,
+                "latest_date": "2021-04-19",
+                "label": "作为申请人发起对下游/债务方破产清算 1 条（近12月 0 条；非自身破产，提示关注应收款回款）"
+              },
+              {
+                "category": "历史动产抵押",
+                "count": 11,
+                "latest_date": "2018-09-28",
+                "label": "历史/已注销动产抵押 11 条"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "sample": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2019-07-25"
+              },
+              "judgments": {
+                "total": 97,
+                "sample": 50,
+                "current": 3,
+                "historical": 47,
+                "latest_current": "2026-05-21",
+                "latest_historical": "2025-04-22"
+              },
+              "court_announcements": {
+                "total": 137,
+                "sample": 50,
+                "current": 3,
+                "historical": 44,
+                "latest_current": "2026-09-28",
+                "latest_historical": "2025-10-28"
+              },
+              "court_hearings": {
+                "total": 232,
+                "sample": 50,
+                "current": 13,
+                "historical": 36,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 1,
+                "sample": 1,
+                "current": 0,
+                "historical": 0,
+                "respondent_total": 0,
+                "respondent_current": 0,
+                "respondent_historical": 0,
+                "applicant_total": 1,
+                "applicant_current": 0,
+                "applicant_historical": 1,
+                "latest_current": "",
+                "latest_historical": "2021-04-19"
+              },
+              "chattel_mortgage": {
+                "total": 11,
+                "sample": 11,
+                "current": 0,
+                "historical": 11,
+                "latest_current": "",
+                "latest_historical": "2018-09-28"
+              }
+            },
+            "dimension_rows": [
+              {
+                "key": "enforcement",
+                "dimension": "被执行人",
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "-",
+                "latest_historical": "2019-07-25",
+                "status": "仅有历史记录",
+                "basis": "按立案日期切分"
+              },
+              {
+                "key": "judgments",
+                "dimension": "裁判文书",
+                "total": 97,
+                "current": 3,
+                "historical": 47,
+                "latest_current": "2026-05-21",
+                "latest_historical": "2025-04-22",
+                "status": "近12月活跃关注",
+                "basis": "按文书发布日期切分"
+              },
+              {
+                "key": "court_announcements",
+                "dimension": "法院公告",
+                "total": 137,
+                "current": 3,
+                "historical": 44,
+                "latest_current": "2026-09-28",
+                "latest_historical": "2025-10-28",
+                "status": "近12月活跃关注",
+                "basis": "按公告刊登日切分"
+              },
+              {
+                "key": "court_hearings",
+                "dimension": "开庭公告",
+                "total": 232,
+                "current": 13,
+                "historical": 36,
+                "latest_current": "2026（案号年份）",
+                "latest_historical": "2025（案号年份）",
+                "status": "近12月活跃关注",
+                "basis": "按案号年份归类"
+              },
+              {
+                "key": "bankruptcy_creditor",
+                "dimension": "破产案件(债权申请人)",
+                "total": 1,
+                "current": 0,
+                "historical": 1,
+                "latest_current": "-",
+                "latest_historical": "2021-04-19",
+                "status": "债权追偿·非自身破产",
+                "basis": "主体为破产申请人（非被申请人）"
+              },
+              {
+                "key": "chattel_mortgage",
+                "dimension": "动产抵押",
+                "total": 11,
+                "current": 0,
+                "historical": 11,
+                "latest_current": "-",
+                "latest_historical": "2018-09-28",
+                "status": "仅有历史记录",
+                "basis": "按登记/公示日期与有效状态切分"
+              }
+            ],
+            "yearly_series": [
+              {
+                "year": "2015",
+                "current": 0,
+                "historical": 1,
+                "total": 1
+              },
+              {
+                "year": "2017",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2018",
+                "current": 0,
+                "historical": 6,
+                "total": 6
+              },
+              {
+                "year": "2019",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2020",
+                "current": 0,
+                "historical": 5,
+                "total": 5
+              },
+              {
+                "year": "2021",
+                "current": 0,
+                "historical": 18,
+                "total": 18
+              },
+              {
+                "year": "2022",
+                "current": 0,
+                "historical": 19,
+                "total": 19
+              },
+              {
+                "year": "2023",
+                "current": 0,
+                "historical": 8,
+                "total": 8
+              },
+              {
+                "year": "2024",
+                "current": 0,
+                "historical": 15,
+                "total": 15
+              },
+              {
+                "year": "2025",
+                "current": 0,
+                "historical": 58,
+                "total": 58
+              },
+              {
+                "year": "2026",
+                "current": 19,
+                "historical": 0,
+                "total": 19
+              }
+            ]
+          }
+        }
+      ],
+      "peer_events": [
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)沪73民初1520号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)沪73民初1520号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0212民初1369号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初2244号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初2427号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初1973号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初1096号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初1382号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽09民初2号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽09民终281号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽09民终195号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)赣07民终6686号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)赣07民终5196号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)赣0791民初3166号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)赣0791民初235号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026（案号年份）",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2026)赣0791民初526号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-10-22",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-09-29",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-07-15",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤1302民初23629号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-07-15",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-05-21",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)闽0902民初5503号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-05-18",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2026)鄂08民终9号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-04-22",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2026)闽0902民初541号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-04-22",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)闽0902民初5433号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-04-21",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-02-28",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-02-28",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)浙0483民初2340号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-02-11",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-02-11",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)京73行初18536号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-01-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2026-01-04",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-28",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤1302民初24926号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-25",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-25",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)川09民终1557号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-25",
+          "recency_code": "current",
+          "recency_bucket": "当前存续/近12月",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)浙0483民初2340号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)浙0483民初2340号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤1302民初23629号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)浙0483民初2340号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤1302民初10347号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤01民初1504号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤01民初1438号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)苏0509民初3894号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)浙0483民初2340号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)川09民终1557号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)苏1191民初3204号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)苏1191民初2009号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)川0903民初3003号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)苏1191民初317号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)苏1191民初317号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)川0903民初3003号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-12-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-11-26",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-10-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-10-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)京73行初18536号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-10-21",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)鄂0804民初2376号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-09-24",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-09-19",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)京行终912号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-09-19",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-09-19",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-08-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-08-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)粤1302民初23629号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-07-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)闽0902民初4284号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-07-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-07-17",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)粤01民初781号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-07-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)赣07民终5863号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-06-23",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)沪0106民初23693号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-06-10",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "执行文书、拍卖"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-06-10",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)湘01执1027号",
+          "authority": "-",
+          "detail": "执行文书、拍卖"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-30",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)鄂0804民初356号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)川0903民初3003号",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-27",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2025)鄂08民辖终9号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2025)京行终912号",
+          "authority": "-",
+          "detail": "起诉状副本、上诉状副本"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-05-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)赣07民特98号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-04-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)闽0902民初1529号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-04-03",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-03-18",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-03-18",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)闽0902民初4284号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-02-10",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-02-10",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)赣0791民初3576号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-02-05",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2025)赣0791执592号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2025-01-15",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)闽0902民初2322号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)青28民终329号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)粤01民初781号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2024（案号年份）",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)浙0102民初20219号",
+          "authority": "-",
+          "detail": "开庭公告"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-12-24",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)闽0902民初2690号之一",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-12-16",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2024)赣0791民初3590号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-12-16",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-12-12",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)苏1203民初2876号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-09-26",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)粤0605民初17625号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-09-04",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)粤20民终5730号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-08-28",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)沪0117民初7797号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-08-13",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)青2891民初85号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-08-12",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2024)粤1302执7477号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-08-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)青2891民初1号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-06-11",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)最高法知行终703号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-04-25",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2024)沪0104民初1574号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-04-25",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)粤1302民初6179号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-03-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)粤1302执784号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-03-12",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)青2891民初167号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-03-04",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)青28民辖终31号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-02-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)青28民辖终31号之一",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-02-27",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)闽0902民初2323号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-02-24",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)闽0902民初998号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2024-02-04",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)沪02执128号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-10-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-07-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)闽09民终1639号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-06-20",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2023)闽09民终2号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-04-13",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-04-13",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "(2022)京02民初90号",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-04-13",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "法院公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2023-03-15",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2021)闽0902民初662号之二",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2022-12-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)粤0306执17700号之二",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2022-12-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2021)赣0791民初859号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2022-12-02",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2022)闽0902民初1865号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2022-02-25",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2022)赣0791执456号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2021-04-30",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2021)赣0791民初1319号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2021-01-05",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2020)赣民终705号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2020-07-24",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2020)赣0791民初210号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2020-05-21",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2020)赣07民终1022号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2020-05-21",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2019)赣0791民初2458号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2020-04-01",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2018)京0106民初39463号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2019-11-22",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2019)京0114执异376号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2019-07-25",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2019)粤0605执异373号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2019-06-27",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2019)粤0605执保3842号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2018-09-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "动产抵押",
+          "severity": "资产受限",
+          "case_no": "-",
+          "authority": "宁德市蕉城区市场监督管理局",
+          "detail": "被担保数额：-"
+        },
+        {
+          "entity": "宁德时代",
+          "entity_full": "宁德时代新能源科技股份有限公司",
+          "relation": "对标主体",
+          "date": "2018-09-29",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "动产抵押",
+          "severity": "资产受限",
+          "case_no": "-",
+          "authority": "宁德市蕉城区市场监督管理局",
+          "detail": "被担保数额：-"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "2018-02-06",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "裁判文书",
+          "severity": "司法涉诉",
+          "case_no": "(2017)赣0702行初111号",
+          "authority": "-",
+          "detail": "公开裁判文书"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "2017-07-17",
+          "recency_code": "historical",
+          "recency_bucket": "历史已结(12月前)",
+          "category": "被执行人",
+          "severity": "需重点核查",
+          "case_no": "(2017)粤0515执767号",
+          "authority": "-",
+          "detail": "强制执行立案记录"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "日期未披露",
+          "recency_code": "undated",
+          "recency_bucket": "日期未披露",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "亿纬锂能",
+          "entity_full": "惠州亿纬锂能股份有限公司",
+          "relation": "对标主体",
+          "date": "日期未披露",
+          "recency_code": "undated",
+          "recency_bucket": "日期未披露",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "起诉状副本及开庭传票"
+        },
+        {
+          "entity": "孚能科技",
+          "entity_full": "孚能科技（赣州）股份有限公司",
+          "relation": "对标主体",
+          "date": "日期未披露",
+          "recency_code": "undated",
+          "recency_bucket": "日期未披露",
+          "category": "开庭公告",
+          "severity": "司法涉诉",
+          "case_no": "-",
+          "authority": "-",
+          "detail": "开庭公告"
+        }
+      ],
+      "kpis": {
+        "peer_count": 3,
+        "green_count": 2,
+        "yellow_count": 1,
+        "red_count": 0,
+        "best_peer": "亿纬锂能",
+        "best_safety_index": 94.2,
+        "total_current_events": 37,
+        "total_historical_events": 348
+      },
+      "executive_highlights": [
+        {
+          "tone": "warn",
+          "tag": "交易对手准入建议",
+          "title": "对标 3 家：常规准入 2 家、补充核验 1 家、暂缓准入 0 家",
+          "body": "「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。"
+        },
+        {
+          "tone": "navy",
+          "tag": "司法记录核查",
+          "title": "被执行记录与破产案件中的当事人身份",
+          "body": "以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；「亿纬锂能」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2024-08-12）；「孚能科技」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2025-02-05）。三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况；「亿纬锂能」涉及 6 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况。"
+        },
+        {
+          "tone": "accent",
+          "tag": "涉诉密度与资产受限对照",
+          "title": "开庭/公告体量与历史抵质押呈现分化",
+          "body": "「宁德时代」开庭 232 / 法院公告 137 / 文书 97 / 动产抵押 11 笔；「亿纬锂能」开庭 103 / 法院公告 331 / 文书 106 / 动产抵押 0 笔；「孚能科技」开庭 55 / 法院公告 31 / 文书 18 / 动产抵押 0 笔。高体量头部主体通常伴随更多常态化商业诉讼，需结合营收体量与近12月增速客观评估。"
+        },
+        {
+          "tone": "ok",
+          "tag": "舆情印证与准入建议",
+          "title": "优先推荐「亿纬锂能」，对「宁德时代」重点复核",
+          "body": "「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。对建议按常规流程准入的主体，可沿用现行授信和账期要求。对需补充核验或近12个月涉诉较多的主体，建议核查主要案件中的当事人身份，并按季度复核。"
+        }
+      ],
+      "charts": {
+        "judicial_compare_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "开庭公告",
+            "法院公告",
+            "裁判文书",
+            "被执行人",
+            "限高/失信"
+          ],
+          "series": [
+            {
+              "name": "宁德时代",
+              "data": [
+                232,
+                137,
+                97,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "亿纬锂能",
+              "data": [
+                103,
+                331,
+                106,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "孚能科技",
+              "data": [
+                55,
+                31,
+                18,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        "dual_compare_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "宁德时代",
+            "亿纬锂能",
+            "孚能科技"
+          ],
+          "series": [
+            {
+              "name": "当前存续/近12月风险",
+              "data": [
+                19,
+                9,
+                9
+              ],
+              "color": "#dc2626"
+            },
+            {
+              "name": "12个月前历史风险",
+              "data": [
+                141,
+                137,
+                70
+              ],
+              "color": "#64748b"
+            }
+          ]
+        },
+        "news_enc_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "宁德时代",
+            "亿纬锂能",
+            "孚能科技"
+          ],
+          "series": [
+            {
+              "name": "负面舆情条数",
+              "data": [
+                184,
+                79,
+                74
+              ],
+              "color": "#d97706"
+            },
+            {
+              "name": "动产抵押笔数",
+              "data": [
+                11,
+                0,
+                0
+              ],
+              "color": "#0b5ca8"
+            },
+            {
+              "name": "行政处罚/异常/欠税",
+              "data": [
+                0,
+                0,
+                0
+              ],
+              "color": "#dc2626"
+            }
+          ]
+        },
+        "safety_radar": {
+          "type": "radar",
+          "indicators": [
+            {
+              "name": "失信、限高及执行风险",
+              "max": 100
+            },
+            {
+              "name": "近12月涉诉平稳度",
+              "max": 100
+            },
+            {
+              "name": "行政合规",
+              "max": 100
+            },
+            {
+              "name": "资产受限情况",
+              "max": 100
+            },
+            {
+              "name": "舆情稳健度",
+              "max": 100
+            }
+          ],
+          "series": [
+            {
+              "name": "宁德时代",
+              "value": [
+                100.0,
+                65.8,
+                100.0,
+                72.5,
+                85.2
+              ]
+            },
+            {
+              "name": "亿纬锂能",
+              "value": [
+                100.0,
+                83.8,
+                100.0,
+                100.0,
+                88.3
+              ]
+            },
+            {
+              "name": "孚能科技",
+              "value": [
+                100.0,
+                83.8,
+                100.0,
+                100.0,
+                85.5
+              ]
+            }
+          ]
+        }
+      },
+      "caliber_formal": {
+        "data_scope": "横向准入对标主体共 3 家（宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司）；逐家核查风险评分、7类司法风险画像及近期样本、严重违法、行政处罚、经营异常、限制高消费、欠税公告、破产重整、动产抵押、知产出质与全网舆情情感，。分列当前存续或近 12 个月新增事项及历史记录。",
+        "reference_basis": "中国裁判文书网、中国执行信息公开网、全国企业破产重整案件信息网、国家税务总局欠税公告、国家企业信用信息公示系统行政处罚/经营异常/动产抵押及股权出质公开记录。",
+        "attention_points": [
+          "以 2025-12-09 为近12个月的分界日期。有失信、限高、在列严重违法，或近12个月有破产重整、欠税公告或至少5条新增被执行记录时，建议暂缓准入。其他主体中，近12个月有1至4条新增被执行记录、行政处罚、至少15条一般涉诉或公告记录，有在列或近12个月经营异常，或负面舆情占比达到10%，均需补充核验后准入。其余主体可按常规流程准入。",
+          "原始评分与准入稳健度分列：上游风险模型评分与等级按原值保留；五维稳健度为基于公开指标按规则推算的相对对照分，便于同业横向排序。",
+          "7 类司法统计严禁跨类累加，且大型行业龙头企业常态商业诉讼基数通常高于中小主体，建议结合企业体量综合研判。",
+          "适用边界：仅反映公开可查司法与信用公示记录，大额授信或核心供应链准入请结合财务审计报告与原件凭证复核。"
+        ],
+        "attention_text": "1. 以 2025-12-09 为近12个月的分界日期。有失信、限高、在列严重违法，或近12个月有破产重整、欠税公告或至少5条新增被执行记录时，建议暂缓准入。其他主体中，近12个月有1至4条新增被执行记录、行政处罚、至少15条一般涉诉或公告记录，有在列或近12个月经营异常，或负面舆情占比达到10%，均需补充核验后准入。其余主体可按常规流程准入。 2. 原始评分与准入稳健度分列：上游风险模型评分与等级按原值保留；五维稳健度为基于公开指标按规则推算的相对对照分，便于同业横向排序。 3. 7 类司法统计严禁跨类累加，且大型行业龙头企业常态商业诉讼基数通常高于中小主体，建议结合企业体量综合研判。 4. 适用边界：仅反映公开可查司法与信用公示记录，大额授信或核心供应链准入请结合财务审计报告与原件凭证复核。"
+      },
+      "data_hygiene": {
+        "raw_records": 151,
+        "clean_records": 135,
+        "dedup_removed": 0,
+        "anomaly_count": 0,
+        "summary_text": "共完成 3 家交易对手全维度风险采集与时效分层，提炼可比事件明细 135 条，完成准入建议与五维稳健度测算。",
+        "findings_and_actions": [
+          {
+            "问题类型": "多主体口径统一与全称校准",
+            "发现情况": "核查 3 家对标主体（宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司），统一对齐 7 类司法计数、抵质押与全网舆情情感统计口径。",
+            "处理方式": "所有主体均采用同一 12 个月切分点（2025-12-09）执行当前/历史分层，确保横向准入分级公平可比。"
+          },
+          {
+            "问题类型": "模型高分与真实涉诉交叉校核",
+            "发现情况": "头部上市公司与大型企业模型评分普遍较高，单纯依赖单一评分难以区分同业风险细微差异。",
+            "处理方式": "引入准入判断条件与五维准入稳健度（推算）并列呈现，既保留模型原值，又凸显近12个月活跃度、历史抵押与舆情分化。"
+          }
+        ]
+      },
+      "dry_run": false
+    }
+  },
+  "insights": [
+    {
+      "feature": "交易对手准入建议",
+      "evidence": "对标 3 家：常规准入 2 家、补充核验 1 家、暂缓准入 0 家",
+      "interpretation": "「宁德时代」补充核验后准入（稳健度约 86.5 分，近12月风险 19 条 / 历史 141 条）；「亿纬锂能」按常规流程准入（稳健度约 94.2 分，近12月风险 9 条 / 历史 137 条）；「孚能科技」按常规流程准入（稳健度约 93.8 分，近12月风险 9 条 / 历史 70 条）。综合稳健度排序首位为「亿纬锂能」（约 94.2 分，按常规流程准入）。"
+    },
+    {
+      "feature": "司法记录核查",
+      "evidence": "被执行记录与破产案件中的当事人身份",
+      "interpretation": "以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；「亿纬锂能」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2024-08-12）；「孚能科技」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2025-02-05）。三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况；「亿纬锂能」涉及 6 条破产案件经核验全部系作为债权申请人向违约下游发起清算。建议核实应收款回收情况。"
+    },
+    {
+      "feature": "涉诉密度与资产受限对照",
+      "evidence": "开庭/公告体量与历史抵质押呈现分化",
+      "interpretation": "「宁德时代」开庭 232 / 法院公告 137 / 文书 97 / 动产抵押 11 笔；「亿纬锂能」开庭 103 / 法院公告 331 / 文书 106 / 动产抵押 0 笔；「孚能科技」开庭 55 / 法院公告 31 / 文书 18 / 动产抵押 0 笔。高体量头部主体通常伴随更多常态化商业诉讼，需结合营收体量与近12月增速客观评估。"
+    },
+    {
+      "feature": "舆情印证与准入建议",
+      "evidence": "优先推荐「亿纬锂能」，对「宁德时代」重点复核",
+      "interpretation": "「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。对建议按常规流程准入的主体，可沿用现行授信和账期要求。对需补充核验或近12个月涉诉较多的主体，建议核查主要案件中的当事人身份，并按季度复核。"
+    }
+  ],
+  "data_source": {
+    "mcp_server": "enterprise-risk-mcp-server",
+    "scenario_mode": "compare",
+    "generated_at": "2026-12-09T00:12:53+08:00",
+    "dry_run": false,
+    "data_hygiene": {
+      "raw_records": 151,
+      "clean_records": 135,
+      "dedup_removed": 0,
+      "anomaly_count": 0,
+      "summary_text": "共完成 3 家交易对手全维度风险采集与时效分层，提炼可比事件明细 135 条，完成准入建议与五维稳健度测算。",
+      "findings_and_actions": [
+        {
+          "问题类型": "多主体口径统一与全称校准",
+          "发现情况": "核查 3 家对标主体（宁德时代新能源科技股份有限公司、惠州亿纬锂能股份有限公司、孚能科技（赣州）股份有限公司），统一对齐 7 类司法计数、抵质押与全网舆情情感统计口径。",
+          "处理方式": "所有主体均采用同一 12 个月切分点（2025-12-09）执行当前/历史分层，确保横向准入分级公平可比。"
+        },
+        {
+          "问题类型": "模型高分与真实涉诉交叉校核",
+          "发现情况": "头部上市公司与大型企业模型评分普遍较高，单纯依赖单一评分难以区分同业风险细微差异。",
+          "处理方式": "引入准入判断条件与五维准入稳健度（推算）并列呈现，既保留模型原值，又凸显近12个月活跃度、历史抵押与舆情分化。"
+        }
+      ]
+    },
+    "quality_report": {
+      "total_sections": 6,
+      "populated_sections": 6,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [],
+      "field_completeness": {
+        "basis": "摘要指标",
+        "filled": 4,
+        "slots": 4,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 6/6 · 未记录可比的明细采集量 · 摘要指标字段完整率约 100%（4/4）"
+    },
+    "products": [
+      {
+        "name": "风险评分",
+        "product_id": "68fb5d6c5e8fca298e2b1c7f"
+      },
+      {
+        "name": "诉讼风险画像",
+        "product_id": "66bb1aa834d3cd3e43928163"
+      },
+      {
+        "name": "严重违法",
+        "product_id": "669fb97b76742e172f2a5193"
+      },
+      {
+        "name": "行政处罚",
+        "product_id": "66a24a59515324c521d6610d"
+      },
+      {
+        "name": "经营异常",
+        "product_id": "66a248f381d41651f2689d95"
+      },
+      {
+        "name": "限制高消费",
+        "product_id": "669e3087d6e30dd7e6d03e55"
+      },
+      {
+        "name": "欠税公告",
+        "product_id": "66a2480300a6ab89702c993a"
+      },
+      {
+        "name": "破产重整",
+        "product_id": "66a0e1672a48e767de32be6a"
+      },
+      {
+        "name": "动产抵押",
+        "product_id": "66a0e19aa84e3d948a9fc373"
+      },
+      {
+        "name": "知识产权出质",
+        "product_id": "66a0e1ca10026dc291e21049"
+      },
+      {
+        "name": "全网舆情统计",
+        "product_id": "66a24d28515324c521d66312"
+      }
+    ],
+    "call_usage": {
+      "executed_requests": 36,
+      "reused_requests": 0,
+      "scope": "current_report_only"
+    }
+  },
+  "deliverables": [
+    {
+      "kind": "docx",
+      "title": "交易对手信用与风险准入对比专报（Word可编辑）",
+      "path": "交易对手信用与风险准入对比专报_宁德时代_vs_亿纬锂能_vs_孚能科技.docx"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "准入复核",
+      "evidence": "按现有记录，建议常规准入 2 家、补充核验 1 家、暂缓准入 0 家。当前与历史风险记录的样本量分别为 37 / 348",
+      "conclusion": "风险分层需区分在办与历史事项，先复核高关注主体的执行状态，再逐案核实是否已解除",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "按现有记录，建议常规准入 2 家、补充核验 1 家、暂缓准入 0 家。当前与历史风险记录的样本量分别为 37 / 348。风险分层需区分在办与历史事项，先复核高关注主体的执行状态，再逐案核实是否已解除。",
+      "index": "01",
+      "scope_note": "章节覆盖 6/6 · 未记录可比的明细采集量 · 摘要指标字段完整率约 100%（4/4）"
+    },
+    {
+      "topic": "被执行记录与破产案件中的当事人身份",
+      "tag": "司法记录核查",
+      "tone": "risk",
+      "evidence": "以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。",
+      "conclusion": "签约或授信前逐案核实执行标的、履行状态以及本次交易是否涉及同一主体。",
+      "index": "02",
+      "sentence": "以 2025-12-09 为切分点核查：「宁德时代」累计被执行 2 条（近12月 0 条 / 历史 2 条，最新 2019-07-25）；三方当前失信被执行人与限制高消费均为 0 条 / 0 条；「宁德时代」涉及 1 条破产案件经核验全部系作为债权申请人向违约下游发起清算。签约或授信前逐案核实执行标的、履行状态以及本次交易是否涉及同一主体。"
+    },
+    {
+      "topic": "优先推荐「亿纬锂能」，对「宁德时代」重点复核",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。",
+      "conclusion": "对建议按常规流程准入的主体，可沿用现行授信和账期要求；建议核查主要案件中的当事人身份，并按季度复核。",
+      "index": "03",
+      "sentence": "「宁德时代」负面舆情 184 条 / 总声量 5573 条（约 3.30%）；「亿纬锂能」负面舆情 79 条 / 总声量 3044 条（约 2.60%）；「孚能科技」负面舆情 74 条 / 总声量 2301 条（约 3.22%）。对建议按常规流程准入的主体，可沿用现行授信和账期要求；建议核查主要案件中的当事人身份，并按季度复核。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "准入复核",
+      "evidence": "按现有记录，建议常规准入 2 家、补充核验 1 家、暂缓准入 0 家。当前与历史风险记录的样本量分别为 37 / 348",
+      "conclusion": "风险分层需区分在办与历史事项，先复核高关注主体的执行状态，再逐案核实是否已解除",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "按现有记录，建议常规准入 2 家、补充核验 1 家、暂缓准入 0 家。当前与历史风险记录的样本量分别为 37 / 348。风险分层需区分在办与历史事项，先复核高关注主体的执行状态，再逐案核实是否已解除。"
+    }
+  ]
+}
