@@ -221,6 +221,39 @@ def _clean_v2_bundle(payload: Mapping[str, Any]) -> Dict[str, Any]:
     out["schema_version"] = "v3"
     ds = out.setdefault("data_source", {})
     ds.pop("semantic_review", None)
+    enabled = ds.get("enabled_modules") if isinstance(ds.get("enabled_modules"), Mapping) else {}
+    ca = out.get("core_analysis") if isinstance(out.get("core_analysis"), dict) else {}
+    forensics = ca.get("risk_forensics") if isinstance(ca.get("risk_forensics"), dict) else None
+    if isinstance(forensics, dict):
+        deep_on = bool(
+            forensics.get("deep_probe_enabled")
+            if "deep_probe_enabled" in forensics
+            else enabled.get("deep_probe_enabled", True)
+        )
+        ext_on = bool(
+            forensics.get("extended_enabled")
+            if "extended_enabled" in forensics
+            else enabled.get("extended_enabled", True)
+        )
+        if not deep_on:
+            forensics["deep_probe_enabled"] = False
+            forensics["affiliate_contagion"] = []
+            forensics["news_summary"] = {}
+            if isinstance(forensics.get("summary_kpis"), dict):
+                for _k in ("probed_affiliates", "contagion_alerts", "negative_news_count"):
+                    forensics["summary_kpis"].pop(_k, None)
+            if isinstance(forensics.get("methodology"), str):
+                forensics["methodology"] = forensics["methodology"].replace("，以及核心关联方风险传导与负面舆情联动", "")
+        if not ext_on:
+            forensics["extended_enabled"] = False
+            ca.pop("tax_arrears", None)
+            ca.pop("bankruptcy", None)
+            fin = forensics.get("financing_stress")
+            if isinstance(fin, dict):
+                fin["extended_enabled"] = False
+                fin.pop("tax_arrears_count", None)
+                fin.pop("bankruptcy_count", None)
+                fin["note"] = "结合动产抵押与知识产权出质记录评估资产受限与融资压力。"
     for k in ("abstract", "summary"):
         if out.get(k):
             out[k] = sanitize_scope_copy(out[k])

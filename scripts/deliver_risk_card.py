@@ -87,6 +87,11 @@ def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
         if "deep_probe_enabled" in forensics
         else ds_enabled.get("deep_probe_enabled", True)
     )
+    ext_on = bool(
+        forensics.get("extended_enabled")
+        if "extended_enabled" in forensics
+        else ds_enabled.get("extended_enabled", True)
+    )
     role = forensics.get("role_decomposition") or {}
     fin = forensics.get("financing_stress") or {}
     anom = forensics.get("anomaly_split") or {}
@@ -95,13 +100,18 @@ def render_risk_card_markdown(payload: Mapping[str, Any]) -> str:
         f"{c.get('cause')}({c.get('count')}次/{c.get('share_pct')})"
         for c in (forensics.get("case_causes") or [])[:5]
     ) or "样本未披露具体案由"
+    fin_line = (
+        f"- **融资与资产受限承压**：等级 **{fin.get('stress_tier', '-')}**（动产抵押 {fin.get('chattel_mortgage_count', 0)} 笔、知产出质 {fin.get('ip_pledge_count', 0)} 笔、欠税 {fin.get('tax_arrears_count', 0)} 笔、破产重整 {fin.get('bankruptcy_count', 0)} 条；抵/质权人：{fin.get('top_pledgees', '-')}）"
+        if ext_on
+        else f"- **融资与资产受限承压**：等级 **{fin.get('stress_tier', '-')}**（动产抵押 {fin.get('chattel_mortgage_count', 0)} 笔、知产出质 {fin.get('ip_pledge_count', 0)} 笔；抵/质权人：{fin.get('top_pledgees', '-')}）"
+    )
     lines.extend([
         "",
         "## 六、深度风险核查：案由拆解、融资承压与关联传导" if deep_on else "## 六、深度风险拆解：案由、诉讼地位与融资承压",
         "",
         f"- **显式诉讼地位拆解**（样本 {role.get('total_examined', 0)} 条）：原告/申请方 {role.get('plaintiff_or_applicant', 0)} 条｜被告/被执行方 {role.get('defendant_or_respondent', 0)} 条｜未披露诉讼地位 {role.get('undisclosed', 0)} 条",
         f"- **高频案由聚类**：{causes_txt}",
-        f"- **融资与资产受限承压**：等级 **{fin.get('stress_tier', '-')}**（动产抵押 {fin.get('chattel_mortgage_count', 0)} 笔、知产出质 {fin.get('ip_pledge_count', 0)} 笔、欠税 {fin.get('tax_arrears_count', 0)} 笔、破产重整 {fin.get('bankruptcy_count', 0)} 条；抵/质权人：{fin.get('top_pledgees', '-')}）",
+        fin_line,
         f"- **经营异常实时状态**：当前在列 **{anom.get('active_count', 0)}** 条（未移出），历史已移出 {anom.get('removed_count', 0)} 条",
     ])
     if deep_on:

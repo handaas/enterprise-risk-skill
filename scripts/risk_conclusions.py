@@ -286,19 +286,36 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         ))
 
     # 2. Financing stress & tax arrears / bankruptcy
+    ds_enabled = (report.get("data_source") or {}).get("enabled_modules") or {}
+    deep_on = bool(
+        f.get("deep_probe_enabled")
+        if "deep_probe_enabled" in f
+        else ds_enabled.get("deep_probe_enabled", True)
+    )
+    ext_on = bool(
+        f.get("extended_enabled")
+        if "extended_enabled" in f
+        else ds_enabled.get("extended_enabled", True)
+    )
     fin = f.get("financing_stress") or {}
-    tax_cnt = int(fin.get("tax_arrears_count") or 0)
-    bk_cnt = int(fin.get("bankruptcy_count") or 0)
+    tax_cnt = int(fin.get("tax_arrears_count") or 0) if ext_on else 0
+    bk_cnt = int(fin.get("bankruptcy_count") or 0) if ext_on else 0
     mort_cnt = int(fin.get("chattel_mortgage_count") or 0)
     ip_cnt = int(fin.get("ip_pledge_count") or 0)
     if any(x > 0 for x in (tax_cnt, bk_cnt, mort_cnt, ip_cnt)):
         conf, cs = _detail_conf(tax_cnt + bk_cnt + mort_cnt + ip_cnt, gate, is_stats=True)
-        sev = "高关注" if (tax_cnt > 0 or bk_cnt > 0) else "中关注"
+        sev = "高关注" if (ext_on and (tax_cnt > 0 or bk_cnt > 0)) else "中关注"
+        if ext_on:
+            fin_hl = f"资产受限与信用承压定级「{fin.get('stress_tier', '-')}」：欠税 {tax_cnt} 笔、破产 {bk_cnt} 条、动产抵押 {mort_cnt} 笔、知产出质 {ip_cnt} 笔"
+            fin_act = "核验完税证明、抵押主债权余额及核心设备/专利处置受限范围"
+        else:
+            fin_hl = f"资产受限与信用承压定级「{fin.get('stress_tier', '-')}」：动产抵押 {mort_cnt} 笔、知产出质 {ip_cnt} 笔"
+            fin_act = "核验抵押主债权余额及核心设备/专利处置受限范围"
         out.append(_mk(
             sev, conf, cs, "融资承压与资产权利受限",
-            f"资产受限与信用承压定级「{fin.get('stress_tier', '-')}」：欠税 {tax_cnt} 笔、破产 {bk_cnt} 条、动产抵押 {mort_cnt} 笔、知产出质 {ip_cnt} 笔",
+            fin_hl,
             f"主要抵/质权人：{fin.get('top_pledgees', '-')}",
-            "核验完税证明、抵押主债权余额及核心设备/专利处置受限范围",
+            fin_act,
         ))
 
     # 3. Case causes & role decomposition
@@ -315,29 +332,30 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         ))
 
     # 4. L4 affiliate risk contagion
-    affs = [a for a in (f.get("affiliate_contagion") or []) if isinstance(a, Mapping) and a.get("has_contagion")]
-    if affs:
-        conf, cs = _detail_conf(len(affs), gate, is_l4=True)
-        top_names = "、".join(str(a.get("name") or "-") for a in affs[:3])
-        out.append(_mk(
-            "高关注", conf, cs, "关联方风险传导",
-            f"穿透 {len(f.get('affiliate_contagion') or [])} 家核心股东/子公司，检出 {len(affs)} 家存在司法风险传导（含 {top_names}）",
-            f"首要传导暴露：{affs[0].get('name')} — {affs[0].get('risk_flags', '-')}",
-            "排查母子公司连带担保、资金归集及交叉违约条款，隔离关联风险蔓延",
-        ))
+    if deep_on:
+        affs = [a for a in (f.get("affiliate_contagion") or []) if isinstance(a, Mapping) and a.get("has_contagion")]
+        if affs:
+            conf, cs = _detail_conf(len(affs), gate, is_l4=True)
+            top_names = "、".join(str(a.get("name") or "-") for a in affs[:3])
+            out.append(_mk(
+                "高关注", conf, cs, "关联方风险传导",
+                f"穿透 {len(f.get('affiliate_contagion') or [])} 家核心股东/子公司，检出 {len(affs)} 家存在司法风险传导（含 {top_names}）",
+                f"首要传导暴露：{affs[0].get('name')} — {affs[0].get('risk_flags', '-')}",
+                "排查母子公司连带担保、资金归集及交叉违约条款，隔离关联风险蔓延",
+            ))
 
-    # 5. L4 negative news corroboration
-    ns = f.get("news_summary") or {}
-    if isinstance(ns, Mapping) and _num(ns.get("negative")):
-        neg = int(_num(ns.get("negative")) or 0)
-        tot = ns.get("total", "-")
-        conf, cs = _detail_conf(neg, gate, is_l4=True)
-        out.append(_mk(
-            "中关注" if neg >= 10 else "提示参考", conf, cs, "负面舆情交叉印证",
-            f"共检索到 {tot} 条报道，其中负面报道 {neg} 条，相关事项需结合司法记录核实",
-            "来自 舆情与风险专项数据 情感统计与企业风险事件交叉比对",
-            "抽核近期负面舆情原文，区分历史陈年诉讼余波与新增违约/监管爆发事件",
-        ))
+        # 5. L4 negative news corroboration
+        ns = f.get("news_summary") or {}
+        if isinstance(ns, Mapping) and _num(ns.get("negative")):
+            neg = int(_num(ns.get("negative")) or 0)
+            tot = ns.get("total", "-")
+            conf, cs = _detail_conf(neg, gate, is_l4=True)
+            out.append(_mk(
+                "中关注" if neg >= 10 else "提示参考", conf, cs, "负面舆情交叉印证",
+                f"共检索到 {tot} 条报道，其中负面报道 {neg} 条，相关事项需结合司法记录核实",
+                "来自 舆情与风险专项数据 情感统计与企业风险事件交叉比对",
+                "抽核近期负面舆情原文，区分历史陈年诉讼余波与新增违约/监管爆发事件",
+            ))
     return out
 
 

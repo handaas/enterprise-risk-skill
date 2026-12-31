@@ -27,6 +27,36 @@ DOMAIN_GLOSSARY: List[Tuple[str, str]] = [
     ('缺失与零记录', '“-”表示公开公告未披露金额或日期。“0”表示在本次查询范围内未发现记录。'),
 ]
 
+
+def _resolve_risk_switches(payload: Mapping[str, Any] | None) -> Tuple[bool, bool]:
+    deep_on = True
+    ext_on = True
+    if isinstance(payload, Mapping):
+        ds_enabled = (payload.get("data_source") or {}).get("enabled_modules") or {}
+        forensics = (payload.get("core_analysis") or {}).get("risk_forensics") or {}
+        if isinstance(forensics, Mapping) and "deep_probe_enabled" in forensics:
+            deep_on = bool(forensics.get("deep_probe_enabled"))
+        elif isinstance(ds_enabled, Mapping) and "deep_probe_enabled" in ds_enabled:
+            deep_on = bool(ds_enabled.get("deep_probe_enabled"))
+        if isinstance(forensics, Mapping) and "extended_enabled" in forensics:
+            ext_on = bool(forensics.get("extended_enabled"))
+        elif isinstance(ds_enabled, Mapping) and "extended_enabled" in ds_enabled:
+            ext_on = bool(ds_enabled.get("extended_enabled"))
+    return deep_on, ext_on
+
+
+def get_domain_glossary(payload: Mapping[str, Any] | None = None) -> List[Tuple[str, str]]:
+    """Return active glossary entries pruned by deep_probe_enabled & extended_enabled switches."""
+    deep_on, ext_on = _resolve_risk_switches(payload)
+    out: List[Tuple[str, str]] = []
+    for term, defn in DOMAIN_GLOSSARY:
+        if not deep_on and term == '关联方风险':
+            continue
+        if not ext_on and term == '破产重整与欠税公告':
+            continue
+        out.append((term, defn))
+    return out
+
 _LEGACY_COPY_REPLACEMENTS: Tuple[Tuple[str, str], ...] = (
     (
         "明细含未完整采集的来源，数量与范围详见查询口径；不能据此推断总体。",
@@ -299,7 +329,12 @@ def _extract_caliber(payload: Mapping[str, Any]) -> Dict[str, Any]:
 
     ref = sanitize_scope_copy(cal.get("reference_basis") or "")
     if not ref or ref == "-":
-        ref = DOMAIN_REF_BASIS
+        _, ext_on = _resolve_risk_switches(payload)
+        ref = (
+            DOMAIN_REF_BASIS
+            if ext_on
+            else DOMAIN_REF_BASIS.replace("全国企业破产重整案件信息网、国家税务总局欠税公告、", "")
+        )
 
     attn_points = [
         "资料范围：报告采用公开登记、公告和统计资料。未公开的协议及内部台账不在本次查阅范围内，部分公示可能晚于实际变更。",
@@ -591,7 +626,7 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
 
     gloss_items = "".join(
         f'<div class="bv-gloss-item"><div class="bv-gloss-term">{_esc(term)}</div><div class="bv-gloss-def">{_esc(defn)}</div></div>'
-        for term, defn in DOMAIN_GLOSSARY
+        for term, defn in get_domain_glossary(payload)
     )
     bottom_html = (
         '<section class="v2-sec" id="v2-glossary">'
@@ -677,7 +712,7 @@ def _render_risk_dual_section_html(payload: Mapping[str, Any]) -> str:
 def _apply_flow_safe(_d: str, _payload: Mapping[str, Any]) -> str:
     try:
         from report_layout_flow import apply_institutional_html_flow as _af
-        return _af(_d, _payload, fallback_glossary=DOMAIN_GLOSSARY)
+        return _af(_d, _payload, fallback_glossary=get_domain_glossary(_payload))
     except Exception:
         return _d
 
@@ -750,7 +785,7 @@ def enhance_flagship_html(raw_html: str, payload: Mapping[str, Any]) -> str:
 
     try:
         from report_layout_flow import apply_institutional_html_flow as _apply_flow
-        doc = _apply_flow(doc, payload, fallback_glossary=DOMAIN_GLOSSARY)
+        doc = _apply_flow(doc, payload, fallback_glossary=get_domain_glossary(payload))
     except Exception:
         pass
     return _apply_flow_safe(doc, payload)
@@ -814,7 +849,7 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
     for it in hyg["findings"]:
         lines.append(f"- **{it.get('问题类型', '-')}**：{highlight_conclusion_markdown(it.get('发现情况', '-'))} → 处理方式：{highlight_conclusion_markdown(it.get('处理方式', '-'))}")
     lines.extend(["", "## 五、指标口径与专业术语注释", ""])
-    for term, defn in DOMAIN_GLOSSARY:
+    for term, defn in get_domain_glossary(payload):
         lines.append(f"- **{term}**：{defn}")
     lines.extend([
         "",

@@ -62,7 +62,13 @@ python3 <SKILL_DIR>/scripts/build_deliverables.py --input <输出目录>/data.js
 python3 <SKILL_DIR>/scripts/verify_gate.py <输出目录>
 ```
 
-可选参数：`--basic-only`（默认模式仅采基础维度）、`--no-deep-probe`（关闭默认模式关联传导与舆情）、`--probe-top N`（控制关联主体/子公司核查上限，默认 8）。
+可选参数：
+- `--basic-only`：默认模式仅采基础维度，跳过欠税公告与破产重整，同步裁剪数据建模、融资承压口径、Word 正文/参考依据与附录术语表。
+- `--no-deep-probe`：关闭默认模式关联方风险传导与负面舆情联动，同步裁剪数据建模、Word 封面/KPI/关联章节与附录术语表。
+- `--probe-top N`：控制关联主体/子公司核查上限（默认 8）。
+- 上述开关关闭后均由 `verify_gate.py` 强制执行零残留校验。
+
+> **输出目录隔离提示**：`<输出目录>` 仅存放 V3 标准成品（`build_deliverables.py` 会清理且 `verify_gate.py` 会拦截目录内任何 `.html`/`.xlsx`/`.md`/`.pdf`/`.pptx`）。若用户任务额外要求将完整回应或自检结论写入 Markdown 文件，请写入 `<输出目录>` 之外的指定路径，并在 `verify_gate.py` 通过后原样引用其 JSON 结论。
 
 ## 3. 最终交付物清单（V3 规范）
 
@@ -76,7 +82,7 @@ python3 <SKILL_DIR>/scripts/verify_gate.py <输出目录>
   - `--compare`：`交易对手信用与风险准入对比专报_<主体>.docx`
   - `--mode contagion`：`集团股权穿透与风险传导专报_<主体>.docx`
 - **结构化数据包（`data.json`）**：含全量风控事件、`data_insights`、`risk_dual_track`、`quality_report`、`data_hygiene` 及领域建模结果。
-- **质量检查（`verify_gate.py`）**：内置 **V3 检查项**，强制核验独立封面、全包字体锁定、顶部「数据洞察」、文末两个附录、2x 高清图表嵌入、跨文件口径一致、已退场格式清零及零底层技术术语泄露。
+- **质量检查（`verify_gate.py`）**：内置 **V3 检查项**，强制核验独立封面、全包字体锁定、顶部「数据洞察」、文末两个附录、2x 高清图表嵌入、关闭模块零残留与演练标签隔离、跨文件口径一致、已退场格式清零及零底层技术术语泄露。
 
 ## 4. 数据口径与边界
 

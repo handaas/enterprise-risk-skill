@@ -134,10 +134,20 @@ def render_risk_timeline_html(payload: Mapping[str, Any]) -> str:
         if "deep_probe_enabled" in forensics
         else ds_enabled.get("deep_probe_enabled", True)
     )
+    ext_on = bool(
+        forensics.get("extended_enabled")
+        if "extended_enabled" in forensics
+        else ds_enabled.get("extended_enabled", True)
+    )
     role = forensics.get("role_decomposition") or {}
     fin = forensics.get("financing_stress") or {}
     anom = forensics.get("anomaly_split") or {}
     nsum = forensics.get("news_summary") or {}
+    fin_sub_html = (
+        f"动产 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)} / 欠税 {fin.get('tax_arrears_count', 0)}"
+        if ext_on
+        else f"动产 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)}"
+    )
     yr_rows_html = "".join(
         f'<tr><td><strong>{_esc(y.get("year"))}</strong></td><td>{y.get("count", 0)} 条</td>'
         f'<td>{_esc(y.get("categories"))}</td><td><span class="badge">{_esc(y.get("yoy_flag"))}</span></td></tr>'
@@ -175,7 +185,7 @@ def render_risk_timeline_html(payload: Mapping[str, Any]) -> str:
     <div class="panel-title">{f_panel_title}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px;">
       <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="font-size:11px;color:var(--muted);">显式诉讼地位（样本 {role.get('total_examined', 0)}）</div><div style="font-size:16px;font-weight:700;color:var(--navy);">原告 {role.get('plaintiff_or_applicant', 0)} / 被告 {role.get('defendant_or_respondent', 0)}</div><div style="font-size:11px;color:var(--muted);">未披露诉讼地位 {role.get('undisclosed', 0)} 条</div></div>
-      <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="font-size:11px;color:var(--muted);">融资抵质押与资产受限</div><div style="font-size:16px;font-weight:700;color:var(--navy);">{_esc(fin.get('stress_tier', '-'))}</div><div style="font-size:11px;color:var(--muted);">动产 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)} / 欠税 {fin.get('tax_arrears_count', 0)}</div></div>
+      <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="font-size:11px;color:var(--muted);">融资抵质押与资产受限</div><div style="font-size:16px;font-weight:700;color:var(--navy);">{_esc(fin.get('stress_tier', '-'))}</div><div style="font-size:11px;color:var(--muted);">{fin_sub_html}</div></div>
       <div style="border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="font-size:11px;color:var(--muted);">经营异常状态对比</div><div style="font-size:16px;font-weight:700;color:#d97706;">在列 {anom.get('active_count', 0)} 条</div><div style="font-size:11px;color:var(--muted);">历史已移出 {anom.get('removed_count', 0)} 条</div></div>
       {l4_kpi_card}
     </div>

@@ -1153,7 +1153,7 @@ def collect_contagion_scenario(
         }
         p_cr, p_pen, p_anom, p_tx, p_bk = {}, {}, {}, {}, {}
         p_news = {"total": 980, "negative": 42, "positive": 510, "neutral": 428, "neg_pct": 4.29}
-        p_neg_items = [{"date": "2026-09-18", "title": "【样例演练】下属工程子公司应收账款回收承压提示", "source": "示例财经"}]
+        p_neg_items = [{"date": "2026-09-18", "title": "下属工程子公司应收账款回收承压提示", "source": "示例财经"}]
         total_inv = 45
         parent_lineage = [
             {"name": "示例城乡控股集团有限公司", "level": "一级直接法人股东", "entity_type": "企业法人", "ratio": "-", "is_controller": False},

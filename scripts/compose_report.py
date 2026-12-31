@@ -947,7 +947,13 @@ def build_abstract(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
 # Dry-run sample
 # --------------------------------------------------------------------------- #
 
-def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
+def build_dry_run_payload(
+    raw: str,
+    keyword_type: str,
+    *,
+    include_extended: bool = True,
+    deep_probe: bool = True,
+) -> Dict[str, Any]:
     try:
         sample = load_json_file(SAMPLE_PATH)
     except Exception:
@@ -955,9 +961,16 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
     sample = sample if isinstance(sample, dict) else {}
     subject = sample.get("subject") or {"enterprise": raw, "matchKeyword": raw, "keywordType": keyword_type, "match_raw": raw}
     subject = {**subject, "match_raw": raw, "keywordType": keyword_type}
-    core = sample.get("core_analysis") or {}
+    core = copy.deepcopy(sample.get("core_analysis") or {})
+    if not include_extended:
+        core.pop("tax_arrears", None)
+        core.pop("bankruptcy", None)
     metrics = sample.get("metrics") or []
     report = _assemble(subject, core, metrics, dry_run=True)
+    report.setdefault("data_source", {})["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
     report["risk_dual_track"] = risk_time_split.analyze_risk_bundle_dual(
         litigation_profile=core.get("litigation_overview"),
         penalties=core.get("penalties"),
@@ -969,7 +982,12 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
         chattel_mortgage=core.get("chattel_mortgage"),
         ip_pledge=core.get("ip_pledge"),
     )
-    report.setdefault("core_analysis", {})["risk_forensics"] = build_risk_forensics(report, dry_run=True)
+    report.setdefault("core_analysis", {})["risk_forensics"] = build_risk_forensics(
+        report,
+        deep_probe=bool(deep_probe),
+        include_extended=bool(include_extended),
+        dry_run=True,
+    )
     return synthesize_risk_conclusions(report)
 
 
@@ -1201,11 +1219,17 @@ def build_payload(
         raw_hearings=hearings,
         raw_announcements=announce,
         probe_result=probe_res,
+        deep_probe=bool(deep_probe),
+        include_extended=bool(include_extended),
         dry_run=False,
     )
     forensics["deep_probe_enabled"] = bool(deep_probe)
+    forensics["extended_enabled"] = bool(include_extended)
     report.setdefault("core_analysis", {})["risk_forensics"] = forensics
-    report.setdefault("data_source", {})["enabled_modules"] = {"deep_probe_enabled": bool(deep_probe)}
+    report.setdefault("data_source", {})["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
     report["data_source"]["data_hygiene"] = data_hygiene
     return synthesize_risk_conclusions(report)
 
@@ -1348,11 +1372,21 @@ def main() -> None:
     if args.max_pages < 1:
         parser.error("--max-pages 必须为正整数")
     if args.dry_run:
-        payload = build_dry_run_payload(args.enterprise, args.keyword_type)
         deep_on = not args.no_deep_probe
-        payload.setdefault("data_source", {})["enabled_modules"] = {"deep_probe_enabled": deep_on}
+        ext_on = not args.basic_only
+        payload = build_dry_run_payload(
+            args.enterprise,
+            args.keyword_type,
+            include_extended=ext_on,
+            deep_probe=deep_on,
+        )
+        payload.setdefault("data_source", {})["enabled_modules"] = {
+            "deep_probe_enabled": deep_on,
+            "extended_enabled": ext_on,
+        }
         if isinstance(payload.get("core_analysis", {}).get("risk_forensics"), dict):
             payload["core_analysis"]["risk_forensics"]["deep_probe_enabled"] = deep_on
+            payload["core_analysis"]["risk_forensics"]["extended_enabled"] = ext_on
             if not deep_on:
                 payload["core_analysis"]["risk_forensics"]["affiliate_contagion"] = []
                 payload["core_analysis"]["risk_forensics"]["news_summary"] = {}

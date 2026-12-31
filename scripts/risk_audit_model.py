@@ -86,13 +86,15 @@ def build_risk_audit_model(payload: Mapping[str, Any], *, dry_run: bool = False)
     serious = [dict(r) for r in (core.get("serious_violations") or []) if isinstance(r, Mapping)]
     penalties = [dict(r) for r in (core.get("penalties") or []) if isinstance(r, Mapping)]
     anomalies = [dict(r) for r in (core.get("business_anomalies") or []) if isinstance(r, Mapping)]
+    source = payload.get("data_source") or {}
+    ds_enabled = source.get("enabled_modules") if isinstance(source.get("enabled_modules"), Mapping) else {}
+    ext_on = bool(ds_enabled.get("extended_enabled", True))
     mortgages = [dict(r) for r in (core.get("chattel_mortgage") or []) if isinstance(r, Mapping)]
     ip_pledges = [dict(r) for r in (core.get("ip_pledge") or []) if isinstance(r, Mapping)]
-    tax_arrears = [dict(r) for r in (core.get("tax_arrears") or []) if isinstance(r, Mapping)]
-    bankruptcy = [dict(r) for r in (core.get("bankruptcy") or []) if isinstance(r, Mapping)]
+    tax_arrears = [dict(r) for r in (core.get("tax_arrears") or []) if isinstance(r, Mapping)] if ext_on else []
+    bankruptcy = [dict(r) for r in (core.get("bankruptcy") or []) if isinstance(r, Mapping)] if ext_on else []
 
     timeline: List[Dict[str, str]] = []
-    source = payload.get("data_source") or {}
     timing_counts = source.get("judicial_timing_counts") or {}
 
     def _push(
@@ -219,15 +221,19 @@ def build_risk_audit_model(payload: Mapping[str, Any], *, dry_run: bool = False)
         {"dimension": "经营异常", "count": len(anomalies)},
         {"dimension": "动产抵押", "count": len(mortgages)},
         {"dimension": "知产出质", "count": len(ip_pledges)},
-        {"dimension": "欠税公告", "count": len(tax_arrears)},
-        {"dimension": "破产重整", "count": len(bankruptcy)},
     ]
+    if ext_on:
+        summary_counts.extend([
+            {"dimension": "欠税公告", "count": len(tax_arrears)},
+            {"dimension": "破产重整", "count": len(bankruptcy)},
+        ])
 
     dual = payload.get("risk_dual_track") if isinstance(payload.get("risk_dual_track"), Mapping) else {}
 
     return {
         "subject_name": canon,
         "dry_run": dry_run,
+        "extended_enabled": ext_on,
         "requires_confirmation": requires_confirm,
         "generated_at": _s((payload.get("data_source") or {}).get("generated_at"), dt.datetime.now().strftime("%Y-%m-%d %H:%M")),
         "upstream_score": upstream_score,
@@ -237,7 +243,11 @@ def build_risk_audit_model(payload: Mapping[str, Any], *, dry_run: bool = False)
         "methodology_note": (
             "1) 诉讼7类计数分别来自披露字段，同一事件可跨阶段出现，严禁跨类累加为独立案件总数；"
             "2) 严格按12个月窗口切分当前存续/新增风险与历史已结记录，避免陈年旧案掩盖当前真实履约状态；"
-            "3) 即使风险模型评分高或标签为'低风险'，存在司法/限高/执行/欠税记录时一律禁止认定低风险。"
+            + (
+                "3) 即使风险模型评分高或标签为'低风险'，存在司法/限高/执行/欠税记录时一律禁止认定低风险。"
+                if ext_on
+                else "3) 即使风险模型评分高或标签为'低风险'，存在司法/限高/执行记录时一律禁止认定低风险。"
+            )
         ) + (" 分段司法样本的时间线仅展示来源起始连续样本。" if timing_counts else ""),
         "litigation_cats": litigation_cats,
         "summary_counts": summary_counts,

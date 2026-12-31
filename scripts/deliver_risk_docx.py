@@ -26,7 +26,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 from risk_audit_model import build_risk_audit_model
 from risk_forensics import build_risk_forensics
-from v2_visual_kit import DOMAIN_GLOSSARY, _extract_caliber, _extract_exec_cards, _extract_hygiene_summary, sanitize_scope_copy
+from v2_visual_kit import DOMAIN_GLOSSARY, _extract_caliber, _extract_exec_cards, _extract_hygiene_summary, get_domain_glossary, sanitize_scope_copy
 
 _NAVY = "0B3768"
 _COVER_BG = "0B2545"
@@ -227,8 +227,13 @@ def _add_highlighted_runs(
         _style_run(paragraph.add_run(clean[pos:]), size=base_size, bold=base_bold, color=base_color)
 
 
-def _build_cover_bg_svg(badge: str = "ENTERPRISE RISK AUDIT") -> str:
+def _build_cover_bg_svg(badge: str = "ENTERPRISE RISK AUDIT", *, deep_on: bool = True) -> str:
     b = _html.escape(badge)
+    sub_svg = (
+        "当前存续与近12个月实质风险 · 历史已结记录隔离 · 司法合规与关联传导"
+        if deep_on
+        else "当前存续与近12个月实质风险 · 历史已结记录隔离 · 司法与合规核查"
+    )
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 280" width="1240" height="280">'
         '<defs>'
@@ -242,7 +247,7 @@ def _build_cover_bg_svg(badge: str = "ENTERPRISE RISK AUDIT") -> str:
         '<rect x="52" y="218" width="140" height="4" rx="2" fill="#D4AF6A"/>'
         f'<text x="52" y="72" font-family="PingFang SC,sans-serif" font-size="18" font-weight="700" fill="#93C5FD" letter-spacing="3">{b}</text>'
         '<text x="52" y="136" font-family="PingFang SC,sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">企业经营风险核查报告</text>'
-        '<text x="52" y="186" font-family="PingFang SC,sans-serif" font-size="17" fill="#CBD5E1">当前存续与近12个月实质风险 · 历史已结记录隔离 · 司法合规与关联传导</text>'
+        f'<text x="52" y="186" font-family="PingFang SC,sans-serif" font-size="17" fill="#CBD5E1">{sub_svg}</text>'
         '</svg>'
     )
 
@@ -501,6 +506,17 @@ def build_risk_docx(
     ds = payload.get("data_source") or {}
     model = core.get("risk_audit") or build_risk_audit_model(payload, dry_run=bool(ds.get("dry_run")))
     forensics = core.get("risk_forensics") or build_risk_forensics(payload, dry_run=bool(ds.get("dry_run")))
+    ds_enabled = (ds.get("enabled_modules") or {}) if isinstance(ds, Mapping) else {}
+    deep_on = bool(
+        forensics.get("deep_probe_enabled")
+        if isinstance(forensics, Mapping) and "deep_probe_enabled" in forensics
+        else ds_enabled.get("deep_probe_enabled", True)
+    )
+    ext_on = bool(
+        forensics.get("extended_enabled")
+        if isinstance(forensics, Mapping) and "extended_enabled" in forensics
+        else ds_enabled.get("extended_enabled", True)
+    )
     dual = payload.get("risk_dual_track") if isinstance(payload.get("risk_dual_track"), Mapping) else (model.get("risk_dual_track") or {})
     gen_date = str(ds.get("generated_at") or "")[:10] or "-"
     sname = str(model.get("subject_name") or "目标企业")
@@ -517,7 +533,7 @@ def build_risk_docx(
     sec0.different_first_page_header_footer = True
 
     labeled_svgs = _extract_labeled_svgs(cockpit_html)
-    batch: List[Tuple[str, str, int]] = [("cover_bg", _build_cover_bg_svg("ENTERPRISE RISK AUDIT"), 1240)]
+    batch: List[Tuple[str, str, int]] = [("cover_bg", _build_cover_bg_svg("ENTERPRISE RISK AUDIT", deep_on=deep_on), 1240)]
     for cid, _t, svg_s, w_px in labeled_svgs:
         batch.append((cid, svg_s, w_px))
     png_map = _rasterize_svgs_to_png_bytes(batch)
@@ -525,16 +541,21 @@ def build_risk_docx(
     cur_cnt = len(dual.get("current_items") or [])
     hist_cnt = len(dual.get("historical_items") or [])
     fkpis = forensics.get("summary_kpis") or {}
+    kpi_4 = (
+        ("采集明细 / 关联预警", f"{len(model.get('timeline') or [])} 条 / {fkpis.get('contagion_alerts', 0)} 家", "时间轴与关联核查")
+        if deep_on
+        else ("采集明细 / 资产抵质押", f"{len(model.get('timeline') or [])} 条 / {fkpis.get('encumbrance_records', 0)} 笔", "时间轴与抵质押核查")
+    )
     kpis = [
         ("风险模型评分", f"{model.get('upstream_score', '-')} / {model.get('upstream_level', '-')}", "模型原值参考"),
         ("当前存续 / 近12月风险", f"{cur_cnt} 项", f"切分点 {dual.get('cutoff_date', '-')}"),
         ("12个月前历史风险", f"{hist_cnt} 项", "已移出/过窗口背景参考"),
-        ("采集明细 / 关联预警", f"{len(model.get('timeline') or [])} 条 / {fkpis.get('contagion_alerts', 0)} 家", "时间轴与关联核查"),
+        kpi_4,
     ]
     _add_cover_page(
         doc,
         subject_name=sname,
-        report_title="企业经营风险与关联方核查报告",
+        report_title="企业经营风险与关联方核查报告" if deep_on else "企业经营风险核查报告",
         subtitle=str(model.get("score_warning") or ""),
         gen_date=gen_date,
         dry_run=is_dry,
@@ -588,24 +609,37 @@ def build_risk_docx(
             _add_figure_block(doc, f"图 {idx}：{ctitle}", png_map[cid], width_cm=15.6)
 
     # Section 3: Forensics & Affiliate Contagion
-    _add_section_heading(doc, "三、深度风险拆解与关联方风险传导", "涵盖诉讼地位拆解、高频案由、抵质押承压及重点母子公司风险核查")
+    _add_section_heading(
+        doc,
+        "三、深度风险拆解与关联方风险传导" if deep_on else "三、深度风险拆解与抵质押核查",
+        "涵盖诉讼地位拆解、高频案由、抵质押承压及重点母子公司风险核查" if deep_on else "涵盖诉讼地位拆解、高频案由、经营异常与抵质押承压核查",
+    )
     role = forensics.get("role_decomposition") or {}
     fin = forensics.get("financing_stress") or {}
     anom = forensics.get("anomaly_split") or {}
     nsum = forensics.get("news_summary") or {}
+    fin_stat = (
+        f"定级 {fin.get('stress_tier', '-')}（抵押 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)} / 欠税 {fin.get('tax_arrears_count', 0)} / 破产 {fin.get('bankruptcy_count', 0)}）"
+        if ext_on
+        else f"定级 {fin.get('stress_tier', '-')}（抵押 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)}）"
+    )
+    forensic_rows = [
+        ["显式诉讼地位拆解", f"原告 {role.get('plaintiff_or_applicant', 0)} / 被告 {role.get('defendant_or_respondent', 0)} / 未披露 {role.get('undisclosed', 0)}", _clean_text(role.get("note"))],
+        ["资产受限与融资承压", fin_stat, f"主抵/质权人：{fin.get('top_pledgees', '-')}"],
+        ["经营异常状态", f"当前在列 {anom.get('active_count', 0)} 条 / 历史已移出 {anom.get('removed_count', 0)} 条", "；".join(anom.get("active_reasons") or []) or "当前无在列异常"],
+    ]
+    if deep_on:
+        forensic_rows.append(
+            ["公开报道", f"共 {nsum.get('total', '-')} 条 / 负面 {nsum.get('negative', '-')} 条", "结合近期司法记录核实报道所涉事项"]
+        )
     _add_styled_table(
         doc,
         ["核查维度", "量化结果", "口径与证据说明"],
-        [
-            ["显式诉讼地位拆解", f"原告 {role.get('plaintiff_or_applicant', 0)} / 被告 {role.get('defendant_or_respondent', 0)} / 未披露 {role.get('undisclosed', 0)}", _clean_text(role.get("note"))],
-            ["资产受限与融资承压", f"定级 {fin.get('stress_tier', '-')}（抵押 {fin.get('chattel_mortgage_count', 0)} / 知产 {fin.get('ip_pledge_count', 0)} / 欠税 {fin.get('tax_arrears_count', 0)} / 破产 {fin.get('bankruptcy_count', 0)}）", f"主抵/质权人：{fin.get('top_pledgees', '-')}"],
-            ["经营异常状态", f"当前在列 {anom.get('active_count', 0)} 条 / 历史已移出 {anom.get('removed_count', 0)} 条", "；".join(anom.get("active_reasons") or []) or "当前无在列异常"],
-            ["公开报道", f"共 {nsum.get('total', '-')} 条 / 负面 {nsum.get('negative', '-')} 条", "结合近期司法记录核实报道所涉事项"],
-        ],
+        forensic_rows,
         [3.4, 5.2, 8.4],
     )
-    affs = list(forensics.get("affiliate_contagion") or [])
-    if affs:
+    affs = list(forensics.get("affiliate_contagion") or []) if deep_on else []
+    if deep_on and affs:
         _add_sub_heading(doc, f"3.1 核心关联主体风险传导清单（已核查 {len(affs)} 家）")
         _add_styled_table(
             doc,
@@ -641,7 +675,7 @@ def build_risk_docx(
     _add_styled_table(
         doc,
         ["专业术语 / 指标", "口径定义与解读提示"],
-        [[t, d] for t, d in DOMAIN_GLOSSARY],
+        [[t, d] for t, d in get_domain_glossary(payload)],
         [4.5, 12.5],
     )
 
